@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 12 • Terminologia Científica — Glossário Técnico</title>
+  <link rel="stylesheet" href="glossario.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 12 • Glossário Técnico</span>
+        <h1>Terminologia Científica</h1>
+        <p class="subtitle">Conceitos de biologia aviária, anatomia, patologia macroscópica, fisiologia muscular e microbiologia.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Como usar:</strong> Referência científica rápida para compreender os nomes anatômicos, agentes microbiológicos/parasitários e alterações patológicas descritas nos manuais e ofícios do MAPA.
+    </div>
+
+    <div class="search-bar">
+      <input
+        type="text"
+        id="searchInput"
+        class="input-ctrl"
+        placeholder="Pesquisar termo, sigla, definição ou aplicação na planta..."
+        oninput="renderTerms()" />
+      <select id="catFilter" class="input-ctrl" onchange="renderTerms()">
+        <option value="ALL">Todas as Categorias</option><option value="Anatomia">Anatomia</option><option value="Bioquímica">Bioquímica</option><option value="Fisiologia">Fisiologia</option><option value="Microbiologia">Microbiologia</option><option value="Patologia">Patologia</option><option value="Zoologia">Zoologia</option>
+      </select>
+      <div id="countDisplay" class="count-pill">16 termos</div>
+    </div>
+
+    <div id="alphaBar" class="alpha-bar" aria-label="Filtro alfabético"></div>
+
+    <div id="termsGrid" class="terms-grid"></div>
+
+    <!-- MEUS TERMOS ADICIONADOS -->
+    <section class="custom-box">
+      <div class="custom-header">
+        <h2>Adicionar Meus Próprios Termos / Siglas da Planta (Salvo no navegador)</h2>
+        <span style="font-size:0.8rem; color:#94a3b8;">Fica integrado à busca desta página</span>
+      </div>
+      <div class="add-form">
+        <input type="text" id="newTerm" class="input-ctrl" placeholder="Termo ou Sigla (ex: PAC 10)" />
+        <input type="text" id="newCat" class="input-ctrl" placeholder="Categoria (ex: Laboratório)" />
+        <input type="text" id="newDef" class="input-ctrl" placeholder="Definição rápida e onde se aplica..." />
+        <button class="btn btn-primary" onclick="addCustomTerm()">+ Adicionar</button>
+      </div>
+      <div id="customList" class="custom-list"></div>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 12">
+      <a href="termos-tecnicos.html" class="">1. Termos Técnicos</a><a href="siglas-abreviacoes.html" class="">2. Siglas e Abreviações</a><a href="terminologia-cientifica.html" class="active">3. Terminologia Científica</a><a href="expressao-producao.html" class="">4. Expressões da Produção</a><a href="definicoes-legais.html" class="">5. Definições Legais</a>
+    </nav>
+  </div>
+
+  <script>
+    const BASE_ENTRIES = [{"term": "Aerossaculite", "cat": "Patologia", "def": "Inflamação dos sacos aéreos das aves (geralmente causada por <em>Escherichia coli</em> ou <em>Mycoplasma</em>), caracterizada por exsudato fibrinoso ou caseoso amarelado.", "app": "Motivo frequente de desvio ao DIF na Linha B e aproveitamento parcial ou condenação."}, {"term": "Carina (Quilha do Esterno)", "cat": "Anatomia", "def": "Crista óssea ventral proeminente do osso esterno das aves onde se inserem os músculos peitorais (<em>Pectoralis major</em> e <em>minor</em>).", "app": "Referência anatômica para corte do filé de peito e inspeção de bolhas de peito."}, {"term": "Cutícula de Coilina", "cat": "Anatomia", "def": "Revestimento interno espesso, rugoso e amarelado (composto por complexo proteína-polissacarídeo) que protege a mucosa da moela durante a trituração.", "app": "Deve ser totalmente removida antes do resfriamento (PAC 06 — item 7.3.10: ≥ 85% máq. / 0% pós-mesa)."}, {"term": "Eixo HPA", "cat": "Fisiologia", "def": "Eixo Hipotálamo-Hipófise-Adrenal. Sistema neuroendócrino ativado frente ao estresse, liberando CRH, ACTH e corticosterona.", "app": "Sua ativação intensa no pré-abate causa imunossupressão, glicólise rápida e carne PSE."}, {"term": "Estrias Brancas (White Striping)", "cat": "Patologia", "def": "Miopatia caracterizada pelo aparecimento de linhas esbranquiçadas paralelas às fibras do músculo <em>Pectoralis major</em>, causadas por degeneração muscular e infiltração de gordura/colágeno.", "app": "Associada ao crescimento acelerado de linhagens pesadas (Ofício-Circular 17/2019)."}, {"term": "Gallus gallus domesticus", "cat": "Zoologia", "def": "Nome científico do frango doméstico (Ordem Galliformes, Família Phasianidae), dotado de 2n = 78 cromossomos e sistema sexual ZW.", "app": "Não possui diafragma nem linfonodos encapsulados."}, {"term": "Glicólise Post Mortem", "cat": "Bioquímica", "def": "Degradação anaeróbia do glicogênio muscular em ácido lático após a sangria, promovendo a queda do pH muscular de ~7,2 para 5,8–5,9.", "app": "Determina a transformação do músculo em carne e sua capacidade de retenção de água."}, {"term": "Inglúvio (Papo)", "cat": "Anatomia", "def": "Dilatação ventral do esôfago na base do pescoço destinada ao armazenamento e umedecimento temporário da ração ingerida.", "app": "Deve ser extraído integralmente (item 7.3.7 ≥ 90%) para evitar extravasamento de conteúdo ácido/fermentado."}, {"term": "Matriz EPS (Biofilme)", "cat": "Microbiologia", "def": "Substância Polimérica Extracelular secretada por bactérias aderidas a superfícies, formando uma camada protetora contra sanitizantes.", "app": "Exige ação mecânica (escovação) e detergentes específicos no PPHO para ser eliminada."}, {"term": "Miopatia Dorsal Cranial", "cat": "Patologia", "def": "Necrose isquêmica do músculo <em>Latissimus dorsi</em> (região dorsal entre as asas), com edema gelatinoso amarelo citrino, inodoro e asséptico sob a pele.", "app": "Monitorada na evisceração (PAC 06 — item 7.3.13) e destinada conforme POP 023."}, {"term": "Miopatia Peitoral Profunda", "cat": "Patologia", "def": "Necrose isquêmica (aspecto pálido ou esverdeado — 'doença do músculo verde') do músculo <em>Pectoralis minor</em> (sassami), confinada entre o esterno e uma fáscia rígida.", "app": "Causada por bater vigoroso de asas; sofre refile na sala de cortes (item 7.5.4 / POP 023)."}, {"term": "Ossos Pneumáticos", "cat": "Anatomia", "def": "Ossos ocos e trabeculados (como úmero, fêmur e vértebras) conectados aos sacos aéreos respiratórios para redução de peso corporal.", "app": "São mais frágeis a traumas mecânicos na apanha, pendura e depenagem."}, {"term": "Peito Amadeirado (Wooden Breast)", "cat": "Patologia", "def": "Miopatia do <em>Pectoralis major</em> caracterizada por palidez, abaulamento e endurecimento extremo (rigidez) do tecido muscular por fibrose e edema.", "app": "Avaliado visual e tatilmente na sala de cortes (50 filés, 2x/turno — item 7.5.4)."}, {"term": "Pododermatite", "cat": "Patologia", "def": "Dermatite de contato ulcerativa na almofada plantar dos pés ('calo de pé'), causada por umidade e amônia na cama do aviário.", "app": "Classificada em Tipos A, B e C (POP 025); pés Tipo C são descartados antes do chiller."}, {"term": "PSE vs. DFD", "cat": "Bioquímica", "def": "PSE (<em>Pale, Soft, Exudative</em>): queda rápida de pH (< 5,7) a quente, gerando carne pálida que solta água. DFD (<em>Dark, Firm, Dry</em>): pH final alto (> 6,2) por falta de glicogênio.", "app": "PSE resulta de estresse agudo pré-abate; DFD resulta de jejum/exaustão prolongados."}, {"term": "Psicrotrófico", "cat": "Microbiologia", "def": "Microrganismo capaz de se multiplicar em temperaturas de refrigeração (0 °C a 7 °C), embora sua temperatura ótima seja mais alta.", "app": "Ex.: <em>Listeria monocytogenes</em> e <em>Pseudomonas</em> spp. (exigem rigor no PPHO e frio)."}];
+    const CUSTOM_KEY = 'cq_custom_gloss_cientifica';
+    let selectedLetter = 'ALL';
+
+    function getCustomEntries() {
+      try {
+        return JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomEntries(list) {
+      localStorage.setItem(CUSTOM_KEY, JSON.stringify(list));
+    }
+
+    function normalizeStr(s) {
+      return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+    }
+
+    function buildAlphaBar() {
+      const all = [...BASE_ENTRIES, ...getCustomEntries()];
+      const letters = new Set(all.map(item => normalizeStr(item.term).charAt(0)).filter(c => /[A-Z]/.test(c)));
+      const sorted = ['ALL', ...Array.from(letters).sort()];
+      const bar = document.getElementById('alphaBar');
+      bar.innerHTML = sorted.map(l => `
+        <button
+          class="alpha-btn ${selectedLetter === l ? 'active' : ''}"
+          onclick="setLetter('${l}')">${l === 'ALL' ? 'Todos' : l}</button>
+      `).join('');
+    }
+
+    function setLetter(l) {
+      selectedLetter = l;
+      buildAlphaBar();
+      renderTerms();
+    }
+
+    function renderTerms() {
+      const q = normalizeStr(document.getElementById('searchInput').value.trim());
+      const cat = document.getElementById('catFilter').value;
+      const all = [...getCustomEntries(), ...BASE_ENTRIES].sort((a, b) => a.term.localeCompare(b.term, 'pt-BR'));
+
+      const filtered = all.filter(item => {
+        if (cat !== 'ALL' && item.cat !== cat) return false;
+        if (selectedLetter !== 'ALL' && normalizeStr(item.term).charAt(0) !== selectedLetter) return false;
+        if (q) {
+          const hay = normalizeStr(`${item.term} ${item.cat} ${item.def} ${item.app || ''}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('countDisplay').textContent = `${filtered.length} termo(s)`;
+
+      const grid = document.getElementById('termsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div style="color:#94a3b8; padding:1.5rem; background:var(--surface); border-radius:10px; border:1px solid var(--border);">Nenhum termo encontrado para o filtro aplicado.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="term-card">
+          <div class="term-top">
+            <h2 class="term-title">${item.term}</h2>
+            <span class="term-tag">${item.cat}</span>
+          </div>
+          <p class="term-def">${item.def}</p>
+          ${item.app ? `<div class="term-app"><strong>Na prática:</strong> ${item.app}</div>` : ''}
+        </article>
+      `).join('');
+    }
+
+    function renderCustomList() {
+      const list = getCustomEntries();
+      const container = document.getElementById('customList');
+      if (!list.length) {
+        container.innerHTML = '<div style="font-size:0.84rem; color:#64748b;">Nenhum termo personalizado adicionado ainda.</div>';
+        return;
+      }
+      container.innerHTML = list.map((item, idx) => `
+        <div class="custom-item">
+          <div>
+            <strong style="color:var(--accent);">${item.term}</strong>
+            <span style="font-size:0.75rem; color:var(--purple); margin-left:0.4rem;">[${item.cat}]</span>
+            <div style="color:#cbd5e1; margin-top:0.2rem;">${item.def}</div>
+          </div>
+          <button class="btn-del" onclick="removeCustomTerm(${idx})">Excluir</button>
+        </div>
+      `).join('');
+    }
+
+    function addCustomTerm() {
+      const term = document.getElementById('newTerm').value.trim();
+      const cat = document.getElementById('newCat').value.trim() || 'Anotação Própria';
+      const def = document.getElementById('newDef').value.trim();
+      if (!term || !def) {
+        alert('Preencha pelo menos o termo/sigla e a definição.');
+        return;
+      }
+      const list = getCustomEntries();
+      list.unshift({ term, cat, def, app: 'Adicionado nas suas anotações pessoais.' });
+      saveCustomEntries(list);
+      document.getElementById('newTerm').value = '';
+      document.getElementById('newCat').value = '';
+      document.getElementById('newDef').value = '';
+      buildAlphaBar();
+      renderCustomList();
+      renderTerms();
+    }
+
+    function removeCustomTerm(idx) {
+      const list = getCustomEntries();
+      list.splice(idx, 1);
+      saveCustomEntries(list);
+      buildAlphaBar();
+      renderCustomList();
+      renderTerms();
+    }
+
+    buildAlphaBar();
+    renderCustomList();
+    renderTerms();
+  </script>
+</body>
+</html>

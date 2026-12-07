@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 14 • Passagem de Turno, Abertura e Fechamento de Lotes — Sistema EasyPAC e Automação</title>
+  <link rel="stylesheet" href="easypac.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 14 • Sistema & Dados</span>
+        <h1>Passagem de Turno, Abertura e Fechamento de Lotes</h1>
+        <p class="subtitle">Protocolo de transição Turno 1 → Turno 2 (14:10), cobertura de janta (19:10) e fechamento para Turno 3 (01:20).</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <a class="btn" href="../cronograma-turno2-easypac.html">Cronograma Turno 2</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> No EasyPAC, o Turno 2 <strong>não pode abrir lotes ou ciclos</strong> enquanto o Turno 1 não encerrar suas planilhas de Revisão Biliar, PCC 1B, PCC 3B e testes. Da mesma forma, o fechamento completo entre 00:11 e 01:20 entrega o sistema limpo para o Turno 3 (Pré-Op).
+    </div>
+
+    
+        <section class="figure-card" aria-label="Esquema 02 • Cronologia de Transição, Cobertura de Janta e Fechamento (Turno 2)">
+          <div class="figure-header">
+            <span class="figure-title">Esquema 02 • Cronologia de Transição, Cobertura de Janta e Fechamento (Turno 2)</span>
+            <span class="figure-tag">Gestão de Turno</span>
+          </div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 820 245" width="820" height="245" xmlns="http://www.w3.org/2000/svg">
+      <rect width="820" height="245" rx="8" fill="#0b1220"/>
+      <text x="410" y="25" fill="#38bdf8" font-size="14" font-weight="bold" text-anchor="middle">LINHA DO TEMPO DE ABERTURA E FECHAMENTO DE LOTES — TURNO 2 (14:10 ÀS 01:20)</text>
+
+      <rect x="35" y="48" width="180" height="175" rx="8" fill="#1e293b" stroke="#fbbf24"/>
+      <text x="125" y="69" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">14:10 – 14:25 (Abertura)</text>
+      <text x="47" y="92" fill="#e2e8f0" font-size="10">• <tspan font-weight="bold">14:10:</tspan> Ponto biométrico.</text>
+      <text x="47" y="110" fill="#e2e8f0" font-size="10">• <tspan font-weight="bold">14:11–14:15:</tspan> Aguardar 1º</text>
+      <text x="55" y="124" fill="#cbd5e1" font-size="10">turno fechar Biliar, PCC 1B,</text>
+      <text x="55" y="138" fill="#cbd5e1" font-size="10">PCC 3B e testes p/ abrir.</text>
+      <text x="47" y="158" fill="#e2e8f0" font-size="10">• <tspan font-weight="bold">14:15–14:24:</tspan> Salmonella</text>
+      <text x="55" y="172" fill="#cbd5e1" font-size="10">inicial (pH escalda e gaiolas).</text>
+      <text x="47" y="195" fill="#34d399" font-size="10" font-weight="bold">• 14:25: Abre 1º ciclo T2.</text>
+
+      <rect x="225" y="48" width="180" height="175" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+      <text x="315" y="69" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">19:07 – 20:10 (Cobertura)</text>
+      <text x="237" y="92" fill="#e2e8f0" font-size="10">• <tspan font-weight="bold">19:07:</tspan> Alinhar cobertura</text>
+      <text x="245" y="106" fill="#cbd5e1" font-size="10">com Inspetores DGQ.</text>
+      <text x="237" y="128" fill="#e2e8f0" font-size="10">• <tspan font-weight="bold">19:20–19:37:</tspan> Inspetores</text>
+      <text x="245" y="142" fill="#cbd5e1" font-size="10">lançam Biliar, PCC 1B,</text>
+      <text x="245" y="156" fill="#cbd5e1" font-size="10">PCC 3B, Chuveiro e Água P09.</text>
+      <text x="237" y="182" fill="#fbbf24" font-size="10" font-weight="bold">• 20:10: Monitor retoma e</text>
+      <text x="245" y="196" fill="#fbbf24" font-size="10" font-weight="bold">checa utensílios (04/003).</text>
+
+      <rect x="415" y="48" width="180" height="175" rx="8" fill="#1e293b" stroke="#f87171"/>
+      <text x="505" y="69" fill="#f87171" font-size="11" font-weight="bold" text-anchor="middle">00:10 – 00:50 (Fechamento)</text>
+      <text x="427" y="92" fill="#e2e8f0" font-size="10">• <tspan font-weight="bold">00:10:</tspan> Parada total nórias.</text>
+      <text x="427" y="112" fill="#e2e8f0" font-size="10">• <tspan font-weight="bold">00:11–00:30:</tspan> Fechar 9</text>
+      <text x="435" y="126" fill="#cbd5e1" font-size="10">ciclos de PCC 1B, PCC 3B,</text>
+      <text x="435" y="140" fill="#cbd5e1" font-size="10">Biliar, Chuveiro e lotes.</text>
+      <text x="427" y="162" fill="#e2e8f0" font-size="10">• <tspan font-weight="bold">00:30–00:50:</tspan> Fechar PAC</text>
+      <text x="435" y="176" fill="#cbd5e1" font-size="10">02/001 (11 pontos água),</text>
+      <text x="435" y="190" fill="#cbd5e1" font-size="10">PPHOs e Utensílios.</text>
+
+      <rect x="605" y="48" width="180" height="175" rx="8" fill="#1e293b" stroke="#34d399"/>
+      <text x="695" y="69" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">00:50 – 01:20 (Encerrar)</text>
+      <text x="617" y="92" fill="#e2e8f0" font-size="10">• <tspan font-weight="bold">00:50–01:05:</tspan> Fechar BPF</text>
+      <text x="625" y="106" fill="#cbd5e1" font-size="10">(05/001–003), Ventilação,</text>
+      <text x="625" y="120" fill="#cbd5e1" font-size="10">Residuais, Drip Test e</text>
+      <text x="625" y="134" fill="#cbd5e1" font-size="10">Relatório Ações Corretivas.</text>
+      <text x="617" y="162" fill="#34d399" font-size="10" font-weight="bold">• 01:05–01:20:</tspan> Passagem</text>
+      <text x="625" y="176" fill="#cbd5e1" font-size="10">oficial ao Turno 3 (Pré-Op)</text>
+      <text x="625" y="190" fill="#cbd5e1" font-size="10">e ponto de saída às 01:20.</text>
+    </svg>
+          </div>
+          <p class="figure-caption">Os quatro marcos de transição documental do Turno 2 (14:10 às 01:20) no sistema EasyPAC.</p>
+        </section>
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Abertura do Turno 2 (14:10 às 14:25)</h2>
+          <ul><li><strong>14:10 – 14:15 (Alinhamento entre Turnos):</strong> Após o ponto biométrico às 14:10, confirmar com o monitor do 1º turno o encerramento de Revisão Biliar, PCC 1B, PCC 3B e testes.</li><li><strong>14:15 – 14:24 (Preparação e Salmonella):</strong> Aproveitar a janela antes das 14:25 para conferir Salmonella inicial (<code>01.01</code> pH escaldagem, <code>01.02</code> pH gaiolas) e deixar as abas prontas.</li><li><strong>14:25 (Abertura Oficial):</strong> Iniciar o 1º ciclo horário do Turno 2 (Revisão Biliar → PCC 1B → PCC 3B → Chuveiro → Água P01/P02).</li></ul>
+        </div>
+        <div class="card">
+          <h2>Cobertura de Janta e Fechamento Final (00:10 às 01:20)</h2>
+          <ul><li><strong>Cobertura de Intervalo (19:07 – 20:10):</strong> Antes de sair às 19:10, alinhar com os Inspetores DGQ a cobertura exata da rodada das 19:20 (Biliar, PCC 1B, PCC 3B, Chuveiro e Água P09).</li><li><strong>Bloco Exclusivo de Fechamento (00:11 – 01:05):</strong> Após parada das nórias (00:10), fechar os 9 ciclos de PCCs/Biliar (00:11–00:30), os 11 pontos de água e PPHOs (00:30–00:50) e relatórios de BPF/desvios (00:50–01:05).</li><li><strong>Passagem ao Turno 3 (01:05 – 01:20):</strong> Repassar pendências técnicas à liderança da higienização (Pré-Op) e registrar saída às 01:20.</li></ul>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Janela Horária</th><th>Marco Operacional</th><th>Checklist Obrigatório no EasyPAC</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="tag-code">14:11 – 14:15</span></td><td><strong>Transição 1º → 2º Turno</strong></td><td>Confirmar encerramento dos lotes/ciclos do 1º turno antes de abrir</td></tr><tr><td><span class="tag-code">14:15 – 14:24</span></td><td><strong>Pré-abertura Turno 2</strong></td><td>Lançar Salmonella inicial (01.01 pH escalda, 01.02 pH gaiolas)</td></tr><tr><td><span class="tag-code">19:07 – 19:10</span></td><td><strong>Passagem de Cobertura</strong></td><td>Delegar ciclo 19:20 e Água P09 (19:30) aos Inspetores DGQ</td></tr><tr><td><span class="tag-code">00:11 – 01:05</span></td><td><strong>Fechamento Geral EasyPAC</strong></td><td>Consolidar 9 ciclos PCC/Biliar, 11 pontos água, PPHOs, BPF e NCs</td></tr><tr><td><span class="tag-code">01:05 – 01:20</span></td><td><strong>Transição 2º → 3º Turno</strong></td><td>Entregar relatório diário, alinhar Pré-Op e bater ponto às 01:20</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações Operacionais — Passagem de Turno, Abertura e Fechamento de Lotes (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="userNotes"
+        class="field-notes"
+        placeholder="Anote aqui os nomes/contatos dos monitores do Turno 1 e líderes do Turno 3 para passagem de turno..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 14">
+      <a href="visao-geral-easypac.html" class="">1. Visão Geral</a><a href="passagem-turno-lotes.html" class="active">2. Passagem & Lotes</a><a href="mapa-codigos-celulas.html" class="">3. Códigos & Células</a><a href="regras-ciclos-tolerancia.html" class="">4. Ciclos & Tolerância</a><a href="integracao-elipse-e3.html" class="">5. Elipse E3</a><a href="desvios-acoes-corretivas.html" class="">6. Desvios & Ações</a><a href="contingencia-via-fisica.html" class="">7. Contingência</a><a href="auditoria-rastreabilidade-sif.html" class="">8. Auditoria SIF</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_ep_passagem_turno';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

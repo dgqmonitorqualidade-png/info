@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 04 • Fluxo de Pessoas e Produtos — Consulta Rápida CQ</title>
+  <link rel="stylesheet" href="industria-notes.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 04 • Abatedouros e Indústria Frigorífica</span>
+        <h1>Fluxo de Pessoas e Produtos</h1>
+        <p class="subtitle">Segregação entre área suja e limpa, prevenção de contrafluxo, barreiras sanitárias e código de cores.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> O cruzamento entre área suja e área limpa ou o uso trocado de caixas/utensílios causa contaminação cruzada direta. Esse controle é auditado 2x por turno nos PACs 05/001, 05/003 e 06/001 (7.8.2).
+    </div>
+
+    
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Segregação de Pessoas e Barreiras (PAC 05/001 e 05/003)</h2>
+          <ul><li><strong>Proibição de Contrafluxo:</strong> Colaboradores da área suja (recepção, sangria, escaldagem, depenagem) não podem acessar áreas limpas (evisceração, cortes, embalagem) sem troca completa de uniforme/botas e passagem pela barreira sanitária.</li><li><strong>Higienização Obrigatória:</strong> Lavagem de mãos com sabonete bactericida, aplicação de álcool/sanitizante e passagem no lava-botas a cada entrada ou após tocar superfícies contaminadas.</li><li><strong>Conduta Pessoal (PAC 05/002):</strong> Uniforme limpo, máscara/touca ajustados, proibição de adornos, celulares ou objetos acima da cintura.</li></ul>
+        </div>
+        <div class="card">
+          <h2>Fluxo de Produtos, Embalagens e Caixas (PAC 06/001)</h2>
+          <ul><li><strong>Código de Cores de Caixas (Item 7.8.2):</strong> <strong>Brancas:</strong> produtos comestíveis ou miopatia/contusão/fratura destinados como matéria-prima. <strong>Vermelhas:</strong> descarte ou miopatia/contusão/fratura destinados ao descarte.</li><li><strong>Proteção Contra Contato com Piso:</strong> Caixas, monoblocos e bacias devem ficar sempre sobre estrados, carrinhos ou suportes. Produto que cai no chão é imediatamente segregado/descartado.</li><li><strong>Separação de Embalagens:</strong> Embalagem primária nunca entra em contato com a face externa de embalagens secundárias ou piso; avarias na secundária retornam via óculo.</li></ul>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Recurso / Fluxo</th><th>Regra Sanitária</th><th>Desvio / Ação Corretiva</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Trânsito Área Suja → Limpa</strong></td><td><span class="tag-limit">Bloqueado fisicamente; exige barreira sanitária</span></td><td>Barrar acesso, orientar colaborador, higienizar</td></tr><tr><td><strong>Caixas Brancas</strong></td><td><span class="tag-limit">Produtos comestíveis / matéria-prima</span></td><td>Trocar imediatamente se usada para descarte</td></tr><tr><td><strong>Caixas Vermelhas</strong></td><td><span class="tag-limit">Exclusiva para descarte / condenados</span></td><td>Descartar produto comestível colocado nela</td></tr><tr><td><strong>Produto / Embalagem no Piso</strong></td><td><span class="tag-limit">Tolerância zero para contato direto com o chão</span></td><td>Segregar e descartar conforme PAC 06/001</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações de Campo — Fluxo de Pessoas e Produtos (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="userNotes"
+        class="field-notes"
+        placeholder="Anote aqui os pontos de barreira sanitária e os óculos de passagem de embalagem da sua área..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 04">
+      <a href="tipos-estabelecimentos.html" class="">1. Estabelecimentos</a><a href="estrutura-fisica-instalacoes.html" class="">2. Estrutura Física</a><a href="fluxogramas-industriais.html" class="">3. Fluxogramas</a><a href="equipamentos-maquinarios.html" class="">4. Equipamentos</a><a href="setores-produtivos.html" class="">5. Setores</a><a href="funcionamento-linhas.html" class="">6. Linhas</a><a href="fluxo-pessoas-produtos.html" class="active">7. Fluxo Pessoas/Prod.</a><a href="pontos-controle.html" class="">8. Pontos de Controle</a><a href="riscos-operacionais.html" class="">9. Riscos Operacionais</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_ind_fluxo';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

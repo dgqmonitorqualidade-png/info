@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 14 • Auditoria Eletrônica e Rastreabilidade SIF — Sistema EasyPAC e Automação</title>
+  <link rel="stylesheet" href="easypac.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 14 • Sistema & Dados</span>
+        <h1>Auditoria Eletrônica e Rastreabilidade SIF</h1>
+        <p class="subtitle">Como o Serviço de Inspeção Federal (SIF) audita os dados do EasyPAC (Circular 175/2005) e rastreia lotes.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <a class="btn" href="../cronograma-turno2-easypac.html">Cronograma Turno 2</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> Tudo o que você lança no EasyPAC durante o Turno 2 é a evidência objetiva analisada nas verificações oficiais do SIF (Circular 175/2005/CGPE/DIPOA) e em auditorias de clientes nacionais e internacionais.
+    </div>
+
+    
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>O que o Auditor / Fiscal SIF Verifica no EasyPAC</h2>
+          <ul><li><strong>Coerência Temporal (Confronto in Loco × Sistema):</strong> O fiscal compara o horário registrado no EasyPAC com as câmeras, sensores do Elipse E3 e o ritmo real da linha (ex.: se o monitor lançou 4 inspeções de 2 minutos em apenas 1 minuto total, caracteriza falha de execução).</li><li><strong>Rastreabilidade Completa do Lote:</strong> Capacidade de cruzar, a partir do código de lote impresso na caixa, qual granja originou as aves (GTA), horário de abate, temperatura do chiller, cloro da água e resultados dos PCCs naquela hora.</li><li><strong>Fechamento de Desvios:</strong> Verificação de que 100% dos desvios registrados possuem ação corretiva documentada e avaliação de efetividade.</li></ul>
+        </div>
+        <div class="card">
+          <h2>Boas Práticas de Auditoria para o Monitor</h2>
+          <ul><li><strong>Respeitar o Tempo Real de Amostragem:</strong> Quando o PAC exige avaliação visual por 2 minutos (depenagem, transpasse, cloaca, abertura, biliar), cronometrar efetivamente os 2 minutos antes de fechar o registro.</li><li><strong>Nunca Compartilhar Senha:</strong> Cada registro eletrônico possui responsabilidade legal vinculada ao login do monitor ou inspetor que executou a tarefa.</li><li><strong>Prontidão Documental:</strong> Saber localizar rapidamente no EasyPAC o último registro do seu setor e explicar os limites críticos e ações corretivas caso abordado por um auditor.</li></ul>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Elemento Auditado (Circular 175/2005)</th><th>Evidência no EasyPAC / Elipse E3</th><th>Ponto de Atenção do Monitor</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="tag-code">Controle de Água (Elemento 1)</span></td><td><strong>PAC 02/001 (P01–P11) + PAC 06/004</strong></td><td>Cloro 0,2–2,0 ppm, pH 6,0–9,5 e renovação Elipse E3</td></tr><tr><td><span class="tag-code">PPHO e Utensílios (Elementos 3 e 4)</span></td><td><strong>PAC 04/002 e PAC 04/003</strong></td><td>Inspeção imediata no retorno das pausas (17:00, 19:00, 20:10, 23:00)</td></tr><tr><td><span class="tag-code">BPF e Barreiras (Elemento 5)</span></td><td><strong>PAC 05/001, 05/002 e 05/003</strong></td><td>Fluxo área suja/limpa, conduta e barreiras sanitárias</td></tr><tr><td><span class="tag-code">PSO e Temperaturas (Elementos 6 e 7)</span></td><td><strong>PAC 06/001–006 e PAC 08/002</strong></td><td>Respeitar os 2 min de amostra e esterilizadores ≥ 82,2 °C</td></tr><tr><td><span class="tag-code">APPCC / PCCs (Elemento 9)</span></td><td><strong>PAC 09/002 (PCC 1B) e PAC 09/004 (PCC 3B)</strong></td><td>Ciclos horários pontuais (:20–:30) e tolerância zero no PCC 3B</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações Operacionais — Auditoria Eletrônica e Rastreabilidade SIF (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="userNotes"
+        class="field-notes"
+        placeholder="Anote aqui perguntas frequentes feitas por auditores/fiscais do SIF na linha e como demonstrar os registros..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 14">
+      <a href="visao-geral-easypac.html" class="">1. Visão Geral</a><a href="passagem-turno-lotes.html" class="">2. Passagem & Lotes</a><a href="mapa-codigos-celulas.html" class="">3. Códigos & Células</a><a href="regras-ciclos-tolerancia.html" class="">4. Ciclos & Tolerância</a><a href="integracao-elipse-e3.html" class="">5. Elipse E3</a><a href="desvios-acoes-corretivas.html" class="">6. Desvios & Ações</a><a href="contingencia-via-fisica.html" class="">7. Contingência</a><a href="auditoria-rastreabilidade-sif.html" class="active">8. Auditoria SIF</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_ep_auditoria_sif';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 12 • Expressões Utilizadas na Produção — Glossário Técnico</title>
+  <link rel="stylesheet" href="glossario.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 12 • Glossário Técnico</span>
+        <h1>Expressões Utilizadas na Produção</h1>
+        <p class="subtitle">Linguagem prática do chão de fábrica, gírias operacionais de frigorífico e seu significado técnico.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Como usar:</strong> No dia a dia da linha, operadores, supervisores e inspetores usam termos práticos do chão de fábrica. Esta tabela traduz cada expressão para o procedimento técnico correspondente no PAC 06.
+    </div>
+
+    <div class="search-bar">
+      <input
+        type="text"
+        id="searchInput"
+        class="input-ctrl"
+        placeholder="Pesquisar termo, sigla, definição ou aplicação na planta..."
+        oninput="renderTerms()" />
+      <select id="catFilter" class="input-ctrl" onchange="renderTerms()">
+        <option value="ALL">Todas as Categorias</option><option value="Abate">Abate</option><option value="Depenagem">Depenagem</option><option value="Embalagem">Embalagem</option><option value="Equipamento">Equipamento</option><option value="Equipe CQ">Equipe CQ</option><option value="Evisceração">Evisceração</option><option value="Fechamento">Fechamento</option><option value="Inspeção">Inspeção</option><option value="Linha">Linha</option><option value="Rotina CQ">Rotina CQ</option><option value="Rotina Turno 2">Rotina Turno 2</option><option value="Água">Água</option>
+      </select>
+      <div id="countDisplay" class="count-pill">14 termos</div>
+    </div>
+
+    <div id="alphaBar" class="alpha-bar" aria-label="Filtro alfabético"></div>
+
+    <div id="termsGrid" class="terms-grid"></div>
+
+    <!-- MEUS TERMOS ADICIONADOS -->
+    <section class="custom-box">
+      <div class="custom-header">
+        <h2>Adicionar Meus Próprios Termos / Siglas da Planta (Salvo no navegador)</h2>
+        <span style="font-size:0.8rem; color:#94a3b8;">Fica integrado à busca desta página</span>
+      </div>
+      <div class="add-form">
+        <input type="text" id="newTerm" class="input-ctrl" placeholder="Termo ou Sigla (ex: PAC 10)" />
+        <input type="text" id="newCat" class="input-ctrl" placeholder="Categoria (ex: Laboratório)" />
+        <input type="text" id="newDef" class="input-ctrl" placeholder="Definição rápida e onde se aplica..." />
+        <button class="btn btn-primary" onclick="addCustomTerm()">+ Adicionar</button>
+      </div>
+      <div id="customList" class="custom-list"></div>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 12">
+      <a href="termos-tecnicos.html" class="">1. Termos Técnicos</a><a href="siglas-abreviacoes.html" class="">2. Siglas e Abreviações</a><a href="terminologia-cientifica.html" class="">3. Terminologia Científica</a><a href="expressao-producao.html" class="active">4. Expressões da Produção</a><a href="definicoes-legais.html" class="">5. Definições Legais</a>
+    </nav>
+  </div>
+
+  <script>
+    const BASE_ENTRIES = [{"term": "Ábaco", "cat": "Evisceração", "def": "Contador manual (ou painel de botões) utilizado pelo auxiliar de revisão para registrar cada carcaça com contaminação biliar ao longo da hora.", "app": "O Monitor lê e lança os valores do ábaco a cada 1 hora no formulário PAC 06/003 (limite ≤ 5%)."}, {"term": "Ave Vermelha (Mal Sangrada)", "cat": "Abate", "def": "Carcaça que apresenta coloração vermelho-intensa generalizada na pele após a escaldagem por ter entrado ainda viva ou com sangria insuficiente no tanque.", "app": "Motivo de condenação total pelo SIF e alerta imediato de falha na cuba ou disco de sangria."}, {"term": "Bater a Pausa / Retorno de Pausa", "cat": "Rotina Turno 2", "def": "Momento em que as nórias param para o descanso regulamentar da equipe (16:40, 18:40, 19:10 e 22:40) e o exato minuto em que retomam a operação.", "app": "Exige inspeção imediata dos 7 itens de utensílios (PAC 04/003) antes dos operadores iniciarem os cortes."}, {"term": "Biliar / Estouro de Fel", "cat": "Evisceração", "def": "Rompimento da vesícula biliar durante a evisceração, manchando a carcaça ou vísceras de verde-amarelado.", "app": "Aciona desvio para toalete (faca) ou descarte conforme PAC 06 (item 7.3.8)."}, {"term": "Cair da Nórea / Rependura", "cat": "Linha", "def": "Carcaça que se solta dos ganchos na depenadeira ou no transpasse e cai na grade ou calha de inox.", "app": "Deve ser recolhida e rependurada constantemente pelo operador designado (PAC 06 — item 7.8.1)."}, {"term": "Cobertura de Horário", "cat": "Equipe CQ", "def": "Revezamento em que os Inspetores de Qualidade executam as coletas horárias enquanto o Monitor está no intervalo de janta (19:10–20:10).", "app": "Alinhado às 19:07 para cobrir Biliar (19:20), PCC 1B (19:22), PCC 3B (19:25), Chuveiro (19:28) e Água P09 (19:30)."}, {"term": "Esgotamento da Linha", "cat": "Fechamento", "def": "Passagem das últimas carcaças do turno pela evisceração e calhas até o esvaziamento completo da nórea às 00:10.", "app": "Monitorado no PSO Evisceração Rodada 2 (00:03–00:10) para garantir zero carcaça retida."}, {"term": "Lavador de Pinças", "cat": "Evisceração", "def": "Dispositivo de aspersão contínua de água que limpa as garras metálicas da evisceradora automática a cada ciclo.", "app": "Item crítico 7.3.4 (Como 5): deve estar obrigatoriamente com o registro ligado."}, {"term": "Nórea", "cat": "Equipamento", "def": "Transportador aéreo contínuo com corrente e ganchos de aço inox onde as carcaças ficam suspensas durante o abate, depenagem e evisceração.", "app": "Possui sistemas de autolavagem monitorados 2x/turno (PAC 06 — item 7.8.3)."}, {"term": "Óculo", "cat": "Embalagem", "def": "Abertura/guichê controlado na parede entre a área de embalagem primária e a embalagem secundária para passagem de caixas ou retorno de produtos para reembalagem.", "app": "Produtos com avaria na primária (sem tocar a secundária) retornam pelo óculo (item 7.6.1)."}, {"term": "Plaquinha (Água)", "cat": "Água", "def": "Dispositivo/kit colorimétrico (comparador visual com pastilha/reagente DPD) utilizado para leitura rápida de cloro residual livre e pH nos pontos de coleta.", "app": "Lançada nos campos (01.02) Plaquinha 1x e (02.03) Plaquinha Extra do PAC 02/001."}, {"term": "Refile / Toalete", "cat": "Inspeção", "def": "Remoção cirúrgica com faca higienizada de pequenas contaminações externas, hematomas ou lesões localizadas para recuperar a carcaça.", "app": "Na lavagem de carcaças (item 7.3.9), o chuveiro de alta pressão (≥ 10 kgf/cm²) substitui o refile tradicional."}, {"term": "Repasse", "cat": "Depenagem", "def": "Revisão manual realizada por operadores logo após as depenadeiras mecânicas para retirar eventuais penas remanescentes.", "app": "Eleva a meta de eficiência de depenagem de ≥ 95% para ≥ 98% (item 7.2.1)."}, {"term": "Roda / Rodada", "cat": "Rotina CQ", "def": "Cada ciclo completo de inspeção ou coleta executado pelo monitor ao longo do turno (ex.: 9 rodadas horárias de PCC; Rodada 1 e Rodada 2 de PSO/BPF).", "app": "Organizada minuto a minuto na planilha do Turno 2."}];
+    const CUSTOM_KEY = 'cq_custom_gloss_producao';
+    let selectedLetter = 'ALL';
+
+    function getCustomEntries() {
+      try {
+        return JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomEntries(list) {
+      localStorage.setItem(CUSTOM_KEY, JSON.stringify(list));
+    }
+
+    function normalizeStr(s) {
+      return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+    }
+
+    function buildAlphaBar() {
+      const all = [...BASE_ENTRIES, ...getCustomEntries()];
+      const letters = new Set(all.map(item => normalizeStr(item.term).charAt(0)).filter(c => /[A-Z]/.test(c)));
+      const sorted = ['ALL', ...Array.from(letters).sort()];
+      const bar = document.getElementById('alphaBar');
+      bar.innerHTML = sorted.map(l => `
+        <button
+          class="alpha-btn ${selectedLetter === l ? 'active' : ''}"
+          onclick="setLetter('${l}')">${l === 'ALL' ? 'Todos' : l}</button>
+      `).join('');
+    }
+
+    function setLetter(l) {
+      selectedLetter = l;
+      buildAlphaBar();
+      renderTerms();
+    }
+
+    function renderTerms() {
+      const q = normalizeStr(document.getElementById('searchInput').value.trim());
+      const cat = document.getElementById('catFilter').value;
+      const all = [...getCustomEntries(), ...BASE_ENTRIES].sort((a, b) => a.term.localeCompare(b.term, 'pt-BR'));
+
+      const filtered = all.filter(item => {
+        if (cat !== 'ALL' && item.cat !== cat) return false;
+        if (selectedLetter !== 'ALL' && normalizeStr(item.term).charAt(0) !== selectedLetter) return false;
+        if (q) {
+          const hay = normalizeStr(`${item.term} ${item.cat} ${item.def} ${item.app || ''}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('countDisplay').textContent = `${filtered.length} termo(s)`;
+
+      const grid = document.getElementById('termsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div style="color:#94a3b8; padding:1.5rem; background:var(--surface); border-radius:10px; border:1px solid var(--border);">Nenhum termo encontrado para o filtro aplicado.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="term-card">
+          <div class="term-top">
+            <h2 class="term-title">${item.term}</h2>
+            <span class="term-tag">${item.cat}</span>
+          </div>
+          <p class="term-def">${item.def}</p>
+          ${item.app ? `<div class="term-app"><strong>Na prática:</strong> ${item.app}</div>` : ''}
+        </article>
+      `).join('');
+    }
+
+    function renderCustomList() {
+      const list = getCustomEntries();
+      const container = document.getElementById('customList');
+      if (!list.length) {
+        container.innerHTML = '<div style="font-size:0.84rem; color:#64748b;">Nenhum termo personalizado adicionado ainda.</div>';
+        return;
+      }
+      container.innerHTML = list.map((item, idx) => `
+        <div class="custom-item">
+          <div>
+            <strong style="color:var(--accent);">${item.term}</strong>
+            <span style="font-size:0.75rem; color:var(--purple); margin-left:0.4rem;">[${item.cat}]</span>
+            <div style="color:#cbd5e1; margin-top:0.2rem;">${item.def}</div>
+          </div>
+          <button class="btn-del" onclick="removeCustomTerm(${idx})">Excluir</button>
+        </div>
+      `).join('');
+    }
+
+    function addCustomTerm() {
+      const term = document.getElementById('newTerm').value.trim();
+      const cat = document.getElementById('newCat').value.trim() || 'Anotação Própria';
+      const def = document.getElementById('newDef').value.trim();
+      if (!term || !def) {
+        alert('Preencha pelo menos o termo/sigla e a definição.');
+        return;
+      }
+      const list = getCustomEntries();
+      list.unshift({ term, cat, def, app: 'Adicionado nas suas anotações pessoais.' });
+      saveCustomEntries(list);
+      document.getElementById('newTerm').value = '';
+      document.getElementById('newCat').value = '';
+      document.getElementById('newDef').value = '';
+      buildAlphaBar();
+      renderCustomList();
+      renderTerms();
+    }
+
+    function removeCustomTerm(idx) {
+      const list = getCustomEntries();
+      list.splice(idx, 1);
+      saveCustomEntries(list);
+      buildAlphaBar();
+      renderCustomList();
+      renderTerms();
+    }
+
+    buildAlphaBar();
+    renderCustomList();
+    renderTerms();
+  </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 14 • Integração com Supervisório Elipse E3 — Sistema EasyPAC e Automação</title>
+  <link rel="stylesheet" href="easypac.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 14 • Sistema & Dados</span>
+        <h1>Integração com Supervisório Elipse E3</h1>
+        <p class="subtitle">Monitoramento automatizado em tempo real de vazões (PAC 06/005), renovação de água (PAC 06/004) e rendimentos.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <a class="btn" href="../cronograma-turno2-easypac.html">Cronograma Turno 2</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> Nem tudo é digitado manualmente: o supervisório industrial <strong>Elipse E3</strong> coleta dados contínuos de hidrômetros e sensores ópticos da nórea, cruzando volume de água × aves abatidas e gerando relatórios diários com médias hora a hora.
+    </div>
+
+    
+        <section class="figure-card" aria-label="Esquema 04 • Fluxo de Integração: Sensores de Linha → Elipse E3 → Relatórios PAC 06">
+          <div class="figure-header">
+            <span class="figure-title">Esquema 04 • Fluxo de Integração: Sensores de Linha → Elipse E3 → Relatórios PAC 06</span>
+            <span class="figure-tag">Automação Industrial</span>
+          </div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 820 250" width="820" height="250" xmlns="http://www.w3.org/2000/svg">
+      <rect width="820" height="250" rx="8" fill="#0b1220"/>
+      <text x="410" y="25" fill="#38bdf8" font-size="14" font-weight="bold" text-anchor="middle">INTEGRAÇÃO SUPERVISÓRIO ELIPSE E3 × SENSORES DE LINHA × EASYPAC</text>
+
+      <rect x="40" y="52" width="225" height="170" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+      <text x="152" y="74" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">Sensores de Campo</text>
+      <text x="52" y="98" fill="#e2e8f0" font-size="10">• <tspan font-weight="bold">Hidrômetros / Medidores:</tspan></text>
+      <text x="60" y="112" fill="#cbd5e1" font-size="10">Volume em L/h e m³.</text>
+      <text x="52" y="134" fill="#e2e8f0" font-size="10">• <tspan font-weight="bold">Sensores de Nórea:</tspan></text>
+      <text x="60" y="148" fill="#cbd5e1" font-size="10">- Saída Depenagem</text>
+      <text x="60" y="162" fill="#cbd5e1" font-size="10">- Saída Evisceradora</text>
+      <text x="60" y="176" fill="#cbd5e1" font-size="10">- Saída Estação Vet. + DIF</text>
+      <text x="52" y="200" fill="#fbbf24" font-size="10" font-weight="bold">• Reset diário no início abate.</text>
+
+      <line x1="268" y1="137" x2="298" y2="137" stroke="#38bdf8" stroke-width="3"/>
+      <polygon points="298,132 308,137 298,142" fill="#38bdf8"/>
+
+      <rect x="310" y="52" width="220" height="170" rx="8" fill="#1e293b" stroke="#c084fc"/>
+      <text x="420" y="74" fill="#c084fc" font-size="12" font-weight="bold" text-anchor="middle">Supervisório Elipse E3</text>
+      <text x="322" y="98" fill="#e2e8f0" font-size="10">• Cruza volume × contagem</text>
+      <text x="330" y="112" fill="#cbd5e1" font-size="10">de aves/kg em tempo real.</text>
+      <text x="322" y="136" fill="#e2e8f0" font-size="10">• Aplica rendimentos (Quadro</text>
+      <text x="330" y="150" fill="#cbd5e1" font-size="10">31 — base 3,5 kg peso vivo).</text>
+      <text x="322" y="176" fill="#34d399" font-size="10" font-weight="bold">• Gera Relatórios Diários</text>
+      <text x="330" y="190" fill="#34d399" font-size="10" font-weight="bold">com médias hora a hora.</text>
+
+      <line x1="533" y1="137" x2="563" y2="137" stroke="#34d399" stroke-width="3"/>
+      <polygon points="563,132 573,137 563,142" fill="#34d399"/>
+
+      <rect x="575" y="52" width="205" height="170" rx="8" fill="#1e293b" stroke="#34d399"/>
+      <text x="677" y="74" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">Registros &amp; Verificação</text>
+      <text x="587" y="98" fill="#e2e8f0" font-size="10">• <tspan fill="#c084fc" font-weight="bold">PAC 06/004:</tspan> Renovação</text>
+      <text x="595" y="112" fill="#cbd5e1" font-size="10">Escaldagem e Chillers.</text>
+      <text x="587" y="134" fill="#e2e8f0" font-size="10">• <tspan fill="#c084fc" font-weight="bold">PAC 06/005:</tspan> Vazão dos</text>
+      <text x="595" y="148" fill="#cbd5e1" font-size="10">4 chuveiros evisceração.</text>
+      <text x="587" y="174" fill="#fbbf24" font-size="10" font-weight="bold">• Verificação Mensal:</text>
+      <text x="595" y="188" fill="#cbd5e1" font-size="10">Inspetor DGQ + Manutenção</text>
+      <text x="595" y="202" fill="#cbd5e1" font-size="10">com medidor portátil.</text>
+    </svg>
+          </div>
+          <p class="figure-caption">Como o supervisório Elipse E3 calcula vazões por ave e renovação por quilograma utilizando sensores de linha e a tabela de rendimento (Quadro 31).</p>
+        </section>
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Controles Automatizados no Elipse E3</h2>
+          <ul><li><strong>Vazão dos Chuveiros (PAC 06/005):</strong> Monitora continuamente Chuveiro do DIF (≥ 1,5 L/ave), Lavagem Pré-Post Mortem (≥ 0,4 L/ave), Alta Pressão PCC 1B (≥ 0,5 L/ave) e Lavagem Final (&gt; 1,5 L/carcaça).</li><li><strong>Renovação de Água (PAC 06/004):</strong> Controla Tanques de Escaldagem (≥ 8 m³/turno/tanque, transição às 14h), Pré-chiller (≥ 1,5 L/carcaça), Chiller (1,0 a 2,0 L/carcaça conforme peso) e Chillers de Miúdos/Cortes (≥ 1,5 L/kg).</li><li><strong>Reinício Diário:</strong> Todos os totalizadores são zerados automaticamente no início da jornada de abate para manter fidelidade por dia de produção.</li></ul>
+        </div>
+        <div class="card">
+          <h2>Lógica de Sensores, Rendimento e Verificação</h2>
+          <ul><li><strong>Mapeamento de Sensores:</strong> Saída da Estação Veterinária + linha do DIF (pré-resfriamento, chuveiro final, PCC 1B e DIF); saída do eviscerador (chuveiro pré-post mortem); depenagem (cabeça e pés).</li><li><strong>Cálculo por Rendimento (Base 3,5 kg):</strong> Para miúdos, cabeça, pés e pescoço, o Elipse E3 aplica os percentuais do Quadro 31 (Fígado 1,55%, Moela 1,05%, Coração 0,42%, Pescoço 1,06%, Pé 3,10%, Cabeça 1,75%) sobre o peso vivo de 3,5 kg/ave.</li><li><strong>Verificação Mensal in Loco:</strong> O Inspetor DGQ acompanha a manutenção com um medidor de fluxo portátil para validar a precisão dos sensores do Elipse E3.</li></ul>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Ponto Automatizado (Elipse E3)</th><th>Formulário</th><th>Limite Legal / Interno</th><th>Sensor de Referência</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="tag-code">Chuveiro do DIF</span></td><td><strong>PAC 06/005</strong></td><td>≥ 1,5 L/ave</td><td>Saída da Estação Veterinária</td></tr><tr><td><span class="tag-code">Chuveiro Pré-Inspeção Post Mortem</span></td><td><strong>PAC 06/005</strong></td><td>≥ 0,4 L/ave</td><td>Saída do eviscerador</td></tr><tr><td><span class="tag-code">Chuveiro Alta Pressão (PCC 1B)</span></td><td><strong>PAC 06/005</strong></td><td>≥ 0,5 L/ave</td><td>Saída da Estação Veterinária</td></tr><tr><td><span class="tag-code">Chuveiro Lavagem Final Carcaças</span></td><td><strong>PAC 06/005</strong></td><td>> 1,5 L/carcaça</td><td>Saída da Estação Veterinária</td></tr><tr><td><span class="tag-code">Escaldagem (por tanque)</span></td><td><strong>PAC 06/004</strong></td><td>≥ 8 m³/turno</td><td>Início/término turno (14h transição)</td></tr><tr><td><span class="tag-code">Pré-Chiller / Chiller Carcaças</span></td><td><strong>PAC 06/004</strong></td><td>Pré ≥ 1,5 L | Chiller 1,0–2,0 L/carc.</td><td>Saída Estação Vet. + linha DIF</td></tr><tr><td><span class="tag-code">Chillers Miúdos / Cortes / Partes</span></td><td><strong>PAC 06/004</strong></td><td>≥ 1,5 L/kg produto</td><td>Sensores linha × Quadro 31 (3,5 kg)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações Operacionais — Integração com Supervisório Elipse E3 (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="userNotes"
+        class="field-notes"
+        placeholder="Anote aqui onde fica o terminal/tela do Elipse E3 na sala da qualidade e como emitir o relatório diário..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 14">
+      <a href="visao-geral-easypac.html" class="">1. Visão Geral</a><a href="passagem-turno-lotes.html" class="">2. Passagem & Lotes</a><a href="mapa-codigos-celulas.html" class="">3. Códigos & Células</a><a href="regras-ciclos-tolerancia.html" class="">4. Ciclos & Tolerância</a><a href="integracao-elipse-e3.html" class="active">5. Elipse E3</a><a href="desvios-acoes-corretivas.html" class="">6. Desvios & Ações</a><a href="contingencia-via-fisica.html" class="">7. Contingência</a><a href="auditoria-rastreabilidade-sif.html" class="">8. Auditoria SIF</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_ep_elipse_e3';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

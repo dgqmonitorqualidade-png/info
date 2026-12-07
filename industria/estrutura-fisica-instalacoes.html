@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 04 • Estrutura Física e Instalações — Consulta Rápida CQ</title>
+  <link rel="stylesheet" href="industria-notes.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 04 • Abatedouros e Indústria Frigorífica</span>
+        <h1>Estrutura Física e Instalações</h1>
+        <p class="subtitle">Requisitos construtivos, barreiras sanitárias, climatização, iluminação, drenagem e água industrial.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> Defeitos estruturais (trincas no piso, ralos entupidos, condensação no teto, falta de água quente nos esterilizadores) são monitorados diariamente pelo CQ nos PACs de Manutenção (PAC 01), Água (PAC 02) e BPF (PAC 05).
+    </div>
+
+    
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Pisos, Paredes, Tetos e Aberturas</h2>
+          <ul><li><strong>Pisos:</strong> Impermeáveis, antiderrapantes, resistentes a impactos e ácidos orgânicos, com caimento adequado para canaletas/ralos sifonados e grelhas íntegras (PAC 01/005).</li><li><strong>Paredes e Cantos:</strong> Lisas, laváveis, de cor clara, impermeáveis e com cantos arredondados (abaulados) para evitar acúmulo de sujidades e biofilme.</li><li><strong>Forros e Telas:</strong> Lisos, sem gotejamento/condensação; janelas e aberturas protegidas com telas milimétricas removíveis e portas com fechamento automático.</li></ul>
+        </div>
+        <div class="card">
+          <h2>Utilidades, Barreiras e Instalações Sanitárias</h2>
+          <ul><li><strong>Barreiras Sanitárias:</strong> Lavatórios de acionamento não manual (joelho/pedal/sensor), sabonete líquido inodoro, sanitizante, papel toalha e lava-botas na entrada das áreas limpas.</li><li><strong>Esterilizadores de Facas/Chairas:</strong> Água circulante com transbordamento contínuo e temperatura mínima de 82,2 °C (PAC 08/002).</li><li><strong>Iluminação e Ventilação:</strong> Luminárias protegidas contra estilhaços; exaustão e pressão positiva nas áreas limpas para evitar condensação e entrada de contaminantes (PAC 01/004).</li></ul>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Elemento Estrutural</th><th>Parâmetro Técnico / Legal</th><th>PAC Relacionado</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Esterilizadores de Utensílios</strong></td><td><span class="tag-limit">Água ≥ 82,2 °C e transbordamento contínuo</span></td><td>PAC 08/002 / RIISPOA</td></tr><tr><td><strong>Águas Residuais / Drenagem</strong></td><td><span class="tag-limit">Canaletas desobstruídas, sem empoçamento, grelhas íntegras</span></td><td>PAC 01/005</td></tr><tr><td><strong>Ventilação e Exaustão</strong></td><td><span class="tag-limit">Fluxo de renovação de ar sem névoa ou condensação</span></td><td>PAC 01/004</td></tr><tr><td><strong>Água de Abastecimento</strong></td><td><span class="tag-limit">Cloro residual livre 0,2–2,0 mg/L e pH 6,0–9,5</span></td><td>PAC 02/001 / Port. 888</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações de Campo — Estrutura Física e Instalações (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="userNotes"
+        class="field-notes"
+        placeholder="Anote aqui pontos críticos estruturais da planta (setores com maior risco de condensação, localização de registros de vapor/água)..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 04">
+      <a href="tipos-estabelecimentos.html" class="">1. Estabelecimentos</a><a href="estrutura-fisica-instalacoes.html" class="active">2. Estrutura Física</a><a href="fluxogramas-industriais.html" class="">3. Fluxogramas</a><a href="equipamentos-maquinarios.html" class="">4. Equipamentos</a><a href="setores-produtivos.html" class="">5. Setores</a><a href="funcionamento-linhas.html" class="">6. Linhas</a><a href="fluxo-pessoas-produtos.html" class="">7. Fluxo Pessoas/Prod.</a><a href="pontos-controle.html" class="">8. Pontos de Controle</a><a href="riscos-operacionais.html" class="">9. Riscos Operacionais</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_ind_estrutura';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 06 • Pré-Resfriamento — Processo de Abate</title>
+  <link rel="stylesheet" href="abate-notes.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 06 • Processo de Abate</span>
+        <h1>Pré-Resfriamento</h1>
+        <p class="subtitle">Pré-chiller e chiller em contracorrente, temperaturas da água e carcaça, renovação (Elipse E3) e Drip Test.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> O pré-resfriamento por imersão (Portaria 210/1998) reduz rapidamente a temperatura muscular da carcaça de ~38 °C para ≤ 7 °C (ou ≤ 4 °C), bloqueando a multiplicação bacteriana. Ao mesmo tempo, controla a absorção de água (<em>Drip Test</em> ≤ 8%) e a classificação sanitária de pés.
+    </div>
+
+    <section class="figure-card" aria-label="Esquema 10 • Sistema de Pré-Chiller e Chiller em Contracorrente">
+      <div class="figure-header">
+        <span class="figure-title">Esquema 10 • Sistema de Pré-Chiller e Chiller em Contracorrente</span>
+        <span class="figure-tag">Etapa 10 • Cadeia do Frio</span>
+      </div>
+      <div class="svg-wrapper">
+        <svg viewBox="0 0 820 255" width="820" height="255" xmlns="http://www.w3.org/2000/svg">
+      <rect width="820" height="255" rx="8" fill="#0b1220"/>
+      <text x="410" y="25" fill="#38bdf8" font-size="14" font-weight="bold" text-anchor="middle">SISTEMA DE PRÉ-RESFRIAMENTO EM CONTRACORRENTE (PORTARIA 210/98 E PAC 06/004)</text>
+
+      <!-- Pré-Chiller -->
+      <rect x="45" y="55" width="320" height="130" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+      <text x="205" y="77" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">1º Estágio: Pré-Chiller (Limpeza &amp; Resfriamento)</text>
+      <text x="60" y="100" fill="#e2e8f0" font-size="11">• <tspan fill="#fbbf24" font-weight="bold">Temperatura Água:</tspan> Máximo 16,0 °C</text>
+      <text x="60" y="120" fill="#e2e8f0" font-size="11">• <tspan fill="#34d399" font-weight="bold">Renovação Água:</tspan> ≥ 1,5 L / carcaça</text>
+      <text x="60" y="140" fill="#e2e8f0" font-size="11">• <tspan font-weight="bold">Ponto Água P10:</tspan> Cloro residual livre (PAC 02)</text>
+      <text x="60" y="160" fill="#cbd5e1" font-size="10">Fluxo de água em sentido oposto ao das carcaças.</text>
+
+      <!-- Seta Carcaças -->
+      <line x1="368" y1="100" x2="442" y2="100" stroke="#fbbf24" stroke-width="3"/>
+      <polygon points="442,95 452,100 442,105" fill="#fbbf24"/>
+      <text x="405" y="90" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">Carcaças →</text>
+
+      <!-- Seta Água Contracorrente -->
+      <line x1="452" y1="140" x2="378" y2="140" stroke="#38bdf8" stroke-width="3"/>
+      <polygon points="378,135 368,140 378,145" fill="#38bdf8"/>
+      <text x="405" y="156" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">← Água Fria</text>
+
+      <!-- Chiller -->
+      <rect x="455" y="55" width="325" height="130" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+      <text x="617" y="77" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">2º Estágio: Chiller Principal (Resfriamento Final)</text>
+      <text x="470" y="100" fill="#e2e8f0" font-size="11">• <tspan fill="#38bdf8" font-weight="bold">Temperatura Água:</tspan> Máximo 4,0 °C (com gelo)</text>
+      <text x="470" y="120" fill="#e2e8f0" font-size="11">• <tspan fill="#34d399" font-weight="bold">Renovação:</tspan> ≥ 1,0 L (&lt;2,5kg) | ≥ 1,5 L (2,5–5kg)</text>
+      <text x="470" y="140" fill="#e2e8f0" font-size="11">• <tspan fill="#f87171" font-weight="bold">Saída Carcaça:</tspan> Máx. 7,0 °C (ou ≤ 4,0 °C)</text>
+      <text x="470" y="160" fill="#cbd5e1" font-size="10">Pontos Água P06 (Chiller) e P07 (Máq. Gelo).</text>
+
+      <!-- Rodapé Drip Test -->
+      <rect x="45" y="200" width="735" height="38" rx="6" fill="#1e293b" stroke="#c084fc"/>
+      <text x="410" y="223" fill="#e2e8f0" font-size="11" text-anchor="middle"><tspan fill="#c084fc" font-weight="bold">Teste de Absorção de Água (Drip Test — PAC 11/001):</tspan> Executado 2x/turno (21:13 e 23:48) • Limite legal máximo de absorção: <tspan fill="#f87171" font-weight="bold">8,0%</tspan>.</text>
+    </svg>
+      </div>
+      <p class="figure-caption">Gradiente térmico da água (≤ 16 °C no pré-chiller e ≤ 4 °C no chiller), renovação em contracorrente e teste de gotejamento (PAC 11/001).</p>
+    </section>
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Parâmetros Térmicos e Renovação (Portaria 210/98 & PAC 06)</h2>
+          <ul><li><strong>1º Estágio (Pré-Chiller):</strong> Temperatura da água <strong>≤ 16,0 °C</strong> e renovação mínima de <strong>1,5 L/carcaça</strong> (ponto de água P10).</li><li><strong>2º Estágio (Chiller Principal):</strong> Temperatura da água <strong>≤ 4,0 °C</strong> (alimentada por gelo em escamas — ponto P07 e ponto P06). Renovação mínima: <strong>≥ 1,0 L</strong> (&lt; 2,5 kg), <strong>≥ 1,5 L</strong> (2,5 a 5,0 kg) e <strong>≥ 2,0 L</strong> (&gt; 5,0 kg).</li><li><strong>Temperatura de Saída da Carcaça:</strong> Máximo de <strong>7,0 °C</strong> (ou <strong>≤ 4,0 °C</strong> quando destinada ao congelamento imediato ou exportação).</li></ul>
+        </div>
+        <div class="card">
+          <h2>Drip Test (PAC 11/001) e Classificação de Pés (7.4.1 / 7.4.2)</h2>
+          <ul><li><strong>Teste de Absorção de Água (PAC 11/001 — 21:13 e 23:48):</strong> Pesagem de carcaças antes do pré-chiller e após gotejamento na saída do chiller. Limite legal máximo de <strong>8,0%</strong> de água absorvida.</li><li><strong>Toalete de Pés Pré-Chiller (7.4.1):</strong> Avaliar 100 pés (2x/turno): ausência de cutícula e ausência de pé <strong>Tipo C</strong> (lesões extensas/múltiplas — POP 025).</li><li><strong>Classificação de Pés Pós-Chiller (7.4.2):</strong> Avaliar 100 pés na saída do chiller (2x/turno) garantindo <strong>ausência de fraturas expostas</strong> antes da embalagem.</li></ul>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Ponto de Controle</th><th>Limite Legal / Operacional</th><th>Monitoramento / Registro</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Água Pré-Chiller / Chiller</strong></td><td><span class="tag-limit">Máx. 16,0 °C / Máx. 4,0 °C</span></td><td>PAC 08 + Cloro P10 (21:00) e P06 (17:30)</td></tr><tr><td><strong>Renovação de Água (Elipse E3)</strong></td><td><span class="tag-limit">Pré: ≥ 1,5 L | Chiller: 1,0 a 2,0 L/carc.</span></td><td>PAC 06/004 — Supervisório Elipse E3</td></tr><tr><td><strong>Saída de Carcaça do Chiller</strong></td><td><span class="tag-limit">Máximo 7,0 °C (ou ≤ 4,0 °C)</span></td><td>PAC 08 — Centro térmico da musculatura</td></tr><tr><td><strong>Absorção de Água (Drip Test)</strong></td><td><span class="tag-limit">Máximo 8,0%</span></td><td>PAC 11/001 — 2x/turno (21:13 e 23:48)</td></tr><tr><td><strong>Pés Pré e Pós-Chiller</strong></td><td><span class="tag-limit">0% Tipo C / 0% cutícula / 0% fratura exposta</span></td><td>PAC 06/001 (7.4.1 e 7.4.2 — n = 100)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações Operacionais & de Linha — Pré-Resfriamento (Salvo automaticamente)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="userNotes"
+        class="field-notes"
+        placeholder="Anote aqui o tempo médio de retenção das carcaças nos chillers e o procedimento de pesagem do Drip Test..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 06">
+      <a href="recepcao-transporte.html" class="">1. Recepção</a><a href="pendura.html" class="">2. Pendura</a><a href="insensibilizacao.html" class="">3. Insensib.</a><a href="sangria.html" class="">4. Sangria</a><a href="escaldagem.html" class="">5. Escaldagem</a><a href="depenagem.html" class="">6. Depenagem</a><a href="evisceracao.html" class="">7. Evisceração</a><a href="inspecao-post-mortem.html" class="">8. Insp. Post Mortem</a><a href="lavagem.html" class="">9. Lavagem</a><a href="pre-resfriamento.html" class="active">10. Pré-Resfr.</a><a href="cortes-desossa.html" class="">11. Cortes</a><a href="embalagem.html" class="">12. Embalagem</a><a href="congelamento-armazenamento.html" class="">13. Congelamento</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_abate_pre_resfriamento';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

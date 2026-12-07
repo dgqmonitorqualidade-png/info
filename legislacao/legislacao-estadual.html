@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legislação Estadual (Paraná) — Anotações de Consulta Rápida</title>
+  <link rel="stylesheet" href="legislacao-notes.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 02 • Consulta Rápida</span>
+        <h1>Legislação Estadual (Paraná)</h1>
+        <p class="subtitle">Normas estaduais, ADAPAR, SIP/POA e exigências sanitárias complementares no Paraná.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="https://www.legislacao.pr.gov.br/" target="_blank" rel="noopener noreferrer">
+          Abrir Casa Civil — Legislação PR ↗
+        </a>
+        <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> Mesmo em frigoríficos sob inspeção federal (SIF), a legislação estadual do Paraná (ADAPAR e Secretaria de Saúde - SESA/PR) rege aspectos como trânsito animal (GTA), sanidade avícola no campo, licenciamento ambiental (IAT) e saúde do trabalhador.
+    </div>
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Órgãos Estaduais no Paraná</h2>
+          <ul><li><strong>ADAPAR (Agência de Defesa Agropecuária do PR):</strong> Fiscaliza a sanidade animal nas granjas, emissão de GTA (Guia de Trânsito Animal) e o SIP/POA.</li><li><strong>SESA / Vigilância Sanitária PR:</strong> Rege normas de saúde ocupacional e estabelecimentos varejistas/alimentícios estaduais.</li><li><strong>IAT (Instituto Água e Terra):</strong> Fiscaliza outorga de água, lançamento de efluentes e resíduos sólidos industriais.</li></ul>
+        </div>
+        
+        <div class="card">
+          <h2>Pontos de Atenção na Recepção</h2>
+          <ul><li><strong>Conferência de GTA e Boletim Sanitário:</strong> Lotes de aves só podem ser abatidos com documentação sanitária regularizada e dentro da validade.</li><li><strong>Jejum e Dieta Hídrica:</strong> Verificação documental do horário de retirada de ração na granja para evitar contaminação fecal no abate.</li><li><strong>Notificação de Doenças:</strong> Suspeitas sanitárias na plataforma devem ser comunicadas imediatamente ao SIF.</li></ul>
+        </div>
+        
+    </div>
+
+    <table class="param-table">
+      <thead>
+        <tr><th>Documento / Órgão</th><th>Finalidade</th><th>Verificação</th></tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>GTA (ADAPAR)</strong></td>
+          <td><span class="tag-limit">Trânsito legal e sanitário das aves</span></td>
+          <td>Conferir origem, quantidade e validade</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Boletim Sanitário</strong></td>
+          <td><span class="tag-limit">Histórico de saúde e medicamentos no lote</span></td>
+          <td>Verificar período de carência de fármacos</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Licença IAT</strong></td>
+          <td><span class="tag-limit">Controle ambiental e ETE</span></td>
+          <td>Monitorar vazão e parâmetros de descarte</td>
+        </tr>
+        
+      </tbody>
+    </table>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações de Campo / Planta (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea 
+        id="userNotes" 
+        class="field-notes" 
+        placeholder="Anote aqui normas específicas da ADAPAR, SESA/PR ou procedimentos de recepção de lotes..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação entre normas">
+      <a href="legislacao-federal.html" class="">Federal</a><a href="legislacao-estadual.html" class="active">Estadual PR</a><a href="mapa-inspecao.html" class="">MAPA / SIF</a><a href="riispoa.html" class="">RIISPOA</a><a href="normas-sanitarias.html" class="">Sanitárias & Água</a><a href="bem-estar-animal.html" class="">Bem-Estar Animal</a><a href="regulamentos-tecnicos.html" class="">Portaria 210 / RTIQs</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_leg_estadual';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    // Carregar anotações salvas
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    // Salvar automaticamente ao digitar
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

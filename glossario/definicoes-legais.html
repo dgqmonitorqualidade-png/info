@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 12 • Definições Legais — Glossário Técnico</title>
+  <link rel="stylesheet" href="glossario.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 12 • Glossário Técnico</span>
+        <h1>Definições Legais</h1>
+        <p class="subtitle">Conceitos jurídicos e definições oficiais extraídas do Decreto nº 9.013/2017 (RIISPOA) e Portarias do MAPA.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Como usar:</strong> Definições formais que fundamentam autos de infração, termos de apreensão, condenações sanitárias e auditorias do Serviço de Inspeção Federal (SIF).
+    </div>
+
+    <div class="search-bar">
+      <input
+        type="text"
+        id="searchInput"
+        class="input-ctrl"
+        placeholder="Pesquisar termo, sigla, definição ou aplicação na planta..."
+        oninput="renderTerms()" />
+      <select id="catFilter" class="input-ctrl" onchange="renderTerms()">
+        <option value="ALL">Todas as Categorias</option><option value="Abate Humanitário">Abate Humanitário</option><option value="Auditoria">Auditoria</option><option value="Definição Oficial">Definição Oficial</option><option value="Destinação">Destinação</option><option value="Fiscalização">Fiscalização</option><option value="Inspeção">Inspeção</option><option value="Julgamento SIF">Julgamento SIF</option><option value="RIISPOA">RIISPOA</option><option value="Segurança">Segurança</option><option value="Água">Água</option>
+      </select>
+      <div id="countDisplay" class="count-pill">12 termos</div>
+    </div>
+
+    <div id="alphaBar" class="alpha-bar" aria-label="Filtro alfabético"></div>
+
+    <div id="termsGrid" class="terms-grid"></div>
+
+    <!-- MEUS TERMOS ADICIONADOS -->
+    <section class="custom-box">
+      <div class="custom-header">
+        <h2>Adicionar Meus Próprios Termos / Siglas da Planta (Salvo no navegador)</h2>
+        <span style="font-size:0.8rem; color:#94a3b8;">Fica integrado à busca desta página</span>
+      </div>
+      <div class="add-form">
+        <input type="text" id="newTerm" class="input-ctrl" placeholder="Termo ou Sigla (ex: PAC 10)" />
+        <input type="text" id="newCat" class="input-ctrl" placeholder="Categoria (ex: Laboratório)" />
+        <input type="text" id="newDef" class="input-ctrl" placeholder="Definição rápida e onde se aplica..." />
+        <button class="btn btn-primary" onclick="addCustomTerm()">+ Adicionar</button>
+      </div>
+      <div id="customList" class="custom-list"></div>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 12">
+      <a href="termos-tecnicos.html" class="">1. Termos Técnicos</a><a href="siglas-abreviacoes.html" class="">2. Siglas e Abreviações</a><a href="terminologia-cientifica.html" class="">3. Terminologia Científica</a><a href="expressao-producao.html" class="">4. Expressões da Produção</a><a href="definicoes-legais.html" class="active">5. Definições Legais</a>
+    </nav>
+  </div>
+
+  <script>
+    const BASE_ENTRIES = [{"term": "Abatedouro Frigorífico (Art. 18 RIISPOA)", "cat": "RIISPOA", "def": "Estabelecimento destinado ao abate dos animais produtores de carne, à recepção, à manipulação, ao acondicionamento, à rotulagem, à armazenagem e à expedição dos produtos oriundos do abate, dotado de instalações de frio industrial.", "app": "Enquadramento legal da planta onde você atua."}, {"term": "Adulteração / Fraude (Art. 505 RIISPOA)", "cat": "RIISPOA", "def": "Qualquer operação que altere a composição, peso ou qualidade do produto para enganar o consumidor, incluindo adição excessiva de água acima do limite legal.", "app": "O Drip Test (≤ 8,0% — PAC 11/001) previne a fraude econômica por absorção de água."}, {"term": "Apreensão Cautelar", "cat": "Fiscalização", "def": "Medida administrativa preventiva aplicada pelo SIF ou pela Garantia da Qualidade (retenção/bloqueio) para segregar lotes suspeitos até resultado laboratorial ou reprocesso.", "app": "Prevista nas ações corretivas do PAC 06/004 e 06/005 (bloquear produto e enviar ao PAC 10)."}, {"term": "Bem-Estar Animal (Portaria MAPA 365/2021)", "cat": "Abate Humanitário", "def": "Estado físico e mental de um animal em relação às condições em que vive e morre, exigindo manejo pré-abate sem dor, medo ou sofrimento evitável.", "app": "Fiscalizado com rigor desde a granja/transporte até a morte cerebral na sangria."}, {"term": "Condenação Total", "cat": "Julgamento SIF", "def": "Destinação obrigatória de toda a carcaça e suas vísceras para a fábrica de produtos não comestíveis (graxaria/farinhas) ou destruição, quando apresentam processos patológicos sistêmicos.", "app": "Ex.: septicemia, caquexia, icterícia, colibacilose generalizada ou ave mal sangrada."}, {"term": "Contaminação (PAC 06 / RIISPOA)", "cat": "Definição Oficial", "def": "Presença de substâncias ou agentes estranhos de origem biológica, química ou física que sejam considerados nocivos à saúde pública ou comprometam a inocuidade do alimento.", "app": "Base para os controles de tolerância zero no PCC 3B."}, {"term": "Inocuidade dos Alimentos", "cat": "Segurança", "def": "Garantia de que o alimento não causará dano à saúde do consumidor quando preparado e ingerido de acordo com o uso a que se destina.", "app": "Objetivo central de todos os PACs e do plano APPCC."}, {"term": "Inspeção Ante Mortem", "cat": "Inspeção", "def": "Exame documental e visual dos lotes de aves vivas na plataforma de recepção antes do abate, avaliando estado sanitário, mortalidade (DOA) e bem-estar.", "app": "Realizada antes da liberação do lote para a pendura."}, {"term": "Inspeção Post Mortem", "cat": "Inspeção", "def": "Exame sistemático das carcaças, órgãos e vísceras imediatamente após a evisceração (Linhas A, B, C e DIF) para julgar sua aptidão ao consumo humano.", "app": "Executada pela equipe oficial do SIF com apoio das linhas de revisão."}, {"term": "Padrão de Potabilidade (Portaria GM/MS 888/2021)", "cat": "Água", "def": "Conjunto de valores permitidos para parâmetros físicos, químicos e microbiológicos que tornam a água própria para consumo humano e uso na indústria de alimentos.", "app": "Exige cloro residual livre entre 0,2 e 2,0 mg/L e pH entre 6,0 e 9,5."}, {"term": "Produtos Não Comestíveis", "cat": "Destinação", "def": "Resíduos do abate, vísceras condenadas, penas, sangue e carcaças descartadas destinados à fabricação de farinhas e óleos animais, sem trânsito pelas áreas limpas.", "app": "Devem ser acondicionados exclusivamente em recipientes/caixas vermelhas identificadas."}, {"term": "Verificação Oficial vs. Autocontrole", "cat": "Auditoria", "def": "Autocontrole é a execução e monitoramento contínuo feito pela empresa (Monitores/Inspetores DGQ); Verificação Oficial é a auditoria realizada pelo SIF (Circular 175/2005) para comprovar se o autocontrole funciona.", "app": "A assinatura e os horários lançados no EasyPAC são a evidência auditada pelo SIF."}];
+    const CUSTOM_KEY = 'cq_custom_gloss_legais';
+    let selectedLetter = 'ALL';
+
+    function getCustomEntries() {
+      try {
+        return JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomEntries(list) {
+      localStorage.setItem(CUSTOM_KEY, JSON.stringify(list));
+    }
+
+    function normalizeStr(s) {
+      return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+    }
+
+    function buildAlphaBar() {
+      const all = [...BASE_ENTRIES, ...getCustomEntries()];
+      const letters = new Set(all.map(item => normalizeStr(item.term).charAt(0)).filter(c => /[A-Z]/.test(c)));
+      const sorted = ['ALL', ...Array.from(letters).sort()];
+      const bar = document.getElementById('alphaBar');
+      bar.innerHTML = sorted.map(l => `
+        <button
+          class="alpha-btn ${selectedLetter === l ? 'active' : ''}"
+          onclick="setLetter('${l}')">${l === 'ALL' ? 'Todos' : l}</button>
+      `).join('');
+    }
+
+    function setLetter(l) {
+      selectedLetter = l;
+      buildAlphaBar();
+      renderTerms();
+    }
+
+    function renderTerms() {
+      const q = normalizeStr(document.getElementById('searchInput').value.trim());
+      const cat = document.getElementById('catFilter').value;
+      const all = [...getCustomEntries(), ...BASE_ENTRIES].sort((a, b) => a.term.localeCompare(b.term, 'pt-BR'));
+
+      const filtered = all.filter(item => {
+        if (cat !== 'ALL' && item.cat !== cat) return false;
+        if (selectedLetter !== 'ALL' && normalizeStr(item.term).charAt(0) !== selectedLetter) return false;
+        if (q) {
+          const hay = normalizeStr(`${item.term} ${item.cat} ${item.def} ${item.app || ''}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('countDisplay').textContent = `${filtered.length} termo(s)`;
+
+      const grid = document.getElementById('termsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div style="color:#94a3b8; padding:1.5rem; background:var(--surface); border-radius:10px; border:1px solid var(--border);">Nenhum termo encontrado para o filtro aplicado.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="term-card">
+          <div class="term-top">
+            <h2 class="term-title">${item.term}</h2>
+            <span class="term-tag">${item.cat}</span>
+          </div>
+          <p class="term-def">${item.def}</p>
+          ${item.app ? `<div class="term-app"><strong>Na prática:</strong> ${item.app}</div>` : ''}
+        </article>
+      `).join('');
+    }
+
+    function renderCustomList() {
+      const list = getCustomEntries();
+      const container = document.getElementById('customList');
+      if (!list.length) {
+        container.innerHTML = '<div style="font-size:0.84rem; color:#64748b;">Nenhum termo personalizado adicionado ainda.</div>';
+        return;
+      }
+      container.innerHTML = list.map((item, idx) => `
+        <div class="custom-item">
+          <div>
+            <strong style="color:var(--accent);">${item.term}</strong>
+            <span style="font-size:0.75rem; color:var(--purple); margin-left:0.4rem;">[${item.cat}]</span>
+            <div style="color:#cbd5e1; margin-top:0.2rem;">${item.def}</div>
+          </div>
+          <button class="btn-del" onclick="removeCustomTerm(${idx})">Excluir</button>
+        </div>
+      `).join('');
+    }
+
+    function addCustomTerm() {
+      const term = document.getElementById('newTerm').value.trim();
+      const cat = document.getElementById('newCat').value.trim() || 'Anotação Própria';
+      const def = document.getElementById('newDef').value.trim();
+      if (!term || !def) {
+        alert('Preencha pelo menos o termo/sigla e a definição.');
+        return;
+      }
+      const list = getCustomEntries();
+      list.unshift({ term, cat, def, app: 'Adicionado nas suas anotações pessoais.' });
+      saveCustomEntries(list);
+      document.getElementById('newTerm').value = '';
+      document.getElementById('newCat').value = '';
+      document.getElementById('newDef').value = '';
+      buildAlphaBar();
+      renderCustomList();
+      renderTerms();
+    }
+
+    function removeCustomTerm(idx) {
+      const list = getCustomEntries();
+      list.splice(idx, 1);
+      saveCustomEntries(list);
+      buildAlphaBar();
+      renderCustomList();
+      renderTerms();
+    }
+
+    buildAlphaBar();
+    renderCustomList();
+    renderTerms();
+  </script>
+</body>
+</html>

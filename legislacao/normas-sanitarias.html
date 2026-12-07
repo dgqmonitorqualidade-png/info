@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Normas Sanitárias, Água e Patógenos — Anotações de Consulta Rápida</title>
+  <link rel="stylesheet" href="legislacao-notes.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 02 • Consulta Rápida</span>
+        <h1>Normas Sanitárias, Água e Patógenos</h1>
+        <p class="subtitle">Potabilidade da água (Portaria 888/2021), BPF (Portaria 368/1997) e controle de Salmonella.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="https://www.gov.br/anvisa/pt-br/assuntos/regulamentacao/legislacao/bibliotecas-tematicas/arquivos/alimentos" target="_blank" rel="noopener noreferrer">
+          Abrir Biblioteca de Alimentos ANVISA ↗
+        </a>
+        <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> Você mede diariamente cloro e pH nos pontos de água da fábrica e monitora barreiras sanitárias contra microrganismos patogênicos como <em>Salmonella</em> spp. e <em>Campylobacter</em>.
+    </div>
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Controle de Água (Portaria GM/MS 888/2021)</h2>
+          <ul><li><strong>Cloro Residual Livre (CRL):</strong> Mínimo obrigatório de 0,2 mg/L (ppm) e máximo recomendado de 2,0 mg/L na rede de abastecimento.</li><li><strong>Faixa de pH:</strong> Deve ser mantida entre 6,0 e 9,5 (ideal próximo a 6,5–7,5 para máxima eficiência do cloro).</li><li><strong>Ação Corretiva:</strong> Se cloro < 0,2 ppm, verificar dosadora, retestar ponto e acionar manutenção/supervisão imediatamente.</li></ul>
+        </div>
+        
+        <div class="card">
+          <h2>Controle Microbiológico e BPF</h2>
+          <ul><li><strong>Portaria MAPA 368/1997:</strong> Define condições de piso, paredes, iluminação, ventilação, controle integrado de pragas e saúde dos manipuladores.</li><li><strong>IN/Portaria de Salmonella (Portaria SDA 74/2019):</strong> Monitoramento oficial e autocontrole de carcaças pós-chiller; ciclos de amostragem e planos de ação.</li></ul>
+        </div>
+        
+    </div>
+
+    <table class="param-table">
+      <thead>
+        <tr><th>Parâmetro</th><th>Limite Legal / Padrão</th><th>Frequência Típica</th></tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>Cloro Residual Livre</strong></td>
+          <td><span class="tag-limit">0,2 a 2,0 mg/L (ppm)</span></td>
+          <td>A cada 2 horas / por turno</td>
+        </tr>
+        
+        <tr>
+          <td><strong>pH da Água</strong></td>
+          <td><span class="tag-limit">6,0 a 9,5</span></td>
+          <td>A cada 2 horas / por turno</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Turbidez</strong></td>
+          <td><span class="tag-limit">Máximo 5,0 uT (saída tratamento 0,5 uT)</span></td>
+          <td>Diária / conforme PAC</td>
+        </tr>
+        
+      </tbody>
+    </table>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações de Campo / Planta (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea 
+        id="userNotes" 
+        class="field-notes" 
+        placeholder="Anote aqui os pontos de coleta de água da sua rota (ex: Ponto 01 Evisceração, Ponto 02 Chiller...) e padrões internos..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação entre normas">
+      <a href="legislacao-federal.html" class="">Federal</a><a href="legislacao-estadual.html" class="">Estadual PR</a><a href="mapa-inspecao.html" class="">MAPA / SIF</a><a href="riispoa.html" class="">RIISPOA</a><a href="normas-sanitarias.html" class="active">Sanitárias & Água</a><a href="bem-estar-animal.html" class="">Bem-Estar Animal</a><a href="regulamentos-tecnicos.html" class="">Portaria 210 / RTIQs</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_leg_sanitarias';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    // Carregar anotações salvas
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    // Salvar automaticamente ao digitar
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

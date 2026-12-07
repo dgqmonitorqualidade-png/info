@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 12 • Termos Técnicos — Glossário Técnico</title>
+  <link rel="stylesheet" href="glossario.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 12 • Glossário Técnico</span>
+        <h1>Termos Técnicos</h1>
+        <p class="subtitle">Vocabulário técnico-industrial utilizado nos Programas de Autocontrole (PACs), equipamentos e processos frigoríficos.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Como usar:</strong> Consulte rapidamente os conceitos operacionais de engenharia de alimentos, frigorífico de aves e automação (EasyPAC e Elipse E3) utilizados nas planilhas e auditorias.
+    </div>
+
+    <div class="search-bar">
+      <input
+        type="text"
+        id="searchInput"
+        class="input-ctrl"
+        placeholder="Pesquisar termo, sigla, definição ou aplicação na planta..."
+        oninput="renderTerms()" />
+      <select id="catFilter" class="input-ctrl" onchange="renderTerms()">
+        <option value="ALL">Todas as Categorias</option><option value="APPCC">APPCC</option><option value="Abate">Abate</option><option value="Conservação">Conservação</option><option value="Equipamentos">Equipamentos</option><option value="Evisceração">Evisceração</option><option value="Gestão">Gestão</option><option value="Higiene">Higiene</option><option value="Inspeção">Inspeção</option><option value="Metrologia">Metrologia</option><option value="Processo">Processo</option><option value="Qualidade">Qualidade</option><option value="Sanidade">Sanidade</option><option value="Tecnologia">Tecnologia</option><option value="Água">Água</option>
+      </select>
+      <div id="countDisplay" class="count-pill">18 termos</div>
+    </div>
+
+    <div id="alphaBar" class="alpha-bar" aria-label="Filtro alfabético"></div>
+
+    <div id="termsGrid" class="terms-grid"></div>
+
+    <!-- MEUS TERMOS ADICIONADOS -->
+    <section class="custom-box">
+      <div class="custom-header">
+        <h2>Adicionar Meus Próprios Termos / Siglas da Planta (Salvo no navegador)</h2>
+        <span style="font-size:0.8rem; color:#94a3b8;">Fica integrado à busca desta página</span>
+      </div>
+      <div class="add-form">
+        <input type="text" id="newTerm" class="input-ctrl" placeholder="Termo ou Sigla (ex: PAC 10)" />
+        <input type="text" id="newCat" class="input-ctrl" placeholder="Categoria (ex: Laboratório)" />
+        <input type="text" id="newDef" class="input-ctrl" placeholder="Definição rápida e onde se aplica..." />
+        <button class="btn btn-primary" onclick="addCustomTerm()">+ Adicionar</button>
+      </div>
+      <div id="customList" class="custom-list"></div>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 12">
+      <a href="termos-tecnicos.html" class="active">1. Termos Técnicos</a><a href="siglas-abreviacoes.html" class="">2. Siglas e Abreviações</a><a href="terminologia-cientifica.html" class="">3. Terminologia Científica</a><a href="expressao-producao.html" class="">4. Expressões da Produção</a><a href="definicoes-legais.html" class="">5. Definições Legais</a>
+    </nav>
+  </div>
+
+  <script>
+    const BASE_ENTRIES = [{"term": "Ação Corretiva", "cat": "Qualidade", "def": "Medida imediata adotada sobre o processo e sobre o produto quando um monitoramento identifica desvio fora do limite crítico ou operacional.", "app": "No PAC 06, possui fluxo sequencial: se a 1ª ação não resolver, aplica-se a próxima até eliminar o desvio."}, {"term": "Ação Preventiva", "cat": "Qualidade", "def": "Ação tomada para eliminar a causa de uma potencial não conformidade antes que o desvio ocorra na linha.", "app": "Ex.: ajuste de equipamentos conforme o peso médio do lote antes do início do abate."}, {"term": "Aproveitamento Condicional / Parcial", "cat": "Inspeção", "def": "Destinação dada pelo SIF a carcaças ou partes com alterações localizadas que, após remoção da porção afetada (toalete/refile) ou tratamento térmico, tornam-se aptas ao consumo.", "app": "Diferente da condenação total, aproveita as porções sãs da carcaça."}, {"term": "Autolavagem", "cat": "Equipamentos", "def": "Sistema contínuo de aspersão de água pressurizada sobre lâminas, discos de corte, pinças, nóreas e esteiras durante a produção.", "app": "Monitorado 2x/turno no PAC 06/001 (sangria, corte de pés, cloaca, abridora, evisceradora e 6 pontos de nórea/esteira)."}, {"term": "Barreira Sanitária", "cat": "Higiene", "def": "Conjunto físico obrigatório na entrada das áreas limpas composto por lavatórios de acionamento não manual, sabonete bactericida, sanitizante, papel toalha e lava-botas.", "app": "Auditado 2x/turno no PAC 05/003."}, {"term": "Binômio Tempo × Temperatura", "cat": "Tecnologia", "def": "Relação controlada entre duração de exposição e temperatura aplicada para obter efeito tecnológico ou microbiológico sem danificar o produto.", "app": "Essencial na escaldagem (51–60 °C), esterilizadores (≥ 82,2 °C) e pré-resfriamento."}, {"term": "Cadeia do Frio", "cat": "Conservação", "def": "Manutenção ininterrupta de baixas temperaturas desde o pré-resfriamento (chiller ≤ 4 °C), salas de cortes (≤ 12 °C), túnel (-35 °C) até expedição e transporte.", "app": "Qualquer quebra térmica acelera a multiplicação de patógenos e deteriorantes."}, {"term": "Calibração vs. Aferição", "cat": "Metrologia", "def": "Calibração é a comparação formal com padrão rastreável (RBC) emitindo certificado; aferição/verificação é a checagem rotineira de exatidão antes do uso.", "app": "Controlados no PAC 01 (Manutenção e Calibração) para termômetros, manômetros e balanças."}, {"term": "Cloro Residual Livre (CRL)", "cat": "Água", "def": "Fração de cloro disponível na água (ácido hipocloroso + íon hipoclorito) após satisfazer a demanda orgânica, com poder bactericida imediato.", "app": "Portaria 888/2021 exige 0,2 a 2,0 mg/L (ppm) nos pontos P01 a P11 (PAC 02/001)."}, {"term": "Contaminação Cruzada", "cat": "Sanidade", "def": "Transferência direta ou indireta de microrganismos, substâncias químicas ou corpos estranhos de uma área, equipamento ou produto contaminado para um produto limpo.", "app": "Prevenida pela segregação área suja/limpa, autolavagens e código de cores de caixas."}, {"term": "Drip Test (Teste de Absorção)", "cat": "Qualidade", "def": "Ensaio gravimétrico que compara o peso da carcaça antes do pré-chiller e após gotejamento na saída do chiller para medir o percentual de água incorporada.", "app": "PAC 11/001 (2x/turno no Turno 2: 21:13 e 23:48); limite legal máximo de 8,0%."}, {"term": "Eletronarcose", "cat": "Abate", "def": "Insensibilização elétrica por imersão da cabeça da ave em cuba de água eletrificada, provocando estado epiléptico generalizado e perda imediata de consciência.", "app": "Portaria 365/2021: exposição ≥ 4 s e intervalo até a sangria ≤ 12 s."}, {"term": "Evisceração Retardada", "cat": "Processo", "def": "Ocorrência de parada não programada da linha de abate/evisceração em que as carcaças permanecem com vísceras na cavidade além do fluxo normal.", "app": "PAC 06/002: miúdos ≤ 45 min; carcaças ≤ 60 min (acima disso, descarte total)."}, {"term": "Fluxo em Contracorrente", "cat": "Tecnologia", "def": "Sistema hidráulico em que a água limpa e fria entra na extremidade de saída das carcaças e escoa na extremidade de entrada.", "app": "Usado nos tanques de escaldagem e chillers para garantir que a carcaça saia na água mais limpa."}, {"term": "Limite Crítico", "cat": "APPCC", "def": "Valor máximo ou mínimo mensurável (temperatura, pressão, tempo, pH, cloro) que separa o aceitável do inaceitável quanto à segurança do alimento.", "app": "Ex.: pressão chuveiro PCC 1B ≥ 10 kgf/cm²; esterilizador ≥ 82,2 °C."}, {"term": "Não Conformidade (NC)", "cat": "Qualidade", "def": "Descumprimento de um requisito legal, padrão interno de PAC/POP ou especificação de cliente.", "app": "Exige registro imediato, ação corretiva sobre produto/processo e verificação de efetividade."}, {"term": "Rastreabilidade", "cat": "Gestão", "def": "Capacidade de reconstituir o histórico, a aplicação e a localização de um lote desde a granja de origem, turno e linha até a expedição.", "app": "Garantida pelo cruzamento de GTA, horários EasyPAC e rotulagem (IN 22/2005)."}, {"term": "Sincronia Carcaça × Vísceras", "cat": "Evisceração", "def": "Correspondência exata de 100% entre cada carcaça na nórea e seu respectivo pacote de vísceras na gancheira paralela até a inspeção post mortem.", "app": "Monitorada 2x/turno por 2 min no PAC 06 (item 7.3.4)."}];
+    const CUSTOM_KEY = 'cq_custom_gloss_termos_tecnicos';
+    let selectedLetter = 'ALL';
+
+    function getCustomEntries() {
+      try {
+        return JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomEntries(list) {
+      localStorage.setItem(CUSTOM_KEY, JSON.stringify(list));
+    }
+
+    function normalizeStr(s) {
+      return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+    }
+
+    function buildAlphaBar() {
+      const all = [...BASE_ENTRIES, ...getCustomEntries()];
+      const letters = new Set(all.map(item => normalizeStr(item.term).charAt(0)).filter(c => /[A-Z]/.test(c)));
+      const sorted = ['ALL', ...Array.from(letters).sort()];
+      const bar = document.getElementById('alphaBar');
+      bar.innerHTML = sorted.map(l => `
+        <button
+          class="alpha-btn ${selectedLetter === l ? 'active' : ''}"
+          onclick="setLetter('${l}')">${l === 'ALL' ? 'Todos' : l}</button>
+      `).join('');
+    }
+
+    function setLetter(l) {
+      selectedLetter = l;
+      buildAlphaBar();
+      renderTerms();
+    }
+
+    function renderTerms() {
+      const q = normalizeStr(document.getElementById('searchInput').value.trim());
+      const cat = document.getElementById('catFilter').value;
+      const all = [...getCustomEntries(), ...BASE_ENTRIES].sort((a, b) => a.term.localeCompare(b.term, 'pt-BR'));
+
+      const filtered = all.filter(item => {
+        if (cat !== 'ALL' && item.cat !== cat) return false;
+        if (selectedLetter !== 'ALL' && normalizeStr(item.term).charAt(0) !== selectedLetter) return false;
+        if (q) {
+          const hay = normalizeStr(`${item.term} ${item.cat} ${item.def} ${item.app || ''}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('countDisplay').textContent = `${filtered.length} termo(s)`;
+
+      const grid = document.getElementById('termsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div style="color:#94a3b8; padding:1.5rem; background:var(--surface); border-radius:10px; border:1px solid var(--border);">Nenhum termo encontrado para o filtro aplicado.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="term-card">
+          <div class="term-top">
+            <h2 class="term-title">${item.term}</h2>
+            <span class="term-tag">${item.cat}</span>
+          </div>
+          <p class="term-def">${item.def}</p>
+          ${item.app ? `<div class="term-app"><strong>Na prática:</strong> ${item.app}</div>` : ''}
+        </article>
+      `).join('');
+    }
+
+    function renderCustomList() {
+      const list = getCustomEntries();
+      const container = document.getElementById('customList');
+      if (!list.length) {
+        container.innerHTML = '<div style="font-size:0.84rem; color:#64748b;">Nenhum termo personalizado adicionado ainda.</div>';
+        return;
+      }
+      container.innerHTML = list.map((item, idx) => `
+        <div class="custom-item">
+          <div>
+            <strong style="color:var(--accent);">${item.term}</strong>
+            <span style="font-size:0.75rem; color:var(--purple); margin-left:0.4rem;">[${item.cat}]</span>
+            <div style="color:#cbd5e1; margin-top:0.2rem;">${item.def}</div>
+          </div>
+          <button class="btn-del" onclick="removeCustomTerm(${idx})">Excluir</button>
+        </div>
+      `).join('');
+    }
+
+    function addCustomTerm() {
+      const term = document.getElementById('newTerm').value.trim();
+      const cat = document.getElementById('newCat').value.trim() || 'Anotação Própria';
+      const def = document.getElementById('newDef').value.trim();
+      if (!term || !def) {
+        alert('Preencha pelo menos o termo/sigla e a definição.');
+        return;
+      }
+      const list = getCustomEntries();
+      list.unshift({ term, cat, def, app: 'Adicionado nas suas anotações pessoais.' });
+      saveCustomEntries(list);
+      document.getElementById('newTerm').value = '';
+      document.getElementById('newCat').value = '';
+      document.getElementById('newDef').value = '';
+      buildAlphaBar();
+      renderCustomList();
+      renderTerms();
+    }
+
+    function removeCustomTerm(idx) {
+      const list = getCustomEntries();
+      list.splice(idx, 1);
+      saveCustomEntries(list);
+      buildAlphaBar();
+      renderCustomList();
+      renderTerms();
+    }
+
+    buildAlphaBar();
+    renderCustomList();
+    renderTerms();
+  </script>
+</body>
+</html>

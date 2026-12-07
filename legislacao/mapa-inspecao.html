@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAPA e Órgãos de Inspeção — Anotações de Consulta Rápida</title>
+  <link rel="stylesheet" href="legislacao-notes.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 02 • Consulta Rápida</span>
+        <h1>MAPA e Órgãos de Inspeção</h1>
+        <p class="subtitle">Estrutura do DIPOA, SIF, Programas de Autocontrole (PAC) e verificação oficial.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="https://www.gov.br/agricultura/pt-br/assuntos/inspecao/produtos-animal" target="_blank" rel="noopener noreferrer">
+          Abrir Portal MAPA / DIPOA ↗
+        </a>
+        <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> O SIF (Serviço de Inspeção Federal) audita diariamente os registros que o Monitor de CQ preenche. A Circular 175/2005/DIPOA define os elementos de inspeção que o fiscal verifica na fábrica.
+    </div>
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Estrutura de Fiscalização</h2>
+          <ul><li><strong>MAPA / SDA / DIPOA:</strong> Ministério da Agricultura e Pecuária -> Secretaria de Defesa Agropecuária -> Departamento de Inspeção de Produtos de Origem Animal.</li><li><strong>SIF Local:</strong> Equipe de Auditores Fiscais Federais Agropecuários (AFFAs - médicos veterinários) e Agentes de Inspeção alocados dentro da planta.</li><li><strong>DIF (Departamento de Inspeção Final):</strong> Área na linha de evisceração onde carcaças com desvios são desviadas para julgamento oficial.</li></ul>
+        </div>
+        
+        <div class="card">
+          <h2>Programas de Autocontrole (PACs)</h2>
+          <ul><li><strong>PPHO:</strong> Procedimento Padrão de Higiene Operacional (pré-operacional e operacional).</li><li><strong>BPF & PSO:</strong> Boas Práticas de Fabricação e Procedimentos Sanitários Operacionais.</li><li><strong>Controle de Água, Temperatura e Calibração:</strong> Verificações rotineiras executadas pelo monitor de CQ.</li><li><strong>Ação Corretiva e Preventiva:</strong> Todo desvio registrado exige ação imediata sobre o produto e ação sobre a causa.</li></ul>
+        </div>
+        
+    </div>
+
+    <table class="param-table">
+      <thead>
+        <tr><th>Sigla / Norma</th><th>Significado</th><th>Foco na Auditoria</th></tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>Circular 175/2005</strong></td>
+          <td><span class="tag-limit">Roteiro de verificação dos PACs</span></td>
+          <td>Confronta o que está escrito com a prática</td>
+        </tr>
+        
+        <tr>
+          <td><strong>PPHO Pré-Op</strong></td>
+          <td><span class="tag-limit">Higiene antes do início do abate</span></td>
+          <td>Ausência de resíduos orgânicos e biofilme</td>
+        </tr>
+        
+        <tr>
+          <td><strong>PPHO Op</strong></td>
+          <td><span class="tag-limit">Higiene durante a produção</span></td>
+          <td>Frequência de higienização de facas/mãos</td>
+        </tr>
+        
+      </tbody>
+    </table>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações de Campo / Planta (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea 
+        id="userNotes" 
+        class="field-notes" 
+        placeholder="Anote aqui os números dos PACs da empresa (ex: PAC 01 Água, PAC 02 PPHO...) e horários de ronda..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação entre normas">
+      <a href="legislacao-federal.html" class="">Federal</a><a href="legislacao-estadual.html" class="">Estadual PR</a><a href="mapa-inspecao.html" class="active">MAPA / SIF</a><a href="riispoa.html" class="">RIISPOA</a><a href="normas-sanitarias.html" class="">Sanitárias & Água</a><a href="bem-estar-animal.html" class="">Bem-Estar Animal</a><a href="regulamentos-tecnicos.html" class="">Portaria 210 / RTIQs</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_leg_mapa';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    // Carregar anotações salvas
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    // Salvar automaticamente ao digitar
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 14 • Regras de Ciclos Horários (:20–:30) e Tolerância — Sistema EasyPAC e Automação</title>
+  <link rel="stylesheet" href="easypac.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 14 • Sistema & Dados</span>
+        <h1>Regras de Ciclos Horários (:20–:30) e Tolerância</h1>
+        <p class="subtitle">Cadência padrão dos 9 ciclos horários, janela de água (:30–:45) e regra oficial de tolerância de ± 20 minutos.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <a class="btn" href="../cronograma-turno2-easypac.html">Cronograma Turno 2</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> A precisão horária é um dos itens mais auditados pelo SIF. Conhecer a cadência exata do minuto <code>:20</code> ao minuto <code>:45</code> e saber quando aplicar a tolerância oficial de <strong>± 20 minutos</strong> evita apontamentos de atraso injustificado.
+    </div>
+
+    
+        <section class="figure-card" aria-label="Esquema 03 • Cadência do Ciclo Horário (:20 a :45) e Regra de Tolerância">
+          <div class="figure-header">
+            <span class="figure-title">Esquema 03 • Cadência do Ciclo Horário (:20 a :45) e Regra de Tolerância</span>
+            <span class="figure-tag">Cadência & Prazos</span>
+          </div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 820 250" width="820" height="250" xmlns="http://www.w3.org/2000/svg">
+      <rect width="820" height="250" rx="8" fill="#0b1220"/>
+      <text x="410" y="25" fill="#38bdf8" font-size="14" font-weight="bold" text-anchor="middle">ANATOMIA DE UM CICLO HORÁRIO PADRÃO (MINUTO :20 AO MINUTO :45)</text>
+
+      <!-- Barra de tempo horizontal -->
+      <rect x="40" y="55" width="740" height="45" rx="8" fill="#1e293b" stroke="#334155"/>
+      <rect x="45" y="60" width="90" height="35" rx="5" fill="#c084fc" opacity="0.85"/>
+      <text x="90" y="75" fill="#0b1220" font-size="10" font-weight="bold" text-anchor="middle">:20 – :22</text>
+      <text x="90" y="88" fill="#0b1220" font-size="9" font-weight="bold" text-anchor="middle">Biliar (2m)</text>
+
+      <rect x="140" y="60" width="120" height="35" rx="5" fill="#f87171" opacity="0.85"/>
+      <text x="200" y="75" fill="#0b1220" font-size="10" font-weight="bold" text-anchor="middle">:22 – :25</text>
+      <text x="200" y="88" fill="#0b1220" font-size="9" font-weight="bold" text-anchor="middle">PCC 1B (3m)</text>
+
+      <rect x="265" y="60" width="120" height="35" rx="5" fill="#fbbf24" opacity="0.9"/>
+      <text x="325" y="75" fill="#0b1220" font-size="10" font-weight="bold" text-anchor="middle">:25 – :28</text>
+      <text x="325" y="88" fill="#0b1220" font-size="9" font-weight="bold" text-anchor="middle">PCC 3B (3m)</text>
+
+      <rect x="390" y="60" width="95" height="35" rx="5" fill="#34d399" opacity="0.85"/>
+      <text x="437" y="75" fill="#0b1220" font-size="10" font-weight="bold" text-anchor="middle">:28 – :30</text>
+      <text x="437" y="88" fill="#0b1220" font-size="9" font-weight="bold" text-anchor="middle">Chuveiro (2m)</text>
+
+      <rect x="490" y="60" width="285" height="35" rx="5" fill="#38bdf8" opacity="0.85"/>
+      <text x="632" y="75" fill="#0b1220" font-size="10" font-weight="bold" text-anchor="middle">:30 – :45 (Janela de Potabilidade da Água)</text>
+      <text x="632" y="88" fill="#0b1220" font-size="9" font-weight="bold" text-anchor="middle">Coleta Ponto(s) Água PAC 02/001 (5 a 18 min)</text>
+
+      <!-- Regras de Tolerância -->
+      <rect x="40" y="118" width="360" height="112" rx="8" fill="#1e293b" stroke="#fbbf24"/>
+      <text x="220" y="140" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">Regra Oficial de Tolerância (PAC 06 — Item 7)</text>
+      <text x="55" y="162" fill="#e2e8f0" font-size="11">• <tspan fill="#fbbf24" font-weight="bold">Frequências de 1h ou 2h:</tspan> Tolerância máxima de</text>
+      <text x="65" y="177" fill="#cbd5e1" font-size="10"><tspan font-weight="bold">± 20 minutos</tspan> quando necessário (pausas/intervalos).</text>
+      <text x="55" y="198" fill="#e2e8f0" font-size="11">• <tspan fill="#f87171" font-weight="bold">Acima de 20 min:</tspan> Exige justificativa plausível</text>
+      <text x="65" y="213" fill="#cbd5e1" font-size="10">registrada no campo de observações documental.</text>
+
+      <rect x="420" y="118" width="360" height="112" rx="8" fill="#1e293b" stroke="#34d399"/>
+      <text x="600" y="140" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">9 Rodadas Horárias do Turno 2</text>
+      <text x="435" y="162" fill="#e2e8f0" font-size="11">• <tspan font-weight="bold">1ª a 5ª Rodada:</tspan> 14:25 | 15:20 | 16:20 | 17:20 | 18:20</text>
+      <text x="435" y="182" fill="#e2e8f0" font-size="11">• <tspan font-weight="bold">6ª Rodada (Cobertura):</tspan> 19:20 (Inspetores DGQ)</text>
+      <text x="435" y="202" fill="#e2e8f0" font-size="11">• <tspan font-weight="bold">7ª a 9ª Rodada:</tspan> 20:50 (pós-PPHO) | 22:20 | 23:20</text>
+    </svg>
+          </div>
+          <p class="figure-caption">Distribuição minuto a minuto de cada ciclo horário no Turno 2 e regras formais de tolerância previstas no PAC 06.</p>
+        </section>
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Sequência Padrão de Cada Ciclo Horário (10 min + Água)</h2>
+          <ul><li><strong>Minuto :20 a :22 (2 min):</strong> Abertura e lançamento da <strong>Revisão Biliar</strong> (<code>PAC 06/003</code>) após fechamento da hora anterior.</li><li><strong>Minuto :22 a :25 (3 min):</strong> Avaliação e registro do <strong>PCC 1B</strong> (<code>PAC 09/002</code> — contaminação gástrica, intestinal e biliar).</li><li><strong>Minuto :25 a :28 (3 min):</strong> Inspeção do <strong>PCC 3B</strong> (<code>PAC 09/004</code> — tolerância zero pós-revisão final + colaboradores APPCC).</li><li><strong>Minuto :28 a :30 (2 min):</strong> Leitura do manômetro do <strong>Chuveiro de Carcaças</strong> (<code>PAC 06/006</code> em kgf/cm²), seguida da coleta de água na janela <code>:30–:45</code>.</li></ul>
+        </div>
+        <div class="card">
+          <h2>Regra de Tolerância e Exceções (PAC 06 — Item 7)</h2>
+          <ul><li><strong>Tolerância Padrão (± 20 minutos):</strong> Para procedimentos avaliados com frequência de 1 hora ou 2 horas, tolera-se variação de no máximo <strong>20 minutos</strong> quando necessário (ex.: pausas setoriais, intervalo de refeição).</li><li><strong>Exemplo Prático no Turno 2:</strong> A 7ª rodada horária ocorre às <strong>20:50</strong> (logo após o término do PPHO da Evisceração às 20:42), mantendo o intervalo regulamentar sem perda de ciclo.</li><li><strong>Justificativa Documental Obrigatória:</strong> Caso alguma circunstância operacional faça o registro ultrapassar os 20 minutos de tolerância, ele só será aceito mediante justificativa plausível registrada no campo de observações.</li></ul>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Rodada Horária (Turno 2)</th><th>Janela PCCs / Biliar / Chuveiro</th><th>Ponto de Água Associado (PAC 02/001)</th><th>Observação Operacional</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="tag-code">1ª Rodada (14h)</span></td><td><strong>14:25 – 14:35</strong></td><td>P01 Caixa D'Água (14:35) + P02 Entrada (14:47)</td><td>Abertura após 1º turno fechar lotes</td></tr><tr><td><span class="tag-code">2ª Rodada (15h)</span></td><td><strong>15:20 – 15:30</strong></td><td>P03 Evisc. Entrada (15:30) + P04 Sep. Miúdos (15:35)</td><td>Seguido de BPF Processo Fabril</td></tr><tr><td><span class="tag-code">3ª Rodada (16h)</span></td><td><strong>16:20 – 16:30</strong></td><td>P05 Sangria (16:30 – 16:38)</td><td>Concluir antes da Pausa 1 (16:40)</td></tr><tr><td><span class="tag-code">4ª Rodada (17h)</span></td><td><strong>17:20 – 17:30</strong></td><td>P06 Chiller (17:30) + P07 Máq. Gelo (17:38)</td><td>Pós-retorno da Pausa 1</td></tr><tr><td><span class="tag-code">5ª Rodada (18h)</span></td><td><strong>18:20 – 18:30</strong></td><td>P08 Sala de Cortes (18:30 – 18:35)</td><td>Concluir antes da Pausa 2 (18:40)</td></tr><tr><td><span class="tag-code">6ª Rodada (19h — Janta)</span></td><td><strong>19:20 – 19:30 (Inspetores)</strong></td><td>P09 Primária Frango Inteiro (19:30 – 19:37)</td><td>Cobertura pelos Inspetores DGQ</td></tr><tr><td><span class="tag-code">7ª Rodada (20h50)</span></td><td><strong>20:50 – 21:00</strong></td><td>P10 Pré-Chiller (21:00 – 21:08)</td><td>Ajustada após PPHO Evisceração (20:20)</td></tr><tr><td><span class="tag-code">8ª Rodada (22h)</span></td><td><strong>22:20 – 22:30</strong></td><td>P11 Miúdos (22:30 – 22:38)</td><td>Após PPHO Cortes/CMS (22:00–22:13)</td></tr><tr><td><span class="tag-code">9ª Rodada (23h)</span></td><td><strong>23:20 – 23:30</strong></td><td>Verificação Encerramento Saída Geral (23:30)</td><td>Último ciclo ativo antes das 00:10</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações Operacionais — Regras de Ciclos Horários (:20–:30) e Tolerância (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="userNotes"
+        class="field-notes"
+        placeholder="Anote aqui dicas de gestão do tempo entre um posto e outro para nunca estourar a janela de :20 a :30..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 14">
+      <a href="visao-geral-easypac.html" class="">1. Visão Geral</a><a href="passagem-turno-lotes.html" class="">2. Passagem & Lotes</a><a href="mapa-codigos-celulas.html" class="">3. Códigos & Células</a><a href="regras-ciclos-tolerancia.html" class="active">4. Ciclos & Tolerância</a><a href="integracao-elipse-e3.html" class="">5. Elipse E3</a><a href="desvios-acoes-corretivas.html" class="">6. Desvios & Ações</a><a href="contingencia-via-fisica.html" class="">7. Contingência</a><a href="auditoria-rastreabilidade-sif.html" class="">8. Auditoria SIF</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_ep_ciclos_tolerancia';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

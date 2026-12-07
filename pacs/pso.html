@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAC 06 • PSO — Procedimentos Sanitários Operacionais (Coroaves)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #283548;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-bg: rgba(56, 189, 248, 0.12);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --success: #34d399;
+      --success-bg: rgba(52, 211, 153, 0.14);
+      --warning: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.14);
+      --purple: #c084fc;
+      --purple-bg: rgba(192, 132, 252, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 1.25rem;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-bg);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 0.2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    /* Meta strip */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .meta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+    }
+
+    .meta-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .meta-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 0.2rem;
+    }
+
+    .meta-sub {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-top: 0.15rem;
+    }
+
+    /* Alert rule box */
+    .rule-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--warning);
+      border-radius: 8px;
+      padding: 0.9rem 1.15rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .rule-box strong {
+      color: var(--warning);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .tab-btn {
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Filters */
+    .filters {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1.2fr;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 820px) {
+      .filters {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-ctrl {
+      width: 100%;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .input-ctrl:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* PSO Cards */
+    .pso-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 440px) {
+      .pso-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pso-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .pso-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tag-sector {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+
+    .tag-form {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--purple-bg);
+      color: var(--purple);
+      border: 1px solid rgba(192, 132, 252, 0.28);
+    }
+
+    .pso-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pso-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .pso-how {
+      font-size: 0.87rem;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.45);
+      padding: 0.65rem 0.8rem;
+      border-radius: 7px;
+      border: 1px solid rgba(51, 65, 85, 0.7);
+    }
+
+    .limit-box {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.5rem 0.75rem;
+      border-radius: 7px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+    }
+
+    .corrective-box {
+      font-size: 0.83rem;
+      color: #cbd5e1;
+    }
+
+    .corrective-box strong {
+      color: var(--success);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .corrective-box ul {
+      padding-left: 1.1rem;
+    }
+
+    .corrective-box li {
+      margin-bottom: 0.2rem;
+    }
+
+    /* Tables & Definitions */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 0.75rem 0.95rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tag-limit {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+    }
+
+    .def-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .def-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+    }
+
+    .def-card h3 {
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .def-card p {
+      font-size: 0.87rem;
+      color: #e2e8f0;
+    }
+
+    /* Notes */
+    .notes-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .notes-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.7rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .notes-header h2 {
+      font-size: 1.05rem;
+      color: var(--warning);
+    }
+
+    .save-status {
+      font-size: 0.8rem;
+      color: var(--success);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .save-status.visible {
+      opacity: 1;
+    }
+
+    textarea.field-notes {
+      width: 100%;
+      min-height: 130px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+
+    textarea.field-notes:focus {
+      outline: none;
+      border-color: var(--warning);
+    }
+
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .meta-card, .pso-card, .def-card, .table-wrap, .notes-section, .rule-box { background: #fff; border-color: #ccc; color: #000; }
+      .pso-how { background: #f8fafc; color: #000; }
+      .btn-group, .filters, .tabs { display: none; }
+      .tab-panel { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 01 • PACs / Documentação Interna</span>
+        <h1>PAC 06 — Procedimentos Sanitários Operacionais (PSO)</h1>
+        <p class="subtitle">Coroaves • Código: PAC 06 • Revisão 35 (01/12/2025) • Registro Eletrônico: EasyPAC e Elipse E3</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../cronograma-turno2-easypac.html">← Voltar ao Cronograma Turno 2</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="meta-grid">
+      <div class="meta-card">
+        <div class="meta-label">Formulários de Registro</div>
+        <div class="meta-val">PAC 06/001 a 06/005</div>
+        <div class="meta-sub">001 Geral | 002 Evisc. Retardada | 003 Biliar | 004 Renovação | 005 Vazão</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Tolerância de Horário</div>
+        <div class="meta-val">Máx. ± 20 minutos</div>
+        <div class="meta-sub">Para frequências de 1h ou 2h (pausas/intervalos). Acima exige justificativa</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Verificação Oficial Interna</div>
+        <div class="meta-val">Semanal / Mensal</div>
+        <div class="meta-sub">Inspetor DGQ (semanal) e Inspetor + Manutenção (mensal vazão/renovação)</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Anexos & POPs Vinculados</div>
+        <div class="meta-val">POP 018, 022, 023, 025</div>
+        <div class="meta-sub">Calosidades, Contusão/Fratura, Miopatias e Classificação de Pés</div>
+      </div>
+    </div>
+
+    <div class="rule-box">
+      <strong>Regra de Ouro (Item 7 & Rev. 35):</strong> O registro no <strong>EasyPAC</strong> deve ser iniciado <em>no momento em que começa a avaliação</em>. Caso uma ação corretiva não seja efetiva de imediato, a produção tem autonomia para aplicar sequencialmente as demais ações previstas no PSO até a resolução completa do problema.
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="switchTab('tab-psos', this)">1. Consulta Rápida por Setor (31 PSOs)</button>
+      <button class="tab-btn" onclick="switchTab('tab-elipse', this)">2. Elipse E3 — Vazões, Renovação e Quadro 31</button>
+      <button class="tab-btn" onclick="switchTab('tab-defs', this)">3. Definições Técnicas, Cores e POPs</button>
+    </div>
+
+    <!-- TAB 1: 31 PSOS -->
+    <div id="tab-psos" class="tab-panel active">
+      <div class="filters">
+        <input type="text" id="searchInput" class="input-ctrl" placeholder="Buscar por etapa, limite (ex: 90%, 8 bar, 45 min, biliar, pés, caixas)..." oninput="renderCards()" />
+        <select id="sectorFilter" class="input-ctrl" onchange="renderCards()">
+          <option value="ALL">Todos os Setores (31 PSOs)</option><option value="Sangria">Sangria</option><option value="Escalagem e Depenagem">Escalagem e Depenagem</option><option value="Evisceração">Evisceração</option><option value="Pré-resfriamento">Pré-resfriamento</option><option value="Sala de Cortes">Sala de Cortes</option><option value="Embalagem Secundária">Embalagem Secundária</option><option value="Paletização">Paletização</option><option value="PSOs Comuns">PSOs Comuns</option>
+        </select>
+        <select id="formFilter" class="input-ctrl" onchange="renderCards()">
+          <option value="ALL">Todos os Formulários (PAC 06/001 a 005)</option><option value="PAC 06/001">PAC 06/001</option><option value="PAC 06/002">PAC 06/002</option><option value="PAC 06/003 (1h) / PAC 06/001 (2x)">PAC 06/003 (1h) / PAC 06/001 (2x)</option><option value="PAC 06/004">PAC 06/004</option><option value="PAC 06/005">PAC 06/005</option>
+        </select>
+      </div>
+
+      <div id="psoGrid" class="pso-grid"></div>
+    </div>
+
+    <!-- TAB 2: ELIPSE E3 & QUADRO 31 -->
+    <div id="tab-elipse" class="tab-panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sistema / Etapa (Elipse E3)</th>
+              <th>Registro</th>
+              <th>Limite Legal / Operacional</th>
+              <th>Sensor / Base de Cálculo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Chuveiro do DIF – Lavagem Externa</strong></td>
+              <td>PAC 06/005</td>
+              <td><span class="tag-limit">Vazão ≥ 1,5 L/ave</span></td>
+              <td>Sensor na saída da Estação Veterinária</td>
+            </tr>
+            <tr>
+              <td><strong>Chuveiro Anterior à Inspeção Post Mortem</strong></td>
+              <td>PAC 06/005</td>
+              <td><span class="tag-limit">Vazão ≥ 0,4 L/ave</span></td>
+              <td>Sensor na saída do eviscerador (Pressão 8 ± 1 bar; ≥ 2 s)</td>
+            </tr>
+            <tr>
+              <td><strong>Chuveiro de Alta Pressão – PCC 1B</strong></td>
+              <td>PAC 06/005</td>
+              <td><span class="tag-limit">Vazão ≥ 0,5 L/ave</span></td>
+              <td>Sensor saída Estação Veterinária (Pressão ≥ 10 kgf/cm²; ≥ 2 s)</td>
+            </tr>
+            <tr>
+              <td><strong>Chuveiro de Lavagem Final de Carcaças</strong></td>
+              <td>PAC 06/005</td>
+              <td><span class="tag-limit">Vazão &gt; 1,5 L/carcaça</span></td>
+              <td>Sensor na saída da Estação Veterinária</td>
+            </tr>
+            <tr>
+              <td><strong>Renovação — Tanques de Escaldagem</strong></td>
+              <td>PAC 06/004</td>
+              <td><span class="tag-limit">≥ 8 m³/turno por tanque</span></td>
+              <td>Registro início/término turno (14h transição entre turnos)</td>
+            </tr>
+            <tr>
+              <td><strong>Renovação — Pré-Chiller de Carcaças</strong></td>
+              <td>PAC 06/004</td>
+              <td><span class="tag-limit">≥ 1,5 L/carcaça</span></td>
+              <td>Sensor saída Estação Veterinária + sensor linha DIF</td>
+            </tr>
+            <tr>
+              <td><strong>Renovação — Chiller de Carcaças</strong></td>
+              <td>PAC 06/004</td>
+              <td><span class="tag-limit">≥ 1,0 L (&lt;2,5kg) | ≥ 1,5 L (2,5–5kg) | ≥ 2,0 L (&gt;5kg)</span></td>
+              <td>Sensor saída Estação Veterinária + sensor linha DIF</td>
+            </tr>
+            <tr>
+              <td><strong>Renovação — Chillers de Miúdos, Cortes e Partes</strong></td>
+              <td>PAC 06/004</td>
+              <td><span class="tag-limit">≥ 1,5 L/kg de produto</span></td>
+              <td>Rendimento médio sobre peso vivo padrão de 3,5 kg/ave (Quadro 31)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="color:var(--accent); margin-bottom:0.6rem; font-size:1.05rem;">Quadro 31 — Tabela de Cálculo de Rendimento (Peso Vivo Base: 3,5 kg/ave)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Produto / Parte</th>
+              <th>% sobre Peso Vivo</th>
+              <th>Peso Estimado por Ave</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Fígado</strong></td><td><span class='tag-limit'>1,55 %</span></td><td>0,054 kg (≈ 54 g)</td></tr><tr><td><strong>Moela</strong></td><td><span class='tag-limit'>1,05 %</span></td><td>0,037 kg (≈ 37 g)</td></tr><tr><td><strong>Coração</strong></td><td><span class='tag-limit'>0,42 %</span></td><td>0,015 kg (≈ 15 g)</td></tr><tr><td><strong>Pescoço</strong></td><td><span class='tag-limit'>1,06 %</span></td><td>0,037 kg (≈ 37 g)</td></tr><tr><td><strong>Pé</strong></td><td><span class='tag-limit'>3,10 %</span></td><td>0,109 kg (≈ 109 g)</td></tr><tr><td><strong>Cabeça</strong></td><td><span class='tag-limit'>1,75 %</span></td><td>0,061 kg (≈ 61 g)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: DEFINIÇÕES E POPS -->
+    <div id="tab-defs" class="tab-panel">
+      <div class="def-grid">
+        <div class="def-card">
+          <h3>Miopatia Dorsal Cranial (Item 7.3.13 / POP 023)</h3>
+          <p>Necrose isquêmica no músculo <em>Latissimus dorsi</em> (uni ou bilateral). Pele com <strong>edema gelatinoso amarelo citrino, inodoro e asséptico</strong>; músculos com consistência/espessura aumentadas e superfícies hemorrágicas até inserção das asas.</p>
+        </div>
+        <div class="def-card">
+          <h3>Miopatia Peitoral Profunda (Item 7.5.4 / POP 023)</h3>
+          <p>Necrose isquêmica (aspecto esverdeado/pálido) no músculo peitoral profundo (<em>Pectoralis minor</em> / sassami), confinado entre o esterno e uma fáscia sem elasticidade.</p>
+        </div>
+        <div class="def-card">
+          <h3>Peito Amadeirado & Estrias Brancas (Item 7.5.4 / POP 023)</h3>
+          <p><strong>Peito amadeirado:</strong> áreas pálidas e rigidez aumentada no <em>Pectoralis major</em> (região proximal ou todo o filé). <strong>Estrias brancas:</strong> estrias esbranquiçadas paralelas às fibras musculares.</p>
+        </div>
+        <div class="def-card">
+          <h3>Classificação de Pés (Item 7.4.1 / POP 025 & POP 018)</h3>
+          <p><strong>Tipo A:</strong> lesões restritas não removidas na escaldagem/cutícula. <strong>Tipo B:</strong> resquício de calo ou remoção manual da lesão. <strong>Tipo C:</strong> lesões extensas e múltiplas (proibido seguir ao chiller — descartar).</p>
+        </div>
+        <div class="def-card">
+          <h3>Código de Cores de Caixas e Bacias (Item 7.8.2)</h3>
+          <p><strong>Caixas Brancas:</strong> Produtos comestíveis OU miopatia, contusão/fratura destinadas como matéria-prima.<br/><strong>Caixas Vermelhas:</strong> Descarte OU miopatia, contusão/fratura destinadas ao descarte.</p>
+        </div>
+        <div class="def-card">
+          <h3>Formulários do PAC 06 no EasyPAC</h3>
+          <p><strong>PAC 06/001:</strong> Monitoramentos gerais de PSO (2x/turno).<br/><strong>PAC 06/002:</strong> Evisceração Retardada.<br/><strong>PAC 06/003:</strong> Revisão Biliar (ábaco horário).<br/><strong>PAC 06/004:</strong> Renovação de Água (Elipse E3).<br/><strong>PAC 06/005:</strong> Vazão dos Chuveiros (Elipse E3).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANOTAÇÕES -->
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações de Campo — PAC 06 / PSO (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="psoNotes"
+        class="field-notes"
+        placeholder="Anote aqui detalhes práticos da rota de PSO na Coroaves (ex: localização dos manômetros, pontos exatos dos chuveiros, macetes de contagem de 2 min)..."></textarea>
+    </section>
+  </div>
+
+  <script>
+    const PSO_DATA = [{"code": "7.1.1", "sector": "Sangria", "title": "Autolavagem do Disco de Corte", "form": "PAC 06/001", "freq": "2x por turno", "who": "Monitor do DGQ", "how": "Avaliando visualmente o sistema de autolavagem quanto ao funcionamento, desobstrução e direcionamento correto dos bicos aspersores.", "limit": "Discos de corte sem excesso de resíduos de sangue", "corrective": ["Ligar sistema de autolavagem", "Regular a água do disco de corte", "Desobstruir bicos", "Realizar manutenção", "Retreinar/orientar colaboradores ou reorientar monitor"]}, {"code": "7.2.1", "sector": "Escalagem e Depenagem", "title": "Eficiência da Depenagem", "form": "PAC 06/001", "freq": "2x por turno (2 min cada)", "who": "Monitor do DGQ", "how": "Como 1: Avaliar visualmente por 2 min carcaças após depenadeira. Como 2: Avaliar visualmente por 2 min carcaças após o repasse.", "limit": "Pós-depenadeira: ≥ 95% | Pós-repasse: ≥ 98%", "corrective": ["Ajustar equipamento / temperatura da água de escaldagem", "Aumentar revisores na remoção manual de penas", "Realizar manutenção / Reduzir velocidade ou parar abate", "Retreinar colaboradores / reorientar monitor"]}, {"code": "7.2.2", "sector": "Escalagem e Depenagem", "title": "Eficiência do Transpasse", "form": "PAC 06/001", "freq": "2x por turno (2 min)", "who": "Monitor do DGQ", "how": "Avaliar visualmente por 2 min após o transpasse: carcaça pendurada pelas duas pernas, sem queda ou pendura por 1 perna. (Obs.: Não contabilizar carcaças com artrite).", "limit": "Eficiência ≥ 98%", "corrective": ["Realizar manutenção no equipamento", "Reduzir velocidade de abate / Parar abate", "Retreinar colaboradores / reorientar monitor"]}, {"code": "7.2.3", "sector": "Escalagem e Depenagem", "title": "Autolavagem do Disco de Corte de Pés", "form": "PAC 06/001", "freq": "2x por turno", "who": "Monitor do DGQ", "how": "Avaliar visualmente o funcionamento, desobstrução e direcionamento correto dos bicos aspersores do disco de corte de pés.", "limit": "Disco de corte automático mantido limpo", "corrective": ["Ligar sistema de autolavagem", "Regular a água do disco de corte / Desobstruir bicos", "Realizar manutenção / Retreinar colaboradores"]}, {"code": "7.2.4", "sector": "Escalagem e Depenagem", "title": "Arrancador de Cabeças", "form": "PAC 06/001", "freq": "2x por turno (2 min)", "who": "Monitor do DGQ", "how": "Avaliar visualmente por 2 min, após o arrancador de cabeças, a existência de carcaças com cabeça não extraída.", "limit": "Eficiência ≥ 98%", "corrective": ["Ajustar regulagem do arrancador de cabeças", "Reduzir velocidade da linha", "Acionar manutenção para correção imediata", "Reorientar monitor da qualidade"]}, {"code": "7.2.5", "sector": "Escalagem e Depenagem", "title": "Lavagem de Carcaças na Depenagem", "form": "PAC 06/001", "freq": "2x por turno", "who": "Monitor do DGQ", "how": "Avaliar visualmente o chuveiro quanto às condições, direcionamento dos bicos aspersores e presença de pressurização da água.", "limit": "Remoção de resíduos de sangue e/ou penas das carcaças", "corrective": ["Ligar sistema de lavagem / Pressurizar água", "Direcionar e desobstruir bicos aspersores", "Realizar manutenção / Retreinar colaboradores"]}, {"code": "7.3.1", "sector": "Evisceração", "title": "Lavagem de Carcaças na Evisceração (Pré-etapa)", "form": "PAC 06/001", "freq": "2x por turno", "who": "Monitor do DGQ", "how": "Avaliar visualmente o chuveiro antes da evisceração quanto às condições, direcionamento dos bicos e pressurização da água.", "limit": "Remoção de resíduos de sangue e/ou penas das carcaças", "corrective": ["Ligar sistema de lavagem / Pressurizar água", "Direcionar e desobstruir bicos aspersores", "Realizar manutenção / Retreinar colaboradores"]}, {"code": "7.3.2", "sector": "Evisceração", "title": "Extração de Cloaca", "form": "PAC 06/001", "freq": "2x por turno (2 min)", "who": "Monitor do DGQ", "how": "Como 1: Avaliar visualmente por 2 min carcaças após extratora de cloaca. Como 2: Avaliar autolavagem contínua do equipamento (sem respingar na carcaça).", "limit": "Extração ≥ 90% | Lavagem contínua sem respingo", "corrective": ["Ajustar equipamento / Trocar ou afiar navalhas", "Ligar autolavagem / Desobstruir e direcionar bicos / Pressurizar água", "Realizar manutenção / Reduzir velocidade ou parar abate", "Retreinar colaboradores / reorientar monitor"]}, {"code": "7.3.3", "sector": "Evisceração", "title": "Abertura Abdominal", "form": "PAC 06/001", "freq": "2x por turno (2 min)", "who": "Monitor do DGQ", "how": "Como 1: Avaliar visualmente por 2 min carcaças após abridora. Como 2: Avaliar autolavagem contínua do equipamento (sem respingar na carcaça).", "limit": "Abertura ≥ 95% | Lavagem contínua sem respingo", "corrective": ["Ajustar equipamento / Trocar ou afiar navalhas", "Ligar autolavagem / Desobstruir e direcionar bicos / Pressurizar água", "Realizar manutenção / Reduzir velocidade ou parar abate"]}, {"code": "7.3.4", "sector": "Evisceração", "title": "Evisceração (Máquina, Sincronia e Lavador de Pinças)", "form": "PAC 06/001", "freq": "2x por turno (2 min)", "who": "Monitor do DGQ", "how": "Avaliar por 2 min: (1) extração das vísceras; (2) sincronia carcaça/víscera; (3) autolavagem evisceradora; (4) autolavagem pinças de vísceras; (5) registro do lavador de pinças ligado.", "limit": "Extração ≥ 90% | Sincronia 100% | Lavador de pinças ligado", "corrective": ["Ajustar equipamento / Regular sincronia ganchos x nórea", "Ligar registro do lavador de pinças de vísceras", "Desobstruir/direcionar bicos / Pressurizar água", "Realizar manutenção / Reduzir velocidade ou parar abate"]}, {"code": "7.3.5", "sector": "Evisceração", "title": "Lavagem Anterior à Inspeção Post Mortem", "form": "PAC 06/001", "freq": "2x por turno (intervalo e final)", "who": "Monitor do DGQ", "how": "1) Visual bicos; 2) Manômetro pressão; 3) Cronômetro tempo exposição; 4) Visual por 2 min % carcaças com água na cavidade abdominal. (Validado OFÍCIO 19/2025/SIF-2137).", "limit": "Pressão: 8 ± 1 bar | Tempo: ≥ 2 s/carcaça | Água cavidade: ≤ 2,7% | Vazão ≥ 0,4 L/ave", "corrective": ["Regular parâmetros do chuveiro / Pressurizar água", "Desobstruir e direcionar bicos aspersores", "Realizar manutenção / Reduzir velocidade ou parar abate"]}, {"code": "7.3.6", "sector": "Evisceração", "title": "Extração de Pescoço", "form": "PAC 06/001", "freq": "2x por turno (2 min)", "who": "Monitor do DGQ", "how": "Como 1: Avaliar visualmente por 2 min após extratora de pescoço. Como 2: Avaliar autolavagem contínua do equipamento sem respingar na carcaça.", "limit": "Extração ≥ 90% | Lavagem contínua sem respingo", "corrective": ["Ajustar equipamento / Realizar manutenção", "Ligar autolavagem / Desobstruir e direcionar bicos / Pressurizar água"]}, {"code": "7.3.7", "sector": "Evisceração", "title": "Extração de Papo e Traqueia", "form": "PAC 06/001", "freq": "2x por turno (2 min)", "who": "Monitor do DGQ", "how": "Como 1: Avaliar visualmente por 2 min após extratora. Como 2: Avaliar autolavagem contínua do equipamento sem respingar na carcaça.", "limit": "Extração ≥ 90% | Lavagem contínua sem respingo", "corrective": ["Ajustar equipamento / Realizar manutenção", "Ligar autolavagem / Desobstruir e direcionar bicos / Pressurizar água", "Reduzir velocidade ou parar abate"]}, {"code": "7.3.8", "sector": "Evisceração", "title": "Revisão Biliar (Ábaco Horário + Inspeção Visual)", "form": "PAC 06/003 (1h) / PAC 06/001 (2x)", "freq": "Contínua (Aux.) / Horária e 2x turno (Monitor)", "who": "Aux. Revisão / Monitor DGQ", "how": "Auxiliar marca 100% no ábaco; Monitor registra ábaco a cada 1h (PAC 06/003) e avalia 2x/turno (2 min) superfície externa, cavidade e lavagem de mãos dos colaboradores.", "limit": "Contaminação biliar ≤ 5% | Ausência externa/cavidade | Lavagem de mãos", "corrective": ["Processo: Regular equipamentos, reduzir/parar abate, lavar mãos imediatamente, retreinar", "Produto (Externa): Toalete com faca e retornar à nórea antes do refile", "Produto (Interna): Retirar partes não contaminadas p/ resfriamento e descartar restante"]}, {"code": "7.3.9", "sector": "Evisceração", "title": "Lavagem de Carcaças (Chuveiro Alta Pressão - PCC 1B)", "form": "PAC 06/001", "freq": "2x por turno", "who": "Monitor do DGQ", "how": "1) Visual bicos; 2) Manômetro pressão; 3) Cronômetro tempo exposição (substituição do refile tradicional - SEI 28422927).", "limit": "Pressão: ≥ 10 kgf/cm² | Tempo: ≥ 2 s/carcaça | Vazão ≥ 0,5 L/ave", "corrective": ["Regular parâmetros do chuveiro / Pressurizar água", "Direcionar e desobstruir bicos / Manutenção", "Reduzir velocidade ou parar abate"]}, {"code": "7.3.10", "sector": "Evisceração", "title": "Separação e Limpeza de Miúdos", "form": "PAC 06/001", "freq": "2x por turno (100 unid. cada)", "who": "Monitor do DGQ", "how": "Avaliar 100 moelas saída máquina; 100 moelas pós-mesa; 100 corações (pericárdio/pulmão); 100 fígados (vesícula biliar) antes do pré-resfriamento.", "limit": "Moela máq. ≥ 85% | Pós-mesa: 0% cutícula | Coração/Fígado: 0% desvios", "corrective": ["Moela: Ajustar pressão/tempo, trocar roletes ou borrachas", "Coração: Ligar máquina, regular vácuo, revisar/trocar facas", "Geral: Descartar produto, manutenção, reduzir/parar abate, retreinar"]}, {"code": "7.3.11", "sector": "Evisceração", "title": "Evisceração Retardada", "form": "PAC 06/002", "freq": "A cada parada de abate/evisceração", "who": "Monitor do DGQ", "how": "Anotar hora da parada e da retomada e cronometrar o tempo total de espera das carcaças.", "limit": "Miúdos: ≤ 45 min | Carcaças: ≤ 60 min", "corrective": ["Até 45 min: Sangrar aves da cuba, avaliar pós-depenadeira, descartar comprometidas, agilizar evisceração, liberar carcaças e miúdos", "Entre 45 e 60 min: Mesmo fluxo acima, porém DESCARTAR VÍSCERAS e liberar apenas carcaças", "Maior que 60 min: DESCARTAR CARCAÇAS E VÍSCERAS"]}, {"code": "7.3.12", "sector": "Evisceração", "title": "Vazão dos Chuveiros da Evisceração (Elipse E3)", "form": "PAC 06/005", "freq": "Diário (Elipse E3) / Verif. Mensal", "who": "Supervisório Elipse E3 / Inspetor+Manut.", "how": "Registro contínuo em tempo real no Elipse E3 com relatório diário (médias horárias). Verificação mensal in loco com medidor de fluxo portátil.", "limit": "DIF: ≥ 1,5 L/ave | Pré-Post Mortem: ≥ 0,4 L/ave | Alta Pressão PCC1B: ≥ 0,5 L/ave | Final: > 1,5 L/carcaça", "corrective": ["Acionar manutenção (falha sensor/medição/comunicação)", "Aumentar vazão da água / Reduzir ou interromper abate", "Bloquear produto e enviar para análise laboratorial (PAC 10)"]}, {"code": "7.3.13", "sector": "Evisceração", "title": "Miopatia Dorsal Cranial", "form": "PAC 06/001", "freq": "2x por turno (2 min)", "who": "Monitor do DGQ", "how": "Avaliar visualmente por 2 min após o chuveiro do PCC a presença de edema gelatinoso amarelado e aumento de consistência próximo à inserção das asas.", "limit": "Ausência de lesão visível de miopatia dorsal cranial (POP 023)", "corrective": ["Retirar o produto do fluxo de produção", "Destinar o produto conforme POP 023", "Retreinar colaboradores / reorientar monitor"]}, {"code": "7.4.1", "sector": "Pré-resfriamento", "title": "Limpeza e Classificação de Pés (Pré-Chiller)", "form": "PAC 06/001", "freq": "2x por turno (100 pés)", "who": "Monitor do DGQ", "how": "Avaliar visualmente 100 pés na mesa antes do chiller quanto à remoção de cutícula e calos (Tipo A: lesão restrita; Tipo B: resquício/remoção manual) conforme POP 25.", "limit": "Ausência de cutícula e ausência de pé Tipo C (lesões extensas/múltiplas)", "corrective": ["Descartar pés Tipo C / Redirecionar p/ remoção manual de calos (faca/tesoura)", "Ajustar escaldador (temp/tempo), regular/trocar pinos depenadeira de pés", "Revisar sincronismo nórea / Solicitar higienização / Manutenção"]}, {"code": "7.4.2", "sector": "Pré-resfriamento", "title": "Classificação de Pés na Saída do Chiller", "form": "PAC 06/001", "freq": "2x por turno (100 pés)", "who": "Monitor do DGQ", "how": "Avaliar visualmente 100 pés na saída do chiller quanto à ausência de pés com fraturas expostas antes de seguirem para embalagem.", "limit": "Ausência de fratura exposta", "corrective": ["Descartar pés não conformes", "Reclassificar pés presentes na mesa de classificação", "Redirecionar mais colaboradores / Retreinar equipe"]}, {"code": "7.5.1", "sector": "Sala de Cortes", "title": "Revisão de Penas", "form": "PAC 06/001", "freq": "2x por turno (100 peças)", "who": "Monitor do DGQ", "how": "Avaliar visual e tatilmente 100 peças antes da embalagem (25 peito, 25 perna, 25 asa e 25 frango inteiro) quanto à ausência de penas/penugem.", "limit": "Ausência de pena e penugem no produto final", "corrective": ["Retirar penas / Refilar ou descartar produto", "Regular depenadeiras e temperatura do tanque de escaldagem", "Aumentar revisores na escaldagem / Manutenção"]}, {"code": "7.5.2", "sector": "Sala de Cortes", "title": "Revisão de Dorso (Remoção de Pulmão)", "form": "PAC 06/001", "freq": "2x por turno (100 dorsos)", "who": "Monitor do DGQ", "how": "Avaliar visualmente 100 dorsos antes da descida para a CMS quanto à ausência de fragmentos de pulmão.", "limit": "Ausência de pulmão no produto", "corrective": ["Descartar dorso", "Aumentar número de revisores / Revisar alinhamento dos inspetores", "Retreinar colaboradores / reorientar monitor"]}, {"code": "7.5.3", "sector": "Sala de Cortes", "title": "Contusões e Fraturas", "form": "PAC 06/001", "freq": "2x por turno (50/família)", "who": "Monitor do DGQ", "how": "Avaliar visual e tatilmente 50 peças de cada família (peito, perna e asa) após classificação na sala de cortes.", "limit": "Ausência de contusões e/ou fraturas expostas", "corrective": ["Retirar o produto do fluxo de produção", "Destinar o produto conforme POP 022", "Retreinar colaboradores / reorientar monitor"]}, {"code": "7.5.4", "sector": "Sala de Cortes", "title": "Miopatias Peitoral Profunda e Amadeirada", "form": "PAC 06/001", "freq": "2x por turno (50 filés)", "who": "Monitor do DGQ", "how": "Avaliar visual e tatilmente 50 peças de filé de peito após classificação na sala de cortes quanto a miopatia peitoral profunda e peito amadeirado.", "limit": "Conforme POP 023", "corrective": ["Realizar refile e destinar produto conforme POP 023", "Lesões moderadas acentuadas: refilar parte afetada; porções sãs seguem in natura", "Lesões severas: destinar cortes afetados para produtos não comestíveis"]}, {"code": "7.6.1", "sector": "Embalagem Secundária", "title": "Acondicionamento de Produtos (Embalagem Secundária)", "form": "PAC 06/001", "freq": "2x por turno (20 amostras)", "who": "Monitor do DGQ", "how": "1) Verificar caixas/blocos sobre estrados/suportes (sem contato com piso). 2) Avaliar integridade de 20 amostras (vedação, ausência de rasgos/sujidades).", "limit": "Sem contato com piso | Embalagens íntegras", "corrective": ["Colocar caixas sobre estrados/bases/suportes", "Descartar produto se houve contato direto com embalagem secundária", "Retornar produto via óculo para troca de embalagem primária (se não tocou secundária)", "Substituir embalagem secundária / Comunicar liderança p/ bloquear lote"]}, {"code": "7.7.1", "sector": "Paletização", "title": "Acondicionamento de Produtos (Paletização)", "form": "PAC 06/001", "freq": "2x por turno (20 caixas/blocos CMS)", "who": "Monitor do DGQ", "how": "1) Verificar 20 caixas/blocos de CMS sobre estrados/bases sem contato com piso. 2) Avaliar visualmente integridade das embalagens.", "limit": "Sem contato com piso | Embalagens íntegras", "corrective": ["Colocar caixas sobre estrados, bases ou suportes", "Descartar produto caso haja rompimento da embalagem primária", "Substituir embalagens secundária e/ou terciária"]}, {"code": "7.8.1", "sector": "PSOs Comuns", "title": "Fluxo Contínuo das Carcaças e Produtos (Limites de Acúmulo)", "form": "PAC 06/001", "freq": "2x por turno", "who": "Monitor do DGQ", "how": "Verificar recolhimento/rependura constante (depenadeira, transpasse, artrite) e respeitar tetos máximos de acúmulo por setor.", "limit": "Saída Chiller Miúdos: ≤ 8 cx | Pré-saquinho: ≤ 3 cx/prod | Pós-saquinho: ≤ 3 cx/prod (≤ 8 cx totais) | Frango Inteiro: ≤ 30 cx | Cortes Sup/Inf: ≤ 1 a 5 paletes (5 camadas) | Secundária: ≤ 5 paletes (5 camadas)", "corrective": ["Ajustar fluxo de empacotamento / Mudar mix de produção", "Descarregar chillers / Direcionar paletes ao estoque", "Disponibilizar ganchos livres / Redirecionar colaboradores", "Reduzir velocidade ou parar abate"]}, {"code": "7.8.2", "sector": "PSOs Comuns", "title": "Manipulação Adequada e Código de Cores de Caixas", "form": "PAC 06/001", "freq": "2x por turno", "who": "Monitor do DGQ", "how": "Verificar guarda de utensílios, embalagens sem contato com produto na face externa, uso de estrados/carrinhos, limpeza de bancadas e cores das caixas.", "limit": "Brancas: Comestíveis ou Miopatia/Fratura (matéria-prima) | Vermelhas: Descarte ou Miopatia/Fratura (descarte)", "corrective": ["Recolher/higienizar utensílios / Trocar caixa, monobloco ou bacia", "Descartar produtos ou embalagens que tocaram diretamente o piso", "Descartar produtos manipulados inadequadamente / Retreinar"]}, {"code": "7.8.3", "sector": "PSOs Comuns", "title": "Autolavagem de Nóreas e Esteiras (6 Pontos)", "form": "PAC 06/001", "freq": "2x por turno", "who": "Monitor do DGQ", "how": "Avaliar visualmente funcionamento, desobstrução e direcionamento de bicos em: (1) Depenagem; (2) Evisceração; (3) DIF; (4) Sala de Cortes; (5) Frango Inteiro; (6) Esteira CMS.", "limit": "Lavagem contínua do equipamento em todos os 6 pontos", "corrective": ["Ligar sistema de autolavagem / Regular água", "Desobstruir bicos / Realizar manutenção", "Retreinar colaboradores / reorientar monitor"]}, {"code": "7.8.4", "sector": "PSOs Comuns", "title": "Monitoramento de Renovação de Água (Elipse E3)", "form": "PAC 06/004", "freq": "Diário (Elipse E3) / Verif. Mensal", "who": "Supervisório Elipse E3 / Equipe Doc.", "how": "Registro contínuo em tempo real no Elipse E3 e conferência diária do relatório de médias horárias. Verificação mensal com medidor portátil.", "limit": "Escaldagem: ≥ 8 m³/turno/tanque | Pré-chiller: ≥ 1,5 L/carc | Chiller: ≥ 1,0 L (<2,5kg), ≥ 1,5 L (2,5–5kg), ≥ 2,0 L (>5kg) | Cortes/Miúdos: ≥ 1,5 L/kg", "corrective": ["Acionar manutenção (sensor/medição/comunicação)", "Aumentar vazão da água / Reduzir ou interromper abate", "Bloquear produto e enviar para análise laboratorial (PAC 10)"]}];
+    const NOTES_KEY = 'cq_notes_pac06_pso';
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function renderCards() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const sec = document.getElementById('sectorFilter').value;
+      const frm = document.getElementById('formFilter').value;
+      const grid = document.getElementById('psoGrid');
+
+      const filtered = PSO_DATA.filter(item => {
+        if (sec !== 'ALL' && item.sector !== sec) return false;
+        if (frm !== 'ALL' && item.form !== frm) return false;
+        if (q) {
+          const hay = `${item.code} ${item.sector} ${item.title} ${item.form} ${item.how} ${item.limit} ${item.corrective.join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div style="color:#94a3b8; padding:1.5rem; background:var(--surface); border-radius:10px; border:1px solid var(--border);">Nenhum procedimento encontrado para os filtros aplicados.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="pso-card">
+          <div class="pso-card-top">
+            <span class="tag-sector">${item.code} • ${item.sector}</span>
+            <span class="tag-form">${item.form}</span>
+          </div>
+          <div class="pso-title">${item.title}</div>
+          <div class="pso-meta"><strong>Frequência:</strong> ${item.freq} • <strong>Resp.:</strong> ${item.who}</div>
+          <div class="pso-how"><strong>Como monitorar:</strong> ${item.how}</div>
+          <div class="limit-box">Limite Crítico / Padrão: ${item.limit}</div>
+          <div class="corrective-box">
+            <strong>Ações Corretivas:</strong>
+            <ul>
+              ${item.corrective.map(c => `<li>${c}</li>`).join('')}
+            </ul>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    const notesEl = document.getElementById('psoNotes');
+    const saveEl = document.getElementById('saveStatus');
+    let timer;
+    notesEl.value = localStorage.getItem(NOTES_KEY) || '';
+    notesEl.addEventListener('input', () => {
+      localStorage.setItem(NOTES_KEY, notesEl.value);
+      saveEl.classList.add('visible');
+      clearTimeout(timer);
+      timer = setTimeout(() => saveEl.classList.remove('visible'), 1500);
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>

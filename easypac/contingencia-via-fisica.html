@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 14 • Contingência em Queda de Sistema (Via Física) — Sistema EasyPAC e Automação</title>
+  <link rel="stylesheet" href="easypac.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 14 • Sistema & Dados</span>
+        <h1>Contingência em Queda de Sistema (Via Física)</h1>
+        <p class="subtitle">Procedimento de emergência em caso de queda de rede, falta de energia ou indisponibilidade do EasyPAC.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <a class="btn" href="../cronograma-turno2-easypac.html">Cronograma Turno 2</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> Conforme estabelecido no Item 7 do PAC 06, em caso de qualquer impossibilidade técnica na utilização do sistema eletrônico EasyPAC, o monitoramento <strong>não pode parar</strong>: utilizam-se imediatamente os formulários em via física (papel) controlados pelo DGQ.
+    </div>
+
+    
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Protocolo de Contingência (Passo a Passo)</h2>
+          <ul><li><strong>1. Comunicação Imediata:</strong> Avisar o Inspetor DGQ, a Supervisão da Qualidade e a TI/Automação assim que identificar falha de login, rede ou travamento do EasyPAC.</li><li><strong>2. Retirada dos Formulários Físicos Controlados:</strong> Utilizar exclusivamente as planilhas impressas na revisão vigente (ex.: verificar no cabeçalho se o PAC 06 está na Rev. 35) arquivadas na pasta de contingência da sala do DGQ.</li><li><strong>3. Preenchimento Rigoroso à Caneta:</strong> Preencher com caneta azul ou preta, sem rasuras, sem uso de corretivo líquido e anotando o horário real de cada coleta.</li></ul>
+        </div>
+        <div class="card">
+          <h2>Transcrição e Retorno à Normalidade</h2>
+          <ul><li><strong>Proibição de Preenchimento Retroativo em Branco:</strong> Nunca deixar campos em branco para preencher depois; registrar cada rodada no horário exato.</li><li><strong>Tratamento de Erros de Escrita:</strong> Caso erre um número no papel, passar um único traço sobre o valor errado (sem rabiscar), escrever o valor correto ao lado e rubrica/data.</li><li><strong>Pós-Restabelecimento do Sistema:</strong> Transcrever os dados para o EasyPAC (ou anexar a via física assinada conforme procedimento documental do DGQ) registrando no campo de observações o período de indisponibilidade do sistema.</li></ul>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Regra Documental (Contingência)</th><th>Correto (Aceito pelo SIF)</th><th>Incorreto (Não Conformidade Grave)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="tag-code">Versão da Planilha Física</span></td><td><strong>Usar cópia controlada da revisão vigente</strong></td><td>Usar formulário obsoleto ou folha de rascunho</td></tr><tr><td><span class="tag-code">Correção de Erro no Papel</span></td><td><strong>Traço simples + valor correto + rubrica</strong></td><td>Uso de corretivo (Liquid Paper) ou rabisco ilegível</td></tr><tr><td><span class="tag-code">Horário de Registro</span></td><td><strong>Anotar minuto real de cada ronda</strong></td><td>Preencher todos os horários iguais no fim do turno</td></tr><tr><td><span class="tag-code">Retorno do EasyPAC</span></td><td><strong>Justificar atraso de lançamento por queda de sistema</strong></td><td>Lançar sem justificativa de horário</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações Operacionais — Contingência em Queda de Sistema (Via Física) (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="userNotes"
+        class="field-notes"
+        placeholder="Anote aqui onde fica a pasta de formulários físicos de contingência na sala do DGQ e o ramal do suporte TI..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 14">
+      <a href="visao-geral-easypac.html" class="">1. Visão Geral</a><a href="passagem-turno-lotes.html" class="">2. Passagem & Lotes</a><a href="mapa-codigos-celulas.html" class="">3. Códigos & Células</a><a href="regras-ciclos-tolerancia.html" class="">4. Ciclos & Tolerância</a><a href="integracao-elipse-e3.html" class="">5. Elipse E3</a><a href="desvios-acoes-corretivas.html" class="">6. Desvios & Ações</a><a href="contingencia-via-fisica.html" class="active">7. Contingência</a><a href="auditoria-rastreabilidade-sif.html" class="">8. Auditoria SIF</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_ep_contingencia';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

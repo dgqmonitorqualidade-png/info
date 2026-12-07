@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 04 • Funcionamento das Linhas — Consulta Rápida CQ</title>
+  <link rel="stylesheet" href="industria-notes.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 04 • Abatedouros e Indústria Frigorífica</span>
+        <h1>Funcionamento das Linhas</h1>
+        <p class="subtitle">Dinâmica de nóreas, sincronismo mecânico, ritmo de abate, paradas programadas e evisceração retardada.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> As linhas trabalham de forma contínua e sincronizada. Qualquer parada de nórea ou acúmulo na esteira dispara contadores de tempo críticos (como a regra de 45 e 60 minutos da evisceração retardada) e exige checagem imediata de utensílios no retorno das pausas.
+    </div>
+
+    
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Ritmo de Nórea e Sincronismo</h2>
+          <ul><li><strong>Velocidade da Nórea (Aves/hora):</strong> Define a base de cálculo para vazão dos chuveiros (L/ave), renovação dos chillers (Elipse E3) e percentual de contaminação na Revisão Biliar / PCCs.</li><li><strong>Sincronia Carcaça x Vísceras (100%):</strong> O gancho de vísceras deve acompanhar exatamente a respectiva carcaça até a inspeção post mortem para rastreabilidade sanitária.</li><li><strong>Fluxo Contínuo sem Acúmulo:</strong> Carcaças caídas na depenadeira/transpasse devem ser rependuradas constantemente; caixas na saída do chiller e cortes têm limites máximos rígidos.</li></ul>
+        </div>
+        <div class="card">
+          <h2>Pausas Setoriais e Paradas Não Programadas</h2>
+          <ul><li><strong>Pausas Programadas (Turno 2):</strong> Pausa 1 (16:40–17:00), Pausa 2 (18:40–19:00), Janta (19:10–20:10), Pausa Cortes/CMS (22:00–22:20) e Pausa 4 (22:40–23:00). Todo retorno exige inspeção de utensílios (PAC 04/003).</li><li><strong>Evisceração Retardada (PAC 06/002):</strong> Em paradas de linha, cronometrar imediatamente. Até 45 min: libera carcaça e miúdos; entre 45 e 60 min: descarta vísceras; > 60 min: descarta carcaças e vísceras.</li><li><strong>Encerramento (00:10):</strong> Parada total das nórias, esgotamento de calhas e conferência de ausência de carcaças retidas.</li></ul>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Situação de Linha</th><th>Limite Operacional / Legal</th><th>Ação Imediata do Monitor</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Parada de Evisceração ≤ 45 min</strong></td><td><span class="tag-limit">Dentro do limite de tempo</span></td><td>Cronometrar, avaliar saída depenadeira e liberar</td></tr><tr><td><strong>Parada entre 45 e 60 min</strong></td><td><span class="tag-limit">Limite de miúdos excedido</span></td><td>Descartar vísceras e liberar apenas carcaças</td></tr><tr><td><strong>Parada > 60 min</strong></td><td><span class="tag-limit">Limite máximo de carcaça excedido</span></td><td>Descartar carcaças e vísceras (PAC 06/002)</td></tr><tr><td><strong>Retorno de Pausa (17:00, 19:00, 20:10, 23:00)</strong></td><td><span class="tag-limit">Utensílios higienizados</span></td><td>Inspecionar 7 itens (PAC 04/003) antes do corte</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações de Campo — Funcionamento das Linhas (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="userNotes"
+        class="field-notes"
+        placeholder="Anote aqui a velocidade média da nórea no Turno 2 (aves/hora) e procedimentos de aviso quando a linha para..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 04">
+      <a href="tipos-estabelecimentos.html" class="">1. Estabelecimentos</a><a href="estrutura-fisica-instalacoes.html" class="">2. Estrutura Física</a><a href="fluxogramas-industriais.html" class="">3. Fluxogramas</a><a href="equipamentos-maquinarios.html" class="">4. Equipamentos</a><a href="setores-produtivos.html" class="">5. Setores</a><a href="funcionamento-linhas.html" class="active">6. Linhas</a><a href="fluxo-pessoas-produtos.html" class="">7. Fluxo Pessoas/Prod.</a><a href="pontos-controle.html" class="">8. Pontos de Controle</a><a href="riscos-operacionais.html" class="">9. Riscos Operacionais</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_ind_linhas';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

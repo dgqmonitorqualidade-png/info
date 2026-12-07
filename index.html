@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inspeção de Bico | Diário de Bordo — Controle da Qualidade</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --surface-hover: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --purple: #a78bfa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: linear-gradient(rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.88)), url("baixados (24).jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    /* HERO / IMAGEM GRANDE */
+    .hero {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #090d16 0%, #172554 55%, #0f172a 100%);
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-banner {
+      width: 100%;
+      height: 250px;
+      display: block;
+    }
+
+    .hero-overlay {
+      padding: 20px 24px;
+      background: rgba(15, 23, 42, 0.88);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-title h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title .subtitle {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .hero-verse {
+      margin-top: 10px;
+      padding-left: 12px;
+      border-left: 3px solid var(--accent);
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      font-style: italic;
+    }
+
+    .status-pill {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* BUSCA RÁPIDA */
+    .search-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      margin-bottom: 22px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: rgba(11, 17, 32, 0.96);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    /* TÍTULOS DE SEÇÃO */
+    .section-title {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    /* PLANILHAS GOOGLE SHEETS */
+    .sheets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .sheet-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 1) 0%, rgba(20, 83, 45, 0.25) 100%);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 12px;
+      padding: 16px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sheet-card:hover {
+      border-color: var(--ok);
+      transform: translateY(-2px);
+    }
+
+    .sheet-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .sheet-card h3 {
+      font-size: 1rem;
+      color: #4ade80;
+      margin-bottom: 3px;
+    }
+
+    .sheet-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* GRID DE MÓDULOS COM LISTA DE TÓPICOS CLICÁVEIS */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .module-card.highlight-module {
+      border-color: rgba(167, 139, 250, 0.45);
+    }
+
+    .module-header {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .module-num {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .highlight-module .module-num {
+      color: var(--purple);
+      background: rgba(167, 139, 250, 0.12);
+      border-color: rgba(167, 139, 250, 0.35);
+    }
+
+    .module-header h3 {
+      font-size: 1.08rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .module-header p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .topic-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .topic-list li a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid transparent;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.84rem;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .topic-list li a:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .topic-list li a span.arrow {
+      color: var(--muted);
+      font-size: 0.85rem;
+      transition: transform 0.15s ease;
+    }
+
+    .topic-list li a:hover span.arrow {
+      color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    /* TABELA DE DISTINÇÃO ENTRE CATEGORIAS */
+    .matrix-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+    }
+
+    .matrix-card h2 {
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .matrix-card > p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--accent);
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* SOBRE O PROJETO */
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+
+    .about-card h2 {
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .about-card p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    .about-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 8px 0 18px;
+    }
+
+    @media (max-width: 600px) {
+      .hero-banner { height: 200px; }
+      .hero-title h1 { font-size: 1.3rem; }
+      .modules-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- IMAGEM GRANDE (HERO BANNER) -->
+  <section class="hero" aria-label="Banner Principal">
+    <svg class="hero-banner" viewBox="0 0 1020 250" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#090d16"/>
+          <stop offset="55%" stop-color="#1e293b"/>
+          <stop offset="100%" stop-color="#0c4a6e"/>
+        </linearGradient>
+        <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+          <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(56, 189, 248, 0.08)" stroke-width="1"/>
+        </pattern>
+        <linearGradient id="pulseLine" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.15"/>
+          <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#22c55e" stop-opacity="0.95"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="1020" height="250" fill="url(#bgGrad)"/>
+      <rect width="1020" height="250" fill="url(#grid)"/>
+
+      <circle cx="840" cy="125" r="150" fill="none" stroke="rgba(56,189,248,0.12)" stroke-width="1.5"/>
+      <circle cx="840" cy="125" r="100" fill="none" stroke="rgba(34,197,94,0.16)" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+      <path d="M 40 190 L 240 190 L 285 145 L 480 145 L 525 100 L 760 100 L 805 70 L 980 70"
+            fill="none" stroke="url(#pulseLine)" stroke-width="3" stroke-linecap="round"/>
+
+      <circle cx="285" cy="145" r="6" fill="#38bdf8"/>
+      <circle cx="525" cy="100" r="6" fill="#38bdf8"/>
+      <circle cx="805" cy="70" r="7" fill="#22c55e"/>
+
+      <g transform="translate(52, 36)">
+        <rect x="0" y="0" width="225" height="44" rx="8" fill="rgba(15,23,42,0.78)" stroke="rgba(56,189,248,0.4)"/>
+        <text x="14" y="18" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="bold">APPCC • PCC 1B / PCC 3B</text>
+        <text x="14" y="34" fill="#e2e8f0" font-family="sans-serif" font-size="12">Inspeção Crítica • Tolerância Zero</text>
+      </g>
+
+      <g transform="translate(300, 36)">
+        <rect x="0" y="0" width="225" height="44" rx="8" fill="rgba(15,23,42,0.78)" stroke="rgba(34,197,94,0.4)"/>
+        <text x="14" y="18" fill="#4ade80" font-family="monospace" font-size="11" font-weight="bold">PACs &amp; METROLOGIA</text>
+        <text x="14" y="34" fill="#e2e8f0" font-family="sans-serif" font-size="12">Autocontrole • Calibração • Rastreio</text>
+      </g>
+
+      <g transform="translate(590, 158)">
+        <rect x="0" y="0" width="375" height="52" rx="8" fill="rgba(15,23,42,0.82)" stroke="rgba(245,158,11,0.45)"/>
+        <text x="16" y="20" fill="#fbbf24" font-family="monospace" font-size="11" font-weight="bold">CIÊNCIA DAS AVES • TECNOLOGIA DE CARNES</text>
+        <text x="16" y="38" fill="#f8fafc" font-family="sans-serif" font-size="12">Do Abate à Análise Laboratorial • Turno 2 (14h10–01h20)</text>
+      </g>
+    </svg>
+
+    <div class="hero-overlay">
+      <div class="hero-title">
+        <h1>CHICKEN RUN</h1>
+        <span class="subtitle">Diário de Bordo | Controle da Qualidade — Indústria Avícola</span>
+        <blockquote class="hero-verse">
+          “Tudo o que fizerem, façam de todo o coração, como para o Senhor, e não para os homens.” — Colossenses 3:23
+        </blockquote>
+      </div>
+      <div class="status-pill">14 Módulos • Consulta Rápida</div>
+    </div>
+  </section>
+
+  <!-- BUSCA INSTANTÂNEA DE TÓPICOS -->
+  <div class="search-bar">
+    <input type="search" id="topicSearch" placeholder="Filtrar módulos ou tópicos (ex.: RIISPOA, PSE, calibração, evisceração, biofilmes, 5W2H)..." onkeyup="filtrarModulos()" />
+  </div>
+
+  <!-- PLANILHAS OPERACIONAIS DIRETAS (GOOGLE SHEETS) -->
+  <h2 class="section-title">Acesso Direto — Planilhas Operacionais (Turno 2)</h2>
+  <nav class="sheets-grid" aria-label="Planilhas Google Sheets">
+    <a class="sheet-card" href="https://docs.google.com/spreadsheets/d/1HDTNZwOkcZsVfMsl3BncUqFtqE9C2BWuK0Uq5bvGB2g/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+      <div class="sheet-icon">📊</div>
+      <div>
+        <h3>Controle de Execução — Turno 2</h3>
+        <p>Acompanhamento de status das planilhas EasyPAC por setor (Salmonella, PPHO, PCC 1B/3B, Biliar e Água).</p>
+      </div>
+    </a>
+
+    <a class="sheet-card" href="https://docs.google.com/spreadsheets/d/13Qpm53ajd7pLjHMa868lGFjJI6uyQ3YHOn9mRgkr7Hk/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+      <div class="sheet-icon">📅</div>
+      <div>
+        <h3>Cronograma Minuto a Minuto (14h10 – 01h20)</h3>
+        <p>Roteiro detalhado com janelas de coleta, ciclos horários, pausas setoriais e fechamento EasyPAC.</p>
+      </div>
+    </a>
+  </nav>
+
+  <!-- MÓDULOS DO DIÁRIO DE BORDO (CADA TÓPICO DIRECIONA PARA SUA PÁGINA) -->
+  <h2 class="section-title">Estrutura do Conhecimento — Módulos e Tópicos</h2>
+  <div class="modules-grid" id="modulesContainer">
+
+    <!-- MÓDULO 01 -->
+    <article class="module-card">
+      <div>
+        <div class="module-header">
+          <span class="module-num">Módulo 01</span>
+          <h3>Planilhas e Formulários</h3>
+          <p>Ferramentas operacionais para monitoramento e registro.</p>
+        </div>
+        <ul class="topic-list">
+          <li><a href="planilhas/checklists-inspecao.html"><span>Checklists de inspeção</span><span class="arrow">→</span></a></li>
+          <li>
+  <a href="planilhas/cronograma-turno2-easypac.html">
+    <span>Cronograma Minuto a Minuto (Turno 2 • EasyPAC)</span>
+    <span class="arrow">→</span>
+  </a>
+</li>
+        </ul>
+      </div>
+    </article>
+
+   <!-- MÓDULO 02 -->
+    <article class="module-card clickable-module" onclick="abrirMenuLegislacao(event)" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="menuFlutuanteLegislacao">
+      <div>
+        <div class="module-header">
+          <span class="module-num">Módulo 02 • Menu Flutuante</span>
+          <h3>Legislação</h3>
+          <p>Normas legais e regulamentações aplicáveis. (Clique no card para abrir o menu flutuante)</p>
+        </div>
+        <ul class="topic-list">
+          <li><a href="legislacao/legislacao-federal.html"><span>Legislação federal</span><span class="arrow">→</span></a></li>
+          <li><a href="legislacao/legislacao-estadual.html"><span>Legislação estadual</span><span class="arrow">→</span></a></li>
+          <li><a href="legislacao/mapa-orgaos-inspecao.html"><span>MAPA e órgãos de inspeção</span><span class="arrow">→</span></a></li>
+          <li><a href="legislacao/riispoa.html"><span>RIISPOA</span><span class="arrow">→</span></a></li>
+          <li><a href="legislacao/normas-sanitarias.html"><span>Normas sanitárias</span><span class="arrow">→</span></a></li>
+          <li><a href="legislacao/bem-estar-animal.html"><span>Bem-estar animal</span><span class="arrow">→</span></a></li>
+          <li><a href="legislacao/regulamentos-tecnicos.html"><span>Regulamentos técnicos</span><span class="arrow">→</span></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- MÓDULO 03 -->
+    <article class="module-card">
+      <div>
+        <div class="module-header">
+          <span class="module-num">Módulo 03</span>
+          <h3>PACs — Programas de Autocontrole</h3>
+          <p>Procedimentos, controles e evidências de conformidade.</p>
+        </div>
+        <ul class="topic-list">
+          <li><a href="pacs/manutencao-instalacoes.html"><span>PAC 01</span><span class="arrow">→</span></a></li>
+          <li><a href="pacs/agua-abastecimento.html"><span>PAC 02</span><span class="arrow">→</span></a></li>
+          <li><a href="pacs/controle-pragas.html"><span>PAC 3</span><span class="arrow">→</span></a></li>
+          <li><a href="pacs/higiene-industrial-operacional.html"><span>PAC 4</span><span class="arrow">→</span></a></li>
+          <li><a href="pacs/higiene-habitos-funcionarios.html"><span>PAC 5</span><span class="arrow">→</span></a></li>
+          <li><a href="pacs/pso.html"><span>PAC 6</span><span class="arrow">→</span></a></li>
+          <li><a href="pacs/appcc.html"><span>PAC 7</span><span class="arrow">→</span></a></li>
+          <li><a href="pacs/analises-laboratoriais.html"><span>PAC 8</span><span class="arrow">→</span></a></li>
+          <li><a href="pacs/controle-materias-primas.html"><span>PAC 10</span><span class="arrow">→</span></a></li>
+          <li><a href="pacs/rastreabilidade-recolhimento.html"><span>PAC 11</span><span class="arrow">→</span></a></li>
+          <li><a href="pacs/bem-estar-animal.html"><span>PAC 12</span><span class="arrow">→</span></a></li>
+          <li><a href="pacs/prevencao-fraudes.html"><span>13</span><span class="arrow">→</span></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- MÓDULO 04 -->
+    <article class="module-card">
+      <div>
+        <div class="module-header">
+          <span class="module-num">Módulo 04</span>
+          <h3>Abatedouros e Indústria Frigorífica</h3>
+          <p>Conhecimento sobre a indústria, estrutura e funcionamento.</p>
+        </div>
+        <ul class="topic-list">
+          <li><a href="industria/tipos-estabelecimentos.html"><span>Tipos de estabelecimentos</span><span class="arrow">→</span></a></li>
+          <li><a href="industria/estrutura-fisica-instalacoes.html"><span>Estrutura física e instalações</span><span class="arrow">→</span></a></li>
+          <li><a href="industria/fluxogramas-industriais.html"><span>Fluxogramas industriais</span><span class="arrow">→</span></a></li>
+          <li><a href="industria/equipamentos-maquinarios.html"><span>Equipamentos e maquinários</span><span class="arrow">→</span></a></li>
+          <li><a href="industria/setores-produtivos.html"><span>Setores produtivos</span><span class="arrow">→</span></a></li>
+          <li><a href="industria/funcionamento-linhas.html"><span>Funcionamento das linhas</span><span class="arrow">→</span></a></li>
+          <li><a href="industria/fluxo-pessoas-produtos.html"><span>Fluxo de pessoas e produtos</span><span class="arrow">→</span></a></li>
+          <li><a href="industria/pontos-controle.html"><span>Pontos de controle</span><span class="arrow">→</span></a></li>
+          <li><a href="industria/riscos-operacionais.html"><span>Riscos operacionais</span><span class="arrow">→</span></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- MÓDULO 05 -->
+    <article class="module-card">
+      <div>
+        <div class="module-header">
+          <span class="module-num">Módulo 05</span>
+          <h3>Biologia e Ciência das Aves</h3>
+          <p>Conhecimento científico sobre frangos de corte e sua relação com a qualidade.</p>
+        </div>
+        <ul class="topic-list">
+          <li><a href="biologia/zoologia-classificacao.html"><span>Zoologia e classificação</span><span class="arrow">→</span></a></li>
+          <li><a href="biologia/anatomia.html"><span>Anatomia (ósseo, muscular, digestório, etc.)</span><span class="arrow">→</span></a></li>
+          <li><a href="biologia/fisiologia.html"><span>Fisiologia dos órgãos e sistemas</span><span class="arrow">→</span></a></li>
+          <li><a href="biologia/microbiologia.html"><span>Microbiologia e biofilmes</span><span class="arrow">→</span></a></li>
+          <li><a href="biologia/parasitologia.html"><span>Parasitologia e doenças parasitárias</span><span class="arrow">→</span></a></li>
+          <li><a href="biologia/patologia.html"><span>Patologia (lesões, hemorragias, tecidos)</span><span class="arrow">→</span></a></li>
+          <li><a href="biologia/epidemiologia.html"><span>Epidemiologia e transmissão</span><span class="arrow">→</span></a></li>
+          <li><a href="biologia/bem-estar-animal.html"><span>Bem-estar animal e estresse</span><span class="arrow">→</span></a></li>
+          <li><a href="biologia/genetica-producao.html"><span>Genética e produção zootécnica</span><span class="arrow">→</span></a></li>
+          <li><a href="biologia/estatistica-biologica.html"><span>Estatística biológica e amostragem</span><span class="arrow">→</span></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- MÓDULO 06 -->
+    <article class="module-card">
+      <div>
+        <div class="module-header">
+          <span class="module-num">Módulo 06</span>
+          <h3>Processo de Abate</h3>
+          <p>Conhecimento tecnológico e operacional de cada etapa do abate.</p>
+        </div>
+        <ul class="topic-list">
+          <li><a href="abate/recepcao-transporte.html"><span>Recepção e transporte</span><span class="arrow">→</span></a></li>
+          <li><a href="abate/pendura.html"><span>Pendura</span><span class="arrow">→</span></a></li>
+          <li><a href="abate/insensibilizacao.html"><span>Insensibilização</span><span class="arrow">→</span></a></li>
+          <li><a href="abate/sangria.html"><span>Sangria</span><span class="arrow">→</span></a></li>
+          <li><a href="abate/escaldagem.html"><span>Escaldagem</span><span class="arrow">→</span></a></li>
+          <li><a href="abate/depenagem.html"><span>Depenagem</span><span class="arrow">→</span></a></li>
+          <li><a href="abate/evisceracao.html"><span>Evisceração</span><span class="arrow">→</span></a></li>
+          <li><a href="abate/inspecao-post-mortem.html"><span>Inspeção post mortem</span><span class="arrow">→</span></a></li>
+          <li><a href="abate/lavagem.html"><span>Lavagem</span><span class="arrow">→</span></a></li>
+          <li><a href="abate/pre-resfriamento.html"><span>Pré-resfriamento</span><span class="arrow">→</span></a></li>
+          <li><a href="abate/cortes-desossa.html"><span>Cortes e desossa</span><span class="arrow">→</span></a></li>
+          <li><a href="abate/embalagem.html"><span>Embalagem</span><span class="arrow">→</span></a></li>
+          <li><a href="abate/congelamento-armazenamento.html"><span>Congelamento e armazenamento</span><span class="arrow">→</span></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- MÓDULO 07 (EXPANSÃO DEDICADA) -->
+    <article class="module-card highlight-module">
+      <div>
+        <div class="module-header">
+          <span class="module-num">Módulo 07 • Produto</span>
+          <h3>Tecnologia de Carnes</h3>
+          <p>Características físico-químicas e alterações do produto que sai do frigorífico.</p>
+        </div>
+        <ul class="topic-list">
+          <li><a href="tecnologia-carnes/ph-carne.html"><span>pH da carne</span><span class="arrow">→</span></a></li>
+          <li><a href="tecnologia-carnes/capacidade-retencao-agua.html"><span>Capacidade de retenção de água (CRA)</span><span class="arrow">→</span></a></li>
+          <li><a href="tecnologia-carnes/textura-maciez.html"><span>Textura e maciez</span><span class="arrow">→</span></a></li>
+          <li><a href="tecnologia-carnes/cor-aparencia.html"><span>Cor e aparência</span><span class="arrow">→</span></a></li>
+          <li><a href="tecnologia-carnes/oxidacao-lipidica.html"><span>Oxidação lipídica</span><span class="arrow">→</span></a></li>
+          <li><a href="tecnologia-carnes/deterioracao.html"><span>Deterioração</span><span class="arrow">→</span></a></li>
+          <li><a href="tecnologia-carnes/vida-prateleira.html"><span>Vida de prateleira (Shelf life)</span><span class="arrow">→</span></a></li>
+          <li><a href="tecnologia-carnes/propriedades-fisico-quimicas.html"><span>Propriedades físico-químicas</span><span class="arrow">→</span></a></li>
+          <li><a href="tecnologia-carnes/alteracoes-pse-dfd-miopatias.html"><span>Alterações tecnológicas (PSE, DFD e miopatias)</span><span class="arrow">→</span></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- MÓDULO 08 -->
+    <article class="module-card">
+      <div>
+        <div class="module-header">
+          <span class="module-num">Módulo 08</span>
+          <h3>Segurança dos Alimentos</h3>
+          <p>Prevenção de perigos e proteção da saúde do consumidor.</p>
+        </div>
+        <ul class="topic-list">
+          <li><a href="seguranca-alimentos/perigos-biologicos-quimicos-fisicos.html"><span>Perigos biológicos, químicos e físicos</span><span class="arrow">→</span></a></li>
+          <li><a href="seguranca-alimentos/contaminacao-cruzada.html"><span>Contaminação cruzada</span><span class="arrow">→</span></a></li>
+          <li><a href="seguranca-alimentos/doencas-transmitidas-alimentos.html"><span>Doenças transmitidas por alimentos (DTAs)</span><span class="arrow">→</span></a></li>
+          <li><a href="seguranca-alimentos/conservacao-alimentos.html"><span>Conservação de alimentos</span><span class="arrow">→</span></a></li>
+          <li><a href="seguranca-alimentos/cadeia-frio.html"><span>Cadeia de frio</span><span class="arrow">→</span></a></li>
+          <li><a href="seguranca-alimentos/microbiologia-alimentos.html"><span>Microbiologia de alimentos</span><span class="arrow">→</span></a></li>
+          <li><a href="seguranca-alimentos/higienizacao-sanitizacao.html"><span>Higienização e sanitização</span><span class="arrow">→</span></a></li>
+          <li><a href="seguranca-alimentos/seguranca-microbiologica.html"><span>Segurança microbiológica</span><span class="arrow">→</span></a></li>
+          <li><a href="seguranca-alimentos/criterios-microbiologicos.html"><span>Critérios microbiológicos</span><span class="arrow">→</span></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- MÓDULO 09 -->
+    <article class="module-card">
+      <div>
+        <div class="module-header">
+          <span class="module-num">Módulo 09</span>
+          <h3>Gestão da Qualidade</h3>
+          <p>Métodos e ferramentas para controlar, avaliar e melhorar processos.</p>
+        </div>
+        <ul class="topic-list">
+          <li><a href="gestao-qualidade/indicadores-desempenho.html"><span>Indicadores de desempenho (KPIs)</span><span class="arrow">→</span></a></li>
+          <li><a href="gestao-qualidade/auditorias-internas-externas.html"><span>Auditorias internas e externas</span><span class="arrow">→</span></a></li>
+          <li><a href="gestao-qualidade/nao-conformidades.html"><span>Não conformidades</span><span class="arrow">→</span></a></li>
+          <li><a href="gestao-qualidade/acoes-corretivas-preventivas.html"><span>Ações corretivas e preventivas</span><span class="arrow">→</span></a></li>
+          <li><a href="gestao-qualidade/analise-causa-raiz.html"><span>Análise de causa raiz</span><span class="arrow">→</span></a></li>
+          <li><a href="gestao-qualidade/pdca.html"><span>PDCA</span><span class="arrow">→</span></a></li>
+          <li><a href="gestao-qualidade/5w2h.html"><span>5W2H</span><span class="arrow">→</span></a></li>
+          <li><a href="gestao-qualidade/diagrama-ishikawa.html"><span>Diagrama de Ishikawa</span><span class="arrow">→</span></a></li>
+          <li><a href="gestao-qualidade/pareto.html"><span>Pareto</span><span class="arrow">→</span></a></li>
+          <li><a href="gestao-qualidade/melhoria-continua.html"><span>Melhoria contínua</span><span class="arrow">→</span></a></li>
+          <li><a href="gestao-qualidade/gestao-riscos.html"><span>Gestão de riscos</span><span class="arrow">→</span></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- MÓDULO 10 (EXPANSÃO DEDICADA) -->
+    <article class="module-card highlight-module">
+      <div>
+        <div class="module-header">
+          <span class="module-num">Módulo 10 • Confiabilidade</span>
+          <h3>Metrologia e Controle de Processos</h3>
+          <p>Garantia de que os instrumentos e medições sejam confiáveis.</p>
+        </div>
+        <ul class="topic-list">
+          <li><a href="metrologia/termometros-sensores.html"><span>Termômetros e sensores</span><span class="arrow">→</span></a></li>
+          <li><a href="metrologia/balancas.html"><span>Balanças</span><span class="arrow">→</span></a></li>
+          <li><a href="metrologia/calibracao.html"><span>Calibração</span><span class="arrow">→</span></a></li>
+          <li><a href="metrologia/verificacao-instrumentos.html"><span>Verificação de instrumentos</span><span class="arrow">→</span></a></li>
+          <li><a href="metrologia/tolerancias.html"><span>Tolerâncias</span><span class="arrow">→</span></a></li>
+          <li><a href="metrologia/incerteza-medicao.html"><span>Incerteza de medição</span><span class="arrow">→</span></a></li>
+          <li><a href="metrologia/amostragem.html"><span>Amostragem</span><span class="arrow">→</span></a></li>
+          <li><a href="metrologia/controle-estatistico-processos.html"><span>Controle estatístico de processos (CEP)</span><span class="arrow">→</span></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- MÓDULO 11 (EXPANSÃO DEDICADA) -->
+    <article class="module-card highlight-module">
+      <div>
+        <div class="module-header">
+          <span class="module-num">Módulo 11 • Bancada</span>
+          <h3>Laboratório e Análises</h3>
+          <p>Aprofundamento analítico em Ciências Biológicas aplicado à indústria.</p>
+        </div>
+        <ul class="topic-list">
+          <li><a href="laboratorio/coleta-preparo-amostras.html"><span>Coleta e preparo de amostras</span><span class="arrow">→</span></a></li>
+          <li><a href="laboratorio/analises-microbiologicas.html"><span>Análises microbiológicas</span><span class="arrow">→</span></a></li>
+          <li><a href="laboratorio/analises-fisico-quimicas.html"><span>Análises físico-químicas</span><span class="arrow">→</span></a></li>
+          <li><a href="laboratorio/interpretacao-resultados.html"><span>Interpretação de resultados</span><span class="arrow">→</span></a></li>
+          <li><a href="laboratorio/meios-cultura.html"><span>Meios de cultura</span><span class="arrow">→</span></a></li>
+          <li><a href="laboratorio/tecnicas-identificacao.html"><span>Técnicas de identificação</span><span class="arrow">→</span></a></li>
+          <li><a href="laboratorio/biosseguranca.html"><span>Biossegurança</span><span class="arrow">→</span></a></li>
+          <li><a href="laboratorio/controle-qualidade-laboratorial.html"><span>Controle de qualidade laboratorial</span><span class="arrow">→</span></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- MÓDULO 12 -->
+    <article class="module-card">
+      <div>
+        <div class="module-header">
+          <span class="module-num">Módulo 12</span>
+          <h3>Glossário Técnico</h3>
+          <p>Dicionário de termos, siglas e definições utilizados na indústria.</p>
+        </div>
+        <ul class="topic-list">
+          <li><a href="glossario/termos-tecnicos.html"><span>Termos técnicos</span><span class="arrow">→</span></a></li>
+          <li><a href="glossario/siglas-abreviacoes.html"><span>Siglas e abreviações</span><span class="arrow">→</span></a></li>
+          <li><a href="glossario/terminologia-cientifica.html"><span>Terminologia científica</span><span class="arrow">→</span></a></li>
+          <li><a href="glossario/expressoes-producao.html"><span>Expressões utilizadas na produção</span><span class="arrow">→</span></a></li>
+          <li><a href="glossario/definicoes-legais.html"><span>Definições legais</span><span class="arrow">→</span></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- MÓDULO 13 -->
+    <article class="module-card">
+      <div>
+        <div class="module-header">
+          <span class="module-num">Módulo 13</span>
+          <h3>Diário de Bordo e Estudos de Caso</h3>
+          <p>Registro contínuo do aprendizado e das experiências profissionais.</p>
+        </div>
+        <ul class="topic-list">
+          <li><a href="diario/anotacoes-rotina.html"><span>Anotações de rotina</span><span class="arrow">→</span></a></li>
+          <li><a href="diario/situacoes-observadas.html"><span>Situações observadas</span><span class="arrow">→</span></a></li>
+          <li><a href="diario/problemas-identificados.html"><span>Problemas identificados</span><span class="arrow">→</span></a></li>
+          <li><a href="diario/estudos-nao-conformidades.html"><span>Estudos de não conformidades</span><span class="arrow">→</span></a></li>
+          <li><a href="diario/licoes-aprendidas.html"><span>Lições aprendidas</span><span class="arrow">→</span></a></li>
+          <li><a href="diario/duvidas-tecnicas.html"><span>Dúvidas técnicas</span><span class="arrow">→</span></a></li>
+          <li><a href="diario/pesquisas-referencias.html"><span>Pesquisas e referências</span><span class="arrow">→</span></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- MÓDULO 14 -->
+<article class="module-card">
+  <div>
+    <div class="module-header">
+      <span class="module-num">Módulo 14 • Sistema &amp; Dados</span>
+      <h3>Sistema EasyPAC e Automação</h3>
+      <p>Operação eletrônica, códigos de planilhas, janelas de lançamento e integração.</p>
+    </div>
+    <ul class="topic-list">
+      <li><a href="easypac/visao-geral-easypac.html"><span>Visão geral e funcionamento do EasyPAC</span><span class="arrow">→</span></a></li>
+      <li><a href="easypac/passagem-turno-lotes.html"><span>Passagem de turno, abertura e fechamento de lotes</span><span class="arrow">→</span></a></li>
+      <li><a href="easypac/mapa-codigos-celulas.html"><span>Mapa de códigos e células (PAC 01 a PAC 11)</span><span class="arrow">→</span></a></li>
+      <li><a href="easypac/regras-ciclos-tolerancia.html"><span>Regras de ciclos horários (:20–:30) e tolerância</span><span class="arrow">→</span></a></li>
+      <li><a href="easypac/integracao-elipse-e3.html"><span>Integração com supervisório Elipse E3</span><span class="arrow">→</span></a></li>
+      <li><a href="easypac/desvios-acoes-corretivas.html"><span>Lançamento de desvios, ações corretivas e efetividade</span><span class="arrow">→</span></a></li>
+      <li><a href="easypac/contingencia-via-fisica.html"><span>Contingência em queda de sistema (via física)</span><span class="arrow">→</span></a></li>
+      <li><a href="easypac/auditoria-rastreabilidade-sif.html"><span>Auditoria eletrônica e rastreabilidade SIF</span><span class="arrow">→</span></a></li>
+    </ul>
+  </div>
+</article>
+  </div>
+
+  <!-- MATRIZ DE DISTINÇÃO ENTRE CATEGORIAS -->
+  <section class="matrix-card">
+    <h2>Arquitetura do Conhecimento — Distinção entre Categorias</h2>
+    <p>Separação conceitual adotada neste projeto para evitar duplicidade entre biologia, processo, produto e gestão:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Categoria</th>
+          <th>Pergunta que responde</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Biologia e Ciência das Aves</strong></td>
+          <td>O que é o animal e como funciona seu organismo?</td>
+        </tr>
+        <tr>
+          <td><strong>Processo de Abate</strong></td>
+          <td>Como o animal é transformado em produto?</td>
+        </tr>
+        <tr>
+          <td><strong>Tecnologia de Carnes</strong></td>
+          <td>Quais são as características e alterações da carne?</td>
+        </tr>
+        <tr>
+          <td><strong>Segurança dos Alimentos</strong></td>
+          <td>Como evitar que o alimento ofereça riscos?</td>
+        </tr>
+        <tr>
+          <td><strong>PACs</strong></td>
+          <td>Quais controles a indústria deve executar?</td>
+        </tr>
+        <tr>
+          <td><strong>Legislação</strong></td>
+          <td>Quais são as exigências legais?</td>
+        </tr>
+        <tr>
+          <td><strong>Gestão da Qualidade</strong></td>
+          <td>Como avaliar e melhorar os resultados?</td>
+        </tr>
+        <tr>
+          <td><strong>Metrologia e Controle de Processos</strong></td>
+          <td>Como garantir que os instrumentos e medições sejam confiáveis?</td>
+        </tr>
+        <tr>
+          <td><strong>Laboratório e Análises</strong></td>
+          <td>Como comprovar analiticamente a conformidade microbiológica e físico-química?</td>
+        </tr>
+        <tr>
+          <td><strong>Sistema EasyPAC e Automação</strong></td>
+          <td>Como registrar, validar e auditar eletronicamente os controles em tempo real?</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- DESCRIÇÃO SOBRE O PROJETO -->
+  <section class="about-card">
+    <h2>Sobre o Projeto — Inspeção de Bico</h2>
+    <p>
+      O <strong>Inspeção de Bico</strong> é uma base de conhecimento técnico e diário de bordo profissional desenvolvido para apoiar a atuação no <strong>Controle da Qualidade (DGQ)</strong> em abatedouro industrial de aves.
+    </p>
+    <p>
+      Construído em HTML estático leve para hospedagem no <strong>GitHub Pages</strong>, o portal integra planilhas operacionais de turno (EasyPAC / Elipse E3) com uma trilha estruturada em 14 módulos temáticos — conectando legislação sanitária, programas de autocontrole, tecnologia de carnes, metrologia, análises laboratoriais e registros práticos de chão de fábrica.
+    </p>
+  </section>
+
+  <footer>
+    Inspeção de Bico • Diário de Bordo | Controle da Qualidade
+  </footer>
+
+  <script>
+    function filtrarModulos() {
+      const termo = document.getElementById('topicSearch').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.module-card');
+
+      cards.forEach(card => {
+        const titulo = card.querySelector('.module-header').innerText.toLowerCase();
+        const itens = card.querySelectorAll('.topic-list li');
+        let algumVisivel = false;
+
+        itens.forEach(li => {
+          const textoItem = li.innerText.toLowerCase();
+          if (!termo || textoItem.includes(termo) || titulo.includes(termo)) {
+            li.style.display = '';
+            algumVisivel = true;
+          } else {
+            li.style.display = 'none';
+          }
+        });
+
+        card.style.display = algumVisivel ? '' : 'none';
+      });
+    }
+  </script>
+
+</body>
+</html>

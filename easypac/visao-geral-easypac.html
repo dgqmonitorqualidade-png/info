@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 14 • Visão Geral e Funcionamento do EasyPAC — Sistema EasyPAC e Automação</title>
+  <link rel="stylesheet" href="easypac.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 14 • Sistema & Dados</span>
+        <h1>Visão Geral e Funcionamento do EasyPAC</h1>
+        <p class="subtitle">Papel do sistema eletrônico na gestão dos Programas de Autocontrole (PACs), fluxo de registros e responsabilidades.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <a class="btn" href="../cronograma-turno2-easypac.html">Cronograma Turno 2</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> O <strong>EasyPAC</strong> substitui pranchetas de papel por registros eletrônicos auditáveis em tempo real. Cada horário de abertura, leitura de parâmetro e assinatura digital comprova ao SIF que o estabelecimento executa seus Programas de Autocontrole conforme o planejado.
+    </div>
+
+    
+        <section class="figure-card" aria-label="Esquema 01 • Fluxo de Dados: Coleta in Loco → EasyPAC → Verificação DGQ → SIF">
+          <div class="figure-header">
+            <span class="figure-title">Esquema 01 • Fluxo de Dados: Coleta in Loco → EasyPAC → Verificação DGQ → SIF</span>
+            <span class="figure-tag">Arquitetura do Sistema</span>
+          </div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 820 250" width="820" height="250" xmlns="http://www.w3.org/2000/svg">
+      <rect width="820" height="250" rx="8" fill="#0b1220"/>
+      <text x="410" y="25" fill="#38bdf8" font-size="14" font-weight="bold" text-anchor="middle">ARQUITETURA OPERACIONAL DO EASYPAC NA GARANTIA DA QUALIDADE (DGQ)</text>
+
+      <rect x="40" y="50" width="175" height="175" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+      <text x="127" y="72" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">1. Coleta in Loco</text>
+      <text x="52" y="96" fill="#e2e8f0" font-size="10">• Monitor inicia avaliação</text>
+      <text x="60" y="110" fill="#cbd5e1" font-size="10">no posto de controle.</text>
+      <text x="52" y="132" fill="#fbbf24" font-size="10" font-weight="bold">• Regra de Ouro:</text>
+      <text x="60" y="146" fill="#cbd5e1" font-size="10">Abrir registro no sistema</text>
+      <text x="60" y="160" fill="#cbd5e1" font-size="10">no exato momento em que</text>
+      <text x="60" y="174" fill="#cbd5e1" font-size="10">inicia a inspeção.</text>
+
+      <line x1="217" y1="137" x2="242" y2="137" stroke="#c084fc" stroke-width="3"/>
+      <polygon points="242,132 252,137 242,142" fill="#c084fc"/>
+
+      <rect x="254" y="50" width="180" height="175" rx="8" fill="#1e293b" stroke="#c084fc"/>
+      <text x="344" y="72" fill="#c084fc" font-size="12" font-weight="bold" text-anchor="middle">2. Lançamento EasyPAC</text>
+      <text x="266" y="96" fill="#e2e8f0" font-size="10">• Seleção do Código PAC</text>
+      <text x="274" y="110" fill="#cbd5e1" font-size="10">(PAC 01 a PAC 11).</text>
+      <text x="266" y="132" fill="#e2e8f0" font-size="10">• Preenchimento das células</text>
+      <text x="274" y="146" fill="#cbd5e1" font-size="10">(01.01, 02.01, etc.).</text>
+      <text x="266" y="168" fill="#34d399" font-size="10" font-weight="bold">• Validação Automática:</text>
+      <text x="274" y="182" fill="#cbd5e1" font-size="10">Sinaliza desvios fora dos</text>
+      <text x="274" y="196" fill="#cbd5e1" font-size="10">limites críticos/legais.</text>
+
+      <line x1="436" y1="137" x2="461" y2="137" stroke="#c084fc" stroke-width="3"/>
+      <polygon points="461,132 471,137 461,142" fill="#c084fc"/>
+
+      <rect x="473" y="50" width="165" height="175" rx="8" fill="#1e293b" stroke="#fbbf24"/>
+      <text x="555" y="72" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">3. Verificação DGQ</text>
+      <text x="485" y="96" fill="#e2e8f0" font-size="10">• Inspetores DGQ auditam</text>
+      <text x="493" y="110" fill="#cbd5e1" font-size="10">semanalmente os registros</text>
+      <text x="493" y="124" fill="#cbd5e1" font-size="10">e ações corretivas.</text>
+      <text x="485" y="148" fill="#e2e8f0" font-size="10">• Conferência cruzada com</text>
+      <text x="493" y="162" fill="#cbd5e1" font-size="10">supervisório Elipse E3.</text>
+
+      <line x1="640" y1="137" x2="665" y2="137" stroke="#34d399" stroke-width="3"/>
+      <polygon points="665,132 675,137 665,142" fill="#34d399"/>
+
+      <rect x="677" y="50" width="110" height="175" rx="8" fill="#1e293b" stroke="#34d399"/>
+      <text x="732" y="72" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">4. Auditoria SIF</text>
+      <text x="687" y="96" fill="#e2e8f0" font-size="10">• Trilha digital</text>
+      <text x="693" y="110" fill="#cbd5e1" font-size="10">imutável.</text>
+      <text x="687" y="132" fill="#e2e8f0" font-size="10">• Assinatura</text>
+      <text x="693" y="146" fill="#cbd5e1" font-size="10">eletrônica.</text>
+      <text x="687" y="168" fill="#34d399" font-size="10" font-weight="bold">• Circular</text>
+      <text x="693" y="182" fill="#34d399" font-size="10" font-weight="bold">175/2005.</text>
+    </svg>
+          </div>
+          <p class="figure-caption">Ciclo de vida de um registro eletrônico no EasyPAC desde o início da inspeção pelo monitor até a verificação semanal e auditoria oficial.</p>
+        </section>
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Regras Fundamentais de Operação</h2>
+          <ul><li><strong>Início Imediato do Registro:</strong> Conforme o PAC 06 (Item 7), o registro no EasyPAC deve ser aberto <em>no momento em que se inicia a avaliação</em> na linha, nunca de forma retroativa ou antecipada.</li><li><strong>Integridade Documental:</strong> O sistema registra usuário, data e carimbo de hora (timestamp) de cada lançamento, eliminando rasuras e garantindo rastreabilidade.</li><li><strong>Sincronização Pós-Ronda:</strong> No cronograma do Turno 2, há janelas específicas (ex.: 14:58, 15:56, 17:44, 21:44) para validar células e garantir zero pendência.</li></ul>
+        </div>
+        <div class="card">
+          <h2>Níveis de Acesso e Responsabilidades (DGQ)</h2>
+          <ul><li><strong>Monitor do DGQ:</strong> Executa as medições e inspeções visuais nos postos, insere dados nas células do EasyPAC e abre registros de não conformidade/ação corretiva.</li><li><strong>Inspetor do DGQ:</strong> Realiza a verificação semanal por turno (checando método, frequência, ações corretivas e efetividade) e executa cobertura durante o intervalo de janta.</li><li><strong>Supervisão / Gerência da Qualidade:</strong> Analisa indicadores consolidados, valida relatórios diários e aprova revisões dos PACs.</li></ul>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Etapa no EasyPAC</th><th>Momento de Execução</th><th>Objetivo Técnico</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="tag-code">Abertura de Ciclo / Lote</span></td><td><strong>Início exato da ronda/avaliação</strong></td><td>Registrar horário real de início da inspeção (01.01 / 01.001)</td></tr><tr><td><span class="tag-code">Lançamento de Parâmetros</span></td><td><strong>Durante ou imediatamente após coleta</strong></td><td>Gravar medições (cloro, pH, pressão, contagens, conformidade)</td></tr><tr><td><span class="tag-code">Fechamento de Células</span></td><td><strong>Antes de pausas e no encerramento</strong></td><td>Garantir que nenhum campo obrigatório fique em aberto</td></tr><tr><td><span class="tag-code">Validação Final do Turno</span></td><td><strong>Bloco 00:11 às 01:05 (Turno 2)</strong></td><td>Consolidar médias horárias, encerrar lotes e emitir relatório diário</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações Operacionais — Visão Geral e Funcionamento do EasyPAC (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="userNotes"
+        class="field-notes"
+        placeholder="Anote aqui dicas de navegação no EasyPAC, atalhos de tela ou dúvidas sobre permissões do seu usuário..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 14">
+      <a href="visao-geral-easypac.html" class="active">1. Visão Geral</a><a href="passagem-turno-lotes.html" class="">2. Passagem & Lotes</a><a href="mapa-codigos-celulas.html" class="">3. Códigos & Células</a><a href="regras-ciclos-tolerancia.html" class="">4. Ciclos & Tolerância</a><a href="integracao-elipse-e3.html" class="">5. Elipse E3</a><a href="desvios-acoes-corretivas.html" class="">6. Desvios & Ações</a><a href="contingencia-via-fisica.html" class="">7. Contingência</a><a href="auditoria-rastreabilidade-sif.html" class="">8. Auditoria SIF</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_ep_visao_geral';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

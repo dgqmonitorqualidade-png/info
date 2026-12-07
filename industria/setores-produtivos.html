@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 04 • Setores Produtivos — Consulta Rápida CQ</title>
+  <link rel="stylesheet" href="industria-notes.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 04 • Abatedouros e Indústria Frigorífica</span>
+        <h1>Setores Produtivos</h1>
+        <p class="subtitle">Divisão funcional da planta frigorífica, condições ambientais e responsabilidades de monitoramento.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> Cada setor possui temperatura ambiente regulamentada, código de cores de caixas, frequência de PPHO operacional e pontos específicos de coleta de água (P01 a P11).
+    </div>
+
+    
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Setores de Abate e Evisceração</h2>
+          <ul><li><strong>Plataforma de Recepção e Sangria:</strong> Área suja; controle de bem-estar animal, mortalidade (DOA), sangria e ponto de água P05.</li><li><strong>Escaldagem e Depenagem:</strong> Área suja/transição; controle térmico da escalda, depenagem, corte de pés, arrancador de cabeças e transpasse.</li><li><strong>Evisceração e DIF:</strong> Área limpa; PCC 1B, PCC 3B, Revisão Biliar, chuveiros de alta pressão, miúdos (fígado, moela, coração) e pontos de água P03, P04 e P11.</li></ul>
+        </div>
+        <div class="card">
+          <h2>Setores de Frio, Cortes e Expedição</h2>
+          <ul><li><strong>Pré-Resfriamento (Chillers e Pés):</strong> Controle de cloro (P06 Chiller, P10 Pré-Chiller, P07 Máquina de Gelo), temperatura de carcaças e toalete/classificação de pés.</li><li><strong>Sala de Cortes (Superior/Inferior), Frango Inteiro e CMS:</strong> Climatização ≤ 12 °C, revisão de penas/dorso/miopatias, PPHO operacional nas pausas e pontos de água P08 e P09.</li><li><strong>Embalagem Secundária, Túneis, Paletização e Câmaras:</strong> Integridade de embalagens, ausência de contato com piso, congelamento rápido e estocagem.</li></ul>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Setor Produtivo</th><th>Ambiente / Parâmetro Chave</th><th>Pontos de Água & PACs</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Sangria / Depenagem</strong></td><td><span class="tag-limit">Área suja • Sem retorno para área limpa</span></td><td>Água P05 • PAC 06/001 (7.1 e 7.2)</td></tr><tr><td><strong>Evisceração / Miúdos</strong></td><td><span class="tag-limit">PPHO 20:20 • Revisão Biliar horária</span></td><td>Água P03, P04, P11 • PCC 1B / 3B</td></tr><tr><td><strong>Pré-Resfriamento</strong></td><td><span class="tag-limit">Água Chiller ≤ 4 °C • Carcaça ≤ 7 °C</span></td><td>Água P06, P07, P10 • PAC 11/001 (Drip)</td></tr><tr><td><strong>Sala de Cortes & CMS</strong></td><td><span class="tag-limit">Temp. sala ≤ 12 °C • PPHO 22:00</span></td><td>Água P08, P09 • PAC 06/001 (7.5)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações de Campo — Setores Produtivos (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="userNotes"
+        class="field-notes"
+        placeholder="Anote aqui os ramais/lideranças de cada setor produtivo no Turno 2 e pontos de acesso rápido..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 04">
+      <a href="tipos-estabelecimentos.html" class="">1. Estabelecimentos</a><a href="estrutura-fisica-instalacoes.html" class="">2. Estrutura Física</a><a href="fluxogramas-industriais.html" class="">3. Fluxogramas</a><a href="equipamentos-maquinarios.html" class="">4. Equipamentos</a><a href="setores-produtivos.html" class="active">5. Setores</a><a href="funcionamento-linhas.html" class="">6. Linhas</a><a href="fluxo-pessoas-produtos.html" class="">7. Fluxo Pessoas/Prod.</a><a href="pontos-controle.html" class="">8. Pontos de Controle</a><a href="riscos-operacionais.html" class="">9. Riscos Operacionais</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_ind_setores';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

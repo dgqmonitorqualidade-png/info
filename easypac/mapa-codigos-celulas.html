@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 14 • Mapa de Códigos e Células (PAC 01 a PAC 11) — Sistema EasyPAC e Automação</title>
+  <link rel="stylesheet" href="easypac.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 14 • Sistema & Dados</span>
+        <h1>Mapa de Códigos e Células (PAC 01 a PAC 11)</h1>
+        <p class="subtitle">Guia de referência rápida com todos os códigos de planilhas e células detalhadas do EasyPAC no Turno 2.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <a class="btn" href="../cronograma-turno2-easypac.html">Cronograma Turno 2</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> Conhecer de cabeça a numeração de cada planilha (<code>PAC 01/004</code> até <code>PAC 11/001</code>) e suas respectivas células internas evita lançamentos em formulários trocados durante a correria das rodadas horárias.
+    </div>
+
+    
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Estrutura de Codificação no EasyPAC</h2>
+          <ul><li><strong>Formato <code>PAC XX/YYY</code>:</strong> Os dois primeiros dígitos (<code>XX</code>) identificam o Programa de Autocontrole (ex.: <code>02</code> = Água, <code>04</code> = Higiene/PPHO, <code>06</code> = PSO, <code>09</code> = APPCC); os três últimos (<code>YYY</code>) identificam o formulário específico.</li><li><strong>Subcélulas <code>01.01</code> / <code>01.001</code>:</strong> Representam os campos internos de cada planilha (horário de início, contagem amostral, percentual calculado, ponto de coleta, horário de término e colaboradores).</li><li><strong>Atenção aos Formulários do PAC 06:</strong> <code>06/001</code> (PSO Geral 2x), <code>06/002</code> (Evisceração Retardada), <code>06/003</code> (Revisão Biliar 1h), <code>06/004</code> (Renovação Água Elipse E3), <code>06/005</code> (Vazão Chuveiros Elipse E3) e <code>06/006</code> (Pressão Chuveiro 1h).</li></ul>
+        </div>
+        <div class="card">
+          <h2>Células Críticas dos Ciclos Horários e Água</h2>
+          <ul><li><strong>Água Caixa D'Água (P01 — PAC 02/001):</strong> <code>01.01</code> Cloro, <code>01.02</code> Plaquinha (1x), <code>01.03</code> pH, <code>01.04</code> Turbidez.</li><li><strong>Água Demais Pontos (P02 a P11 — PAC 02/001):</strong> <code>02.01</code> Ponto, <code>02.02</code> Cloro, <code>02.03</code> Plaquinha Extra (P02), <code>02.04</code> pH Extra (P02 a P06).</li><li><strong>PCC 1B (PAC 09/002) e PCC 3B (PAC 09/004):</strong> <code>01.01</code> Início, <code>01.02</code> Carcaças/h, <code>01.03–01.16</code> Contaminações (Nº e %), <code>01.17</code> Fim e <code>02.001–02.003</code> Colaboradores APPCC (PCC 3B).</li></ul>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Código EasyPAC</th><th>Programa / Planilha</th><th>Células Detalhadas</th><th>Frequência / Duração</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="tag-code">PAC 01/004</span></td><td><strong>Ventilação Industrial</strong></td><td>(07.01) Fluxo, renovação de ar e exaustão</td><td>2x no turno (2 min)</td></tr><tr><td><span class="tag-code">PAC 01/005</span></td><td><strong>Águas Residuais</strong></td><td>(07.01) Canaletas/ralos (1m), (07.02) Escoamento/grelhas (2m)</td><td>2x no turno (3 min)</td></tr><tr><td><span class="tag-code">PAC 02/001</span></td><td><strong>Potabilidade da Água (P01–P11)</strong></td><td>(01.01–01.04) P01 | (02.01–02.04) P02 a P11</td><td>11 pontos (78 min total)</td></tr><tr><td><span class="tag-code">PAC 04/002</span></td><td><strong>PPHO Operacional</strong></td><td>(05.001–022) Evisc. | (09.001–008) Cortes | (11.001–005) CMS</td><td>1x por setor nas pausas</td></tr><tr><td><span class="tag-code">PAC 04/003</span></td><td><strong>Sanitização de Utensílios</strong></td><td>(01.001 a 01.007) 7 grupos de utensílios pós-pausa</td><td>4x pós-pausas (7 min)</td></tr><tr><td><span class="tag-code">PAC 05/001</span></td><td><strong>BPF Fluxo de Barreiras</strong></td><td>(11.001) Fluxo pessoas/caixas (1m), (11.002) Barreira (3m)</td><td>2x no turno (4 min)</td></tr><tr><td><span class="tag-code">PAC 05/002</span></td><td><strong>BPF Processo Fabril</strong></td><td>Conduta, uniformes, higiene pessoal e linhas</td><td>2x no turno (12 min)</td></tr><tr><td><span class="tag-code">PAC 05/003</span></td><td><strong>BPF Barreira Sanitária Física</strong></td><td>Lavatórios, sabonetes, sanitizantes e bloqueios</td><td>2x no turno (4 min)</td></tr><tr><td><span class="tag-code">PAC 06/001</span></td><td><strong>PSO Geral (31 procedimentos)</strong></td><td>Sangria, Depenagem, Evisceração, Pés, Cortes, Emb., Comuns</td><td>2x no turno (25 min evisc.)</td></tr><tr><td><span class="tag-code">PAC 06/002</span></td><td><strong>Evisceração Retardada</strong></td><td>Hora parada, retomada e cronometragem (≤45m / ≤60m)</td><td>Por parada de linha</td></tr><tr><td><span class="tag-code">PAC 06/003</span></td><td><strong>Revisão Biliar (Ábaco)</strong></td><td>(01.01) Início, (01.02) Carc./h, (01.03) Nº, (01.04) %, (01.05) Fim</td><td>Horária — 9 ciclos (2 min)</td></tr><tr><td><span class="tag-code">PAC 06/004</span></td><td><strong>Renovação de Água (Elipse E3)</strong></td><td>Escaldagem (≥8m³), Pré-chiller (≥1,5L), Chiller (1,0–2,0L)</td><td>Diário (relatório Elipse E3)</td></tr><tr><td><span class="tag-code">PAC 06/005</span></td><td><strong>Vazão Chuveiros (Elipse E3)</strong></td><td>DIF (≥1,5L), Pré-PM (≥0,4L), PCC1B (≥0,5L), Final (>1,5L)</td><td>Diário (relatório Elipse E3)</td></tr><tr><td><span class="tag-code">PAC 06/006</span></td><td><strong>Pressão Chuveiro Carcaças</strong></td><td>(06.01) Pressão manométrica nas carcaças (kgf/cm²)</td><td>Horária — 9 ciclos (2 min)</td></tr><tr><td><span class="tag-code">PAC 08/002</span></td><td><strong>Esterilizadores de Utensílios</strong></td><td>Temperatura água ≥ 82,2 °C e transbordamento contínuo</td><td>2x no turno (10 min)</td></tr><tr><td><span class="tag-code">PAC 09/002</span></td><td><strong>PCC 1B — Contaminação Carcaças</strong></td><td>(01.01) Início, (01.02) Carc./h, (01.03–01.16) Contam., (01.17) Fim</td><td>Horária — 9 ciclos (3 min)</td></tr><tr><td><span class="tag-code">PAC 09/004</span></td><td><strong>PCC 3B — Revisão Final APPCC</strong></td><td>(01.001–01.017) Contam. + (02.001–02.003) Colab. APPCC</td><td>Horária — 9 ciclos (3 min)</td></tr><tr><td><span class="tag-code">PAC 11/001</span></td><td><strong>Teste de Absorção (Drip Test)</strong></td><td>Pesagem pré/pós-chiller e cálculo % absorção (≤ 8,0%)</td><td>2x no turno (15 min)</td></tr><tr><td><span class="tag-code">Salmonella</span></td><td><strong>Controle Patógenos & pH</strong></td><td>(01.01) pH escaldagem, (01.02) pH gaiolas, (01.03–01.10)</td><td>Início (14:15) e turno</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações Operacionais — Mapa de Códigos e Células (PAC 01 a PAC 11) (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="userNotes"
+        class="field-notes"
+        placeholder="Anote aqui códigos adicionais específicos da sua área (ex: PAC 10 Laboratório, PAC 12 Expedição)..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 14">
+      <a href="visao-geral-easypac.html" class="">1. Visão Geral</a><a href="passagem-turno-lotes.html" class="">2. Passagem & Lotes</a><a href="mapa-codigos-celulas.html" class="active">3. Códigos & Células</a><a href="regras-ciclos-tolerancia.html" class="">4. Ciclos & Tolerância</a><a href="integracao-elipse-e3.html" class="">5. Elipse E3</a><a href="desvios-acoes-corretivas.html" class="">6. Desvios & Ações</a><a href="contingencia-via-fisica.html" class="">7. Contingência</a><a href="auditoria-rastreabilidade-sif.html" class="">8. Auditoria SIF</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_ep_mapa_codigos';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

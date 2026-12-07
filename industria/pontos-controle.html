@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 04 • Pontos de Controle (PCCs e PCs) — Consulta Rápida CQ</title>
+  <link rel="stylesheet" href="industria-notes.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 04 • Abatedouros e Indústria Frigorífica</span>
+        <h1>Pontos de Controle (PCCs e PCs)</h1>
+        <p class="subtitle">Diferença entre Pontos Críticos de Controle (APPCC) e Pontos de Controle (PACs), limites e monitoramento horário.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> No Turno 2, você executa 9 rodadas horárias dos PCCs e Revisão Biliar. Saber a diferença entre um <strong>PCC</strong> (risco direto à saúde pública no plano APPCC) e um <strong>PC</strong> (qualidade/processo) define a urgência da ação corretiva e da retenção de lote.
+    </div>
+
+    
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>PCCs Monitorados na Evisceração (APPCC)</h2>
+          <ul><li><strong>PCC 1B (PAC 09/002 — Horário):</strong> Controle de contaminação gastrointestinal e biliar visível na evisceração (amostragem de carcaças/hora, contagem Nº e % em 01.03–01.16) associado ao chuveiro de alta pressão (≥ 10 kgf/cm², ≥ 2 s, vazão ≥ 0,5 L/ave).</li><li><strong>PCC 3B (PAC 09/004 — Horário):</strong> Inspeção pós-revisão final (tolerância zero para contaminação gastrointestinal antes do pré-resfriamento) e auditoria dos colaboradores da mesa APPCC.</li><li><strong>Detector de Metais (CMS / Embalagem):</strong> PCC físico para retenção automática de fragmentos metálicos antes da expedição.</li></ul>
+        </div>
+        <div class="card">
+          <h2>Pontos de Controle (PCs) Críticos da Rotina</h2>
+          <ul><li><strong>Revisão Biliar (PAC 06/003 — Horário):</strong> Registro horário do ábaco (limite ≤ 5% de contaminação biliar) + inspeção visual 2x/turno.</li><li><strong>Chuveiro Pré-Inspeção Post Mortem (PAC 06/001 / 7.3.5):</strong> Pressão 8 ± 1 bar, tempo ≥ 2 s, água na cavidade ≤ 2,7% e vazão ≥ 0,4 L/ave.</li><li><strong>Potabilidade da Água (PAC 02/001) e Temperatura de Chillers (PAC 08):</strong> Cloro 0,2–2,0 ppm e saída de carcaça do chiller ≤ 7 °C (ou 4 °C).</li></ul>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Ponto de Controle</th><th>Código EasyPAC</th><th>Limite Crítico</th><th>Frequência</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>PCC 1B (Contaminação Carcaças)</strong></td><td><span class="tag-limit">PAC 09/002</span></td><td>Índices gástrico/intest./biliar + Pressão ≥ 10 kgf/cm²</td><td>Horária (9 ciclos)</td></tr><tr><td><strong>PCC 3B (Revisão Final APPCC)</strong></td><td><span class="tag-limit">PAC 09/004</span></td><td>Tolerância zero gastrointestinal pós-revisão</td><td>Horária (9 ciclos)</td></tr><tr><td><strong>Revisão Biliar (Ábaco)</strong></td><td><span class="tag-limit">PAC 06/003</span></td><td>Contaminação biliar ≤ 5%</td><td>Horária (9 ciclos)</td></tr><tr><td><strong>Chuveiro Pré-Post Mortem</strong></td><td><span class="tag-limit">PAC 06/001 (7.3.5)</span></td><td>8 ± 1 bar | ≥ 2 s | Água cavidade ≤ 2,7%</td><td>2x por turno</td></tr><tr><td><strong>Água Potável (11 Pontos)</strong></td><td><span class="tag-limit">PAC 02/001</span></td><td>Cloro 0,2–2,0 mg/L | pH 6,0–9,5</td><td>Por janela horária</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações de Campo — Pontos de Controle (PCCs e PCs) (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="userNotes"
+        class="field-notes"
+        placeholder="Anote aqui os limites internos de alerta (limites operacionais antes de atingir o limite crítico legal)..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 04">
+      <a href="tipos-estabelecimentos.html" class="">1. Estabelecimentos</a><a href="estrutura-fisica-instalacoes.html" class="">2. Estrutura Física</a><a href="fluxogramas-industriais.html" class="">3. Fluxogramas</a><a href="equipamentos-maquinarios.html" class="">4. Equipamentos</a><a href="setores-produtivos.html" class="">5. Setores</a><a href="funcionamento-linhas.html" class="">6. Linhas</a><a href="fluxo-pessoas-produtos.html" class="">7. Fluxo Pessoas/Prod.</a><a href="pontos-controle.html" class="active">8. Pontos de Controle</a><a href="riscos-operacionais.html" class="">9. Riscos Operacionais</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_ind_pontos_controle';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regulamentos Técnicos (Portaria 210/1998 e RTIQs) — Anotações de Consulta Rápida</title>
+  <link rel="stylesheet" href="legislacao-notes.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 02 • Consulta Rápida</span>
+        <h1>Regulamentos Técnicos (Portaria 210/1998 e RTIQs)</h1>
+        <p class="subtitle">Inspeção de carne de aves, controle de Chiller, gotejamento (Drip Test) e rotulagem.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="https://sistemasweb.agricultura.gov.br/sislegis/" target="_blank" rel="noopener noreferrer">
+          Abrir Sistema SISLEGIS / MAPA ↗
+        </a>
+        <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> A Portaria SDA/MAPA nº 210/1998 é o guia técnico mais consultado na linha de abate de aves. Define temperaturas de escaldagem, pré-resfriamento (chiller), salas de cortes e limites de absorção de água.
+    </div>
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Pré-Resfriamento (Chiller) — Portaria 210/98</h2>
+          <ul><li><strong>Temperatura da Água:</strong> Máximo 16 °C no primeiro estágio (pré-chiller) e máximo 4 °C no último estágio (chiller).</li><li><strong>Renovação de Água:</strong> Mínimo 1,5 L por carcaça no 1º estágio e 1,0 L no 2º estágio (em contracorrente).</li><li><strong>Temperatura da Carcaça:</strong> Deve sair do chiller a no máximo 7 °C (ou 4 °C se for para congelamento imediato/exportação).</li></ul>
+        </div>
+        
+        <div class="card">
+          <h2>Salas de Cortes e Absorção de Água</h2>
+          <ul><li><strong>Sala de Cortes / Desossa:</strong> Temperatura ambiente máxima de 12 °C.</li><li><strong>Absorção de Água (Drip Test):</strong> Limite máximo legal de 8% de água absorvida na carcaça congelada (IN 32/2010 / Portaria 210).</li><li><strong>Rotulagem (IN 22/2005 e RDC 727/2022):</strong> Conferência de lote, data de produção/validade, SIF e alergênicos.</li></ul>
+        </div>
+        
+    </div>
+
+    <table class="param-table">
+      <thead>
+        <tr><th>Ponto de Controle</th><th>Limite Legal (Portaria 210/98)</th><th>Ação se desviar</th></tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>Água Pré-Chiller / Chiller</strong></td>
+          <td><span class="tag-limit">Máx. 16 °C / Máx. 4 °C</span></td>
+          <td>Ajustar adição de gelo / trocador de calor</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Saída de Carcaça Chiller</strong></td>
+          <td><span class="tag-limit">Máximo 7 °C (ou 4 °C)</span></td>
+          <td>Reter lote / aumentar tempo de retenção</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Ambiente Sala de Cortes</strong></td>
+          <td><span class="tag-limit">Máximo 12 °C</span></td>
+          <td>Acionar manutenção / frio industrial</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Drip Test (Gotejamento)</strong></td>
+          <td><span class="tag-limit">Máximo 8,0%</span></td>
+          <td>Ajustar vazão de água / aeração do chiller</td>
+        </tr>
+        
+      </tbody>
+    </table>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações de Campo / Planta (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea 
+        id="userNotes" 
+        class="field-notes" 
+        placeholder="Anote aqui os limites internos da empresa (muitas plantas usam limites mais rígidos que a lei, ex: sala a 10 °C)..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação entre normas">
+      <a href="legislacao-federal.html" class="">Federal</a><a href="legislacao-estadual.html" class="">Estadual PR</a><a href="mapa-inspecao.html" class="">MAPA / SIF</a><a href="riispoa.html" class="">RIISPOA</a><a href="normas-sanitarias.html" class="">Sanitárias & Água</a><a href="bem-estar-animal.html" class="">Bem-Estar Animal</a><a href="regulamentos-tecnicos.html" class="active">Portaria 210 / RTIQs</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_leg_rtiq';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    // Carregar anotações salvas
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    // Salvar automaticamente ao digitar
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

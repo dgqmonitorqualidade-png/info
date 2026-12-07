@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 01 • Cronograma Minuto a Minuto — Turno 2 (EasyPAC)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --surface-hover: #283548;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-bg: rgba(56, 189, 248, 0.12);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --success: #34d399;
+      --success-bg: rgba(52, 211, 153, 0.14);
+      --warning: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.14);
+      --purple: #c084fc;
+      --purple-bg: rgba(192, 132, 252, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 1.25rem;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-bg);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 0.2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-bg);
+    }
+
+    /* KPI Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .kpi-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 0.2rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-top: 0.15rem;
+    }
+
+    /* Live Banner */
+    .live-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--success);
+      border-radius: 8px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .live-banner strong {
+      color: var(--success);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 220px;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      transition: width 0.25s ease;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .tab-btn {
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Filters */
+    .filters {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1.2fr auto;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 820px) {
+      .filters {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-ctrl {
+      width: 100%;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .input-ctrl:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+
+    th, td {
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--accent);
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(56, 189, 248, 0.04);
+    }
+
+    tr.done-row td {
+      opacity: 0.55;
+      background: rgba(52, 211, 153, 0.04);
+    }
+
+    tr.done-row td.activity-cell {
+      text-decoration: line-through;
+    }
+
+    tr.current-row td {
+      background: rgba(56, 189, 248, 0.14) !important;
+      border-top: 1px solid var(--accent);
+      border-bottom: 1px solid var(--accent);
+    }
+
+    tr.total-row td {
+      background: rgba(56, 189, 248, 0.1);
+      font-weight: 700;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      background: rgba(15, 23, 42, 0.65);
+      padding: 0.15rem 0.4rem;
+      border-radius: 5px;
+      color: #e2e8f0;
+    }
+
+    .tag-time {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      background: var(--accent-bg);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .tag-pac {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      background: var(--purple-bg);
+      color: var(--purple);
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      white-space: nowrap;
+    }
+
+    .tag-status {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.78rem;
+      background: rgba(148, 163, 184, 0.14);
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .tag-status.ciclo { background: var(--danger-bg); color: var(--danger); }
+    .tag-status.agua { background: var(--accent-bg); color: var(--accent); }
+    .tag-status.easypac { background: var(--success-bg); color: var(--success); }
+    .tag-status.pausa { background: var(--warning-bg); color: var(--warning); }
+
+    .chk-task {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin: 1rem 0 0.6rem;
+    }
+
+    /* Notes section */
+    .notes-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .notes-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.7rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .notes-header h2 {
+      font-size: 1.05rem;
+      color: var(--warning);
+    }
+
+    .save-status {
+      font-size: 0.8rem;
+      color: var(--success);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .save-status.visible {
+      opacity: 1;
+    }
+
+    textarea.field-notes {
+      width: 100%;
+      min-height: 120px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+
+    textarea.field-notes:focus {
+      outline: none;
+      border-color: var(--warning);
+    }
+
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .kpi-card, .table-wrap, .notes-section, .live-banner { background: #fff; border-color: #ccc; color: #000; }
+      .btn-group, .filters, .tabs { display: none; }
+      .tab-panel { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 01 • Planilha Operacional</span>
+        <h1>Cronograma Minuto a Minuto — Turno 2 (EasyPAC)</h1>
+        <p class="subtitle">Horário de Turno: 14:10 às 00:10 (Produção Ativa) / 01:20 (Fechamento) • Gestão da Qualidade, PACs e APPCC</p>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="scrollToCurrent()">Ir para Horário Atual</button>
+        <button class="btn btn-danger" onclick="resetChecklist()">Zerar Checklist do Turno</button>
+        <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Turno de Trabalho</div>
+        <div class="kpi-value">14:10 – 00:10 / 01:20</div>
+        <div class="kpi-sub">Produção ativa até 00:10 + 70 min fechamento</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Ciclos Horários (APPCC)</div>
+        <div class="kpi-value">9 Rodadas</div>
+        <div class="kpi-sub">Revisão Biliar, PCC 1B, PCC 3B e Chuveiros</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Potabilidade da Água</div>
+        <div class="kpi-value">11 Pontos (PAC 02/001)</div>
+        <div class="kpi-sub">P01 a P11 distribuídos nas janelas :30–:45</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pausas & PPHO</div>
+        <div class="kpi-value">4 Pausas + Janta</div>
+        <div class="kpi-sub">Utensílios pós-pausa + PPHO Evisc., Cortes e CMS</div>
+      </div>
+    </div>
+
+    <div class="live-banner">
+      <div>
+        <strong id="clockDisplay">Agora: --:--</strong> •
+        <span id="currentTaskBanner">Acompanhamento em tempo real do Turno 2</span>
+      </div>
+      <div class="progress-wrap">
+        <span id="progressText" style="font-size:0.82rem; color:#cbd5e1;">0 / 97 concluídas</span>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="switchTab('tab-crono', this)">1. Cronograma Minuto a Minuto (97 etapas)</button>
+      <button class="tab-btn" onclick="switchTab('tab-agua', this)">2. Pontos de Água (PAC 02/001)</button>
+      <button class="tab-btn" onclick="switchTab('tab-pacs', this)">3. Resumo PACs & Grade de Pausas</button>
+    </div>
+
+    <!-- TAB 1: CRONOGRAMA -->
+    <div id="tab-crono" class="tab-panel active">
+      <div class="filters">
+        <input type="text" id="searchInput" class="input-ctrl" placeholder="Buscar por atividade, horário (ex: 17:30), célula EasyPAC ou observação..." oninput="renderTable()" />
+        <select id="statusFilter" class="input-ctrl" onchange="renderTable()">
+          <option value="ALL">Todos os Status Operacionais</option><option value="Alinhamento Cobertura">Alinhamento Cobertura</option><option value="Alinhamento PPHO">Alinhamento PPHO</option><option value="Auditoria de Higiene">Auditoria de Higiene</option><option value="Ciclo Horário 14h">Ciclo Horário 14h</option><option value="Ciclo Horário 15h">Ciclo Horário 15h</option><option value="Ciclo Horário 16h">Ciclo Horário 16h</option><option value="Ciclo Horário 17h">Ciclo Horário 17h</option><option value="Ciclo Horário 18h">Ciclo Horário 18h</option><option value="Ciclo Horário 20h50">Ciclo Horário 20h50</option><option value="Ciclo Horário 22h">Ciclo Horário 22h</option><option value="Ciclo Horário 23h">Ciclo Horário 23h</option><option value="Fechamento EasyPAC">Fechamento EasyPAC</option><option value="Intervalo Principal (Janta)">Intervalo Principal (Janta)</option><option value="Lançamento EasyPAC">Lançamento EasyPAC</option><option value="Marco Operacional">Marco Operacional</option><option value="Monitoramento Água">Monitoramento Água</option><option value="PPHO Operacional">PPHO Operacional</option><option value="Passagem de Turno">Passagem de Turno</option><option value="Pausa 1 do Setor">Pausa 1 do Setor</option><option value="Pausa 2 do Setor">Pausa 2 do Setor</option><option value="Pausa 4 do Setor">Pausa 4 do Setor</option><option value="Preparação PPHO">Preparação PPHO</option><option value="Ronda Operacional">Ronda Operacional</option><option value="Rotina Intermediária">Rotina Intermediária</option><option value="Teste Analítico">Teste Analítico</option><option value="Utensílios Pós-Janta">Utensílios Pós-Janta</option><option value="Utensílios Pós-Pausa">Utensílios Pós-Pausa</option>
+        </select>
+        <select id="pacFilter" class="input-ctrl" onchange="renderTable()">
+          <option value="ALL">Todos os PACs / Códigos</option><option value="PAC 01/004">PAC 01/004</option><option value="PAC 01/005">PAC 01/005</option><option value="PAC 02/001">PAC 02/001</option><option value="PAC 04/002">PAC 04/002</option><option value="PAC 04/003">PAC 04/003</option><option value="PAC 05/001">PAC 05/001</option><option value="PAC 05/002">PAC 05/002</option><option value="PAC 05/003">PAC 05/003</option><option value="PAC 06/001">PAC 06/001</option><option value="PAC 06/003">PAC 06/003</option><option value="PAC 06/006">PAC 06/006</option><option value="PAC 08/002">PAC 08/002</option><option value="PAC 09/002">PAC 09/002</option><option value="PAC 09/004">PAC 09/004</option><option value="PAC 11/001">PAC 11/001</option><option value="Salmonella / Preparação">Salmonella / Preparação</option>
+        </select>
+        <label class="btn" style="justify-content:center;">
+          <input type="checkbox" id="hideDoneChk" onchange="renderTable()" style="accent-color:var(--accent);" />
+          Ocultar concluídos
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:42px;">OK</th>
+              <th>Horário</th>
+              <th>Status Operacional</th>
+              <th>Código PAC</th>
+              <th>Atividade / Item Detalhado EasyPAC</th>
+              <th>Duração</th>
+              <th>Observações e Diretrizes de Execução</th>
+            </tr>
+          </thead>
+          <tbody id="cronoBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: PONTOS DE ÁGUA -->
+    <div id="tab-agua" class="tab-panel">
+      <h2 class="section-title">Monitoramento de Potabilidade da Água — PAC 02/001 (11 Pontos)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ponto</th>
+              <th>Localização / Setor de Amostragem</th>
+              <th>Duração Padrão</th>
+              <th>Janela de Coleta</th>
+              <th>Células / Parâmetros EasyPAC</th>
+              <th>Regra Operacional</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+    <tr>
+      <td><strong>P01</strong></td>
+      <td>Caixa D&#x27;Água</td>
+      <td><span class="tag-time">12 min</span></td>
+      <td>Minuto :30 a :42</td>
+      <td><code>(01.01) Cloro, (01.02) Plaquinha (1x), (01.03) pH, (01.04) Turbidez</code></td>
+      <td>1x por ciclo horário</td>
+    </tr>
+    <tr>
+      <td><strong>P02</strong></td>
+      <td>Entrada Principal</td>
+      <td><span class="tag-time">6 min</span></td>
+      <td>Minuto :30 a :36</td>
+      <td><code>(02.01) Ponto, (02.02) Cloro, (02.03) Plaquinha Extra, (02.04) pH Extra</code></td>
+      <td>1x por ciclo horário</td>
+    </tr>
+    <tr>
+      <td><strong>P03</strong></td>
+      <td>Evisceração - Entrada</td>
+      <td><span class="tag-time">5 min</span></td>
+      <td>Minuto :30 a :35</td>
+      <td><code>(02.01) Ponto, (02.02) Cloro, (02.04) pH Extra</code></td>
+      <td>1x por ciclo horário</td>
+    </tr>
+    <tr>
+      <td><strong>P04</strong></td>
+      <td>Evisceração - Separador de Miúdos</td>
+      <td><span class="tag-time">5 min</span></td>
+      <td>Minuto :30 a :35</td>
+      <td><code>(02.01) Ponto, (02.02) Cloro, (02.04) pH Extra</code></td>
+      <td>1x por ciclo horário</td>
+    </tr>
+    <tr>
+      <td><strong>P05</strong></td>
+      <td>Sangria</td>
+      <td><span class="tag-time">8 min</span></td>
+      <td>Minuto :30 a :38</td>
+      <td><code>(02.01) Ponto, (02.02) Cloro, (02.04) pH Extra</code></td>
+      <td>1x por ciclo horário</td>
+    </tr>
+    <tr>
+      <td><strong>P06</strong></td>
+      <td>Chiller</td>
+      <td><span class="tag-time">8 min</span></td>
+      <td>Minuto :30 a :38</td>
+      <td><code>(02.01) Ponto, (02.02) Cloro, (02.04) pH Extra</code></td>
+      <td>1x por ciclo horário</td>
+    </tr>
+    <tr>
+      <td><strong>P07</strong></td>
+      <td>Máquina de Gelo</td>
+      <td><span class="tag-time">6 min</span></td>
+      <td>Minuto :30 a :36</td>
+      <td><code>(02.01) Ponto, (02.02) Cloro</code></td>
+      <td>1x por ciclo horário</td>
+    </tr>
+    <tr>
+      <td><strong>P08</strong></td>
+      <td>Sala de Cortes</td>
+      <td><span class="tag-time">5 min</span></td>
+      <td>Minuto :30 a :35</td>
+      <td><code>(02.01) Ponto, (02.02) Cloro</code></td>
+      <td>1x por ciclo horário</td>
+    </tr>
+    <tr>
+      <td><strong>P09</strong></td>
+      <td>Primária - Frango Inteiro</td>
+      <td><span class="tag-time">7 min</span></td>
+      <td>Minuto :30 a :37</td>
+      <td><code>(02.01) Ponto, (02.02) Cloro</code></td>
+      <td>1x por ciclo horário</td>
+    </tr>
+    <tr>
+      <td><strong>P10</strong></td>
+      <td>Pré-Chiller</td>
+      <td><span class="tag-time">8 min</span></td>
+      <td>Minuto :30 a :38</td>
+      <td><code>(02.01) Ponto, (02.02) Cloro</code></td>
+      <td>1x por ciclo horário</td>
+    </tr>
+    <tr>
+      <td><strong>P11</strong></td>
+      <td>Miúdos</td>
+      <td><span class="tag-time">8 min</span></td>
+      <td>Minuto :30 a :38</td>
+      <td><code>(02.01) Ponto, (02.02) Cloro</code></td>
+      <td>1x por ciclo horário</td>
+    </tr>
+    <tr class="total-row">
+      <td><strong>Total P01-P11</strong></td>
+      <td>Tempo acumulado de amostragem de água</td>
+      <td><span class="tag-time">78 min</span></td>
+      <td>Distribuído nos ciclos horários</td>
+      <td><code>Tolerância de +/- 1 a 2 minutos por ponto</code></td>
+      <td>Ciclo contínuo no turno</td>
+    </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: RESUMO PACS & PAUSAS -->
+    <div id="tab-pacs" class="tab-panel">
+      <h2 class="section-title">Monitoramentos de Rotina e PACs Operacionais</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Código PAC</th>
+              <th>Processo / Monitoramento</th>
+              <th>Duração</th>
+              <th>Frequência no Turno</th>
+              <th>Células e Itens Detalhados no EasyPAC</th>
+              <th>Observações Operacionais</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+    <tr>
+      <td><span class="tag-pac">PAC 06/003</span></td>
+      <td><strong>Revisão Biliar</strong></td>
+      <td><span class="tag-time">2 min</span></td>
+      <td>Horária (após min :20/:25)</td>
+      <td><code>(01.01) Horário Inicial, (01.02) Nº Carcaças/h, (01.03) Contam. Biliar Nº, (01.04) %, (01.05) Fim</code></td>
+      <td>Abrir após fechamento anterior</td>
+    </tr>
+    <tr>
+      <td><span class="tag-pac">PAC 09/002</span></td>
+      <td><strong>PCC 1B - Contaminação Carcaças</strong></td>
+      <td><span class="tag-time">3 min</span></td>
+      <td>Horária (após min :20/:25)</td>
+      <td><code>(01.01) Início, (01.02) Nº Carcaças/h, (01.03 a 01.16) Contam. Gástrica/Intest./Biliar (Nº e %), (01.17) Fim</code></td>
+      <td>Monitoramento crítico APPCC</td>
+    </tr>
+    <tr>
+      <td><span class="tag-pac">PAC 09/004</span></td>
+      <td><strong>PCC 3B - Contaminação Carcaças</strong></td>
+      <td><span class="tag-time">3 min</span></td>
+      <td>Horária (após min :20/:25)</td>
+      <td><code>(01.001) Início, (01.002) Carcaças/h, (01.003-01.016) Contam. Nº e %, (01.017) Fim, (02.001-02.003) Colab.</code></td>
+      <td>Colaboradores APPCC auditados</td>
+    </tr>
+    <tr>
+      <td><span class="tag-pac">PAC 06/006</span></td>
+      <td><strong>Pressão Chuveiros de Carcaças</strong></td>
+      <td><span class="tag-time">2 min</span></td>
+      <td>Horária (min :25 a :30)</td>
+      <td><code>(06.01) Mensurando pressão da água aplicada nas carcaças (kgf/cm²)</code></td>
+      <td>Entre minutos :25 e :30 ou pós PCC</td>
+    </tr>
+    <tr>
+      <td><span class="tag-pac">PAC 04/003</span></td>
+      <td><strong>Sanitização de Utensílios</strong></td>
+      <td><span class="tag-time">7 min</span></td>
+      <td>4x (imediato pós-pausas)</td>
+      <td><code>(01.001 a 01.007) Verificação de 7 itens de utensílios (1 min por item)</code></td>
+      <td>17:00, 19:00, 20:10 e 23:00</td>
+    </tr>
+    <tr>
+      <td><span class="tag-pac">PAC 04/002</span></td>
+      <td><strong>PPHO Evisceração</strong></td>
+      <td><span class="tag-time">22 min</span></td>
+      <td>1x (20:20 às 20:42)</td>
+      <td><code>(05.001 a 05.022) Higienização operacional da evisceração (1 min por item)</code></td>
+      <td>Janela de retorno da janta (20:20-20:50)</td>
+    </tr>
+    <tr>
+      <td><span class="tag-pac">PAC 04/002</span></td>
+      <td><strong>PPHO Cortes Inferior</strong></td>
+      <td><span class="tag-time">8 min</span></td>
+      <td>1x (22:00 às 22:08)</td>
+      <td><code>(09.001 a 09.008) Higienização operacional Sala de Cortes Inferior (1 min por item)</code></td>
+      <td>Durante pausa do setor Cortes Inferior</td>
+    </tr>
+    <tr>
+      <td><span class="tag-pac">PAC 04/002</span></td>
+      <td><strong>PPHO CMS</strong></td>
+      <td><span class="tag-time">5 min</span></td>
+      <td>1x (22:08 às 22:13)</td>
+      <td><code>(11.001 a 11.005) Higienização operacional CMS (1 min por item)</code></td>
+      <td>Executar sequencialmente após Cortes</td>
+    </tr>
+    <tr>
+      <td><span class="tag-pac">PAC 01/004</span></td>
+      <td><strong>Ventilação Industrial</strong></td>
+      <td><span class="tag-time">2 min</span></td>
+      <td>2x no turno</td>
+      <td><code>(07.01) Avaliação de fluxo, renovação de ar e exaustão</code></td>
+      <td>Encaixe em janelas intermediárias</td>
+    </tr>
+    <tr>
+      <td><span class="tag-pac">PAC 01/005</span></td>
+      <td><strong>Águas Residuais</strong></td>
+      <td><span class="tag-time">3 min</span></td>
+      <td>2x no turno</td>
+      <td><code>(07.01) Canaletas e ralos (1 min), (07.02) Escoamento e grelhas (2 min)</code></td>
+      <td>Inspeção física de drenagem</td>
+    </tr>
+    <tr>
+      <td><span class="tag-pac">PAC 05/001</span></td>
+      <td><strong>BPF Fluxo de Barreiras</strong></td>
+      <td><span class="tag-time">4 min</span></td>
+      <td>2x no turno</td>
+      <td><code>(11.001) Fluxo de funcionários e materiais (1 min), (11.002) Barreira física área limpa/suja (3 min)</code></td>
+      <td>Garantia contra contaminação cruzada</td>
+    </tr>
+    <tr>
+      <td><span class="tag-pac">PAC 05/002</span></td>
+      <td><strong>BPF Processo Fabril</strong></td>
+      <td><span class="tag-time">12 min</span></td>
+      <td>2x no turno</td>
+      <td><code>Avaliação de conduta operacional, uniformes, hábitos higiênicos nas linhas produtivas</code></td>
+      <td>Auditoria operacional in loco</td>
+    </tr>
+    <tr>
+      <td><span class="tag-pac">PAC 05/003</span></td>
+      <td><strong>BPF Barreira Sanitária Física</strong></td>
+      <td><span class="tag-time">4 min</span></td>
+      <td>2x no turno</td>
+      <td><code>Funcionamento de lavatórios, saboneteiras, sanitizantes e bloqueios físicos de acesso</code></td>
+      <td>Controle de sanitização de mãos</td>
+    </tr>
+    <tr>
+      <td><span class="tag-pac">PAC 08/002</span></td>
+      <td><strong>Esterilizadores</strong></td>
+      <td><span class="tag-time">10 min</span></td>
+      <td>2x no turno</td>
+      <td><code>Temperatura da água (mínimo 82,2°C) e transbordamento contínuo dos equipamentos</code></td>
+      <td>Medição térmica in loco</td>
+    </tr>
+    <tr>
+      <td><span class="tag-pac">PAC 06/001</span></td>
+      <td><strong>PSO Evisceração</strong></td>
+      <td><span class="tag-time">25 min</span></td>
+      <td>2x no turno</td>
+      <td><code>Procedimento Padrão de Higiene Operacional e conformidade na evisceração</code></td>
+      <td>Auditoria técnica detalhada</td>
+    </tr>
+    <tr>
+      <td><span class="tag-pac">PAC 11/001</span></td>
+      <td><strong>Teste de Absorção (Drip Test)</strong></td>
+      <td><span class="tag-time">15 min</span></td>
+      <td>2x no turno</td>
+      <td><code>Coleta, pesagem pré e pós-chiller para conformidade legal de absorção de água</code></td>
+      <td>Conformidade do limite de água</td>
+    </tr>
+    <tr>
+      <td><span class="tag-pac">Salmonella</span></td>
+      <td><strong>Controle de Salmonella e pH</strong></td>
+      <td><span class="tag-time">Variável</span></td>
+      <td>Início e durante o turno</td>
+      <td><code>(01.01) pH escaldagem, (01.02) pH gaiolas, (01.03 a 01.10) Parâmetros analíticos complementares</code></td>
+      <td>Conferência inicial entre 14:11 e 14:24</td>
+    </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">Grade de Horários das Pausas Setoriais e Intervalos</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Evento / Pausa</th>
+              <th>Horário</th>
+              <th>Duração</th>
+              <th>PAC Imediato Pós-Pausa</th>
+              <th>Observação / Cobertura Operacional</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+    <tr>
+      <td><strong>Passagem de Turno</strong></td>
+      <td><span class="tag-time">14:10 – 14:25</span></td>
+      <td>15 min</td>
+      <td><span class="tag-pac">PCCs / Biliar / Chuveiro / Água</span></td>
+      <td>1º turno fecha lotes; 14:10 ponto; conferência Salmonella inicial</td>
+    </tr>
+    <tr>
+      <td><strong>Pausa 1 do Setor</strong></td>
+      <td><span class="tag-time">16:40 – 17:00</span></td>
+      <td>20 min</td>
+      <td><span class="tag-pac">PAC 04/003 Utensílios (17:00 - 17:07)</span></td>
+      <td>Monitor aguarda retorno dos colaboradores para checagem de utensílios</td>
+    </tr>
+    <tr>
+      <td><strong>Pausa 2 do Setor</strong></td>
+      <td><span class="tag-time">18:40 – 19:00</span></td>
+      <td>20 min</td>
+      <td><span class="tag-pac">PAC 04/003 Utensílios (19:00 - 19:07)</span></td>
+      <td>Monitor aguarda retorno dos colaboradores para checagem de utensílios</td>
+    </tr>
+    <tr>
+      <td><strong>Intervalo de Janta</strong></td>
+      <td><span class="tag-time">19:10 – 20:10</span></td>
+      <td>60 min</td>
+      <td><span class="tag-pac">PAC 04/003 Utensílios (20:10 - 20:17)</span></td>
+      <td>Cobertura horária pelos inspetores (PCCs, Biliar, Chuveiro e Água às 19:20/19:35)</td>
+    </tr>
+    <tr>
+      <td><strong>Pausa Setorial Cortes/CMS</strong></td>
+      <td><span class="tag-time">22:00 – 22:20</span></td>
+      <td>20 min</td>
+      <td><span class="tag-pac">PAC 04/002 Cortes (22:00) e CMS (22:08)</span></td>
+      <td>Higienização operacional realizada durante intervalo escalonado das salas</td>
+    </tr>
+    <tr>
+      <td><strong>Pausa 4 do Setor</strong></td>
+      <td><span class="tag-time">22:40 – 23:00</span></td>
+      <td>20 min</td>
+      <td><span class="tag-pac">PAC 04/003 Utensílios (23:00 - 23:07)</span></td>
+      <td>Monitor aguarda retorno dos colaboradores para checagem de utensílios</td>
+    </tr>
+    <tr>
+      <td><strong>Fechamento e Passagem</strong></td>
+      <td><span class="tag-time">00:10 – 01:20</span></td>
+      <td>70 min</td>
+      <td><span class="tag-pac">Fechamento EasyPAC e Turno 3</span></td>
+      <td>Validação final, conferência de planilhas e passagem ao Turno 3</td>
+    </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ANOTAÇÕES DO TURNO -->
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Anotações Rápidas do Turno / Desvios e Ações Corretivas (Salvo automaticamente)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="shiftNotes"
+        class="field-notes"
+        placeholder="Registre aqui ocorrências do turno (ex: horário de retenção de lote, ponto de água ajustado, observações para passagem ao Turno 3)..."></textarea>
+    </section>
+  </div>
+
+  <script>
+    const CRONO_DATA = [{"id": 1, "horario": "14:10 - 14:11", "status": "Passagem de Turno", "pac": "Rotina Geral", "atividade": "Bater Ponto de Entrada (Início oficial Turno 2)", "duracao": "1 min", "observacoes": "Registro biométrico de entrada pontual às 14:10"}, {"id": 2, "horario": "14:11 - 14:15", "status": "Passagem de Turno", "pac": "Alinhamento Turnos", "atividade": "Aguardar 1º Turno fechar Revisão Biliar, PCC 1B, PCC 3B e testes", "duracao": "4 min", "observacoes": "Turno 2 só pode abrir lotes após encerramento do 1º turno"}, {"id": 3, "horario": "14:15 - 14:24", "status": "Passagem de Turno", "pac": "Salmonella / Preparação", "atividade": "Conferir Salmonella inicial (01.01 pH escaldagem, 01.02 pH gaiolas) e preparar planilhas", "duracao": "9 min", "observacoes": "Aproveitar janela de espera; conferir parâmetros antes de 14:25 para não atrasar o turno"}, {"id": 4, "horario": "14:25 - 14:27", "status": "Ciclo Horário 14h", "pac": "PAC 06/003", "atividade": "Revisão Biliar (01.01 Início, 01.02 Carcaças/h, 01.03 Contam. Biliar Nº, 01.04 %, 01.05 Fim)", "duracao": "2 min", "observacoes": "Abertura oficial dos monitoramentos do Turno 2; lançamento ágil (~2 min)"}, {"id": 5, "horario": "14:27 - 14:30", "status": "Ciclo Horário 14h", "pac": "PAC 09/002", "atividade": "PCC 1B (01.01 Início, 01.02 Carcaças/h, 01.03-01.16 Contam. Gástrica/Intest./Biliar Nº e %, 01.17 Fim)", "duracao": "3 min", "observacoes": "Inspeção crítica de carcaças na evisceração; registro dos índices gástricos e intestinais"}, {"id": 6, "horario": "14:30 - 14:33", "status": "Ciclo Horário 14h", "pac": "PAC 09/004", "atividade": "PCC 3B (01.001 Início, 01.002 Carcaças/h, 01.003-01.016 Contaminações, 01.017 Fim, 02.001-02.003 Colab.)", "duracao": "3 min", "observacoes": "Inspeção pós-revisão final; checagem dos colaboradores APPCC da linha"}, {"id": 7, "horario": "14:33 - 14:35", "status": "Ciclo Horário 14h", "pac": "PAC 06/006", "atividade": "Chuveiro de Carcaças (06.01 Mensurando pressão da água nas carcaças kgf/cm²)", "duracao": "2 min", "observacoes": "Medição da pressão manométrica da água aplicada nas carcaças (minuto :25 a :30)"}, {"id": 8, "horario": "14:35 - 14:47", "status": "Monitoramento Água", "pac": "PAC 02/001", "atividade": "Água P01 - Caixa D'Água (01.01 Cloro, 01.02 Plaquinha 1x, 01.03 pH, 01.04 Turbidez)", "duracao": "12 min", "observacoes": "Janela :30-:45; coleta completa e leitura dos 4 parâmetros físico-químicos (12 min)"}, {"id": 9, "horario": "14:47 - 14:53", "status": "Monitoramento Água", "pac": "PAC 02/001", "atividade": "Água P02 - Entrada Principal (02.01 Ponto, 02.02 Cloro, 02.03 Plaquinha Extra, 02.04 pH Extra)", "duracao": "6 min", "observacoes": "Aferição de cloro residual livre, plaquinha e pH extra na entrada de água"}, {"id": 10, "horario": "14:53 - 14:55", "status": "Rotina Intermediária", "pac": "PAC 01/004", "atividade": "Ventilação Industrial - Rodada 1 (07.01 Avaliação de fluxo e renovação de ar)", "duracao": "2 min", "observacoes": "Checagem rápida de exaustores e fluxo de ar nas salas de abate e evisceração"}, {"id": 11, "horario": "14:55 - 14:58", "status": "Rotina Intermediária", "pac": "PAC 01/005", "atividade": "Águas Residuais - Rodada 1 (07.01 Canaletas/ralos 1 min, 07.02 Escoamento/grelhas 2 min)", "duracao": "3 min", "observacoes": "Verificação de retenção de água, caimento de canaletas e condições das grelhas"}, {"id": 12, "horario": "14:58 - 15:05", "status": "Lançamento EasyPAC", "pac": "Gestão de Dados", "atividade": "Sincronização e validação das coletas do 1º ciclo no sistema EasyPAC", "duracao": "7 min", "observacoes": "Conferir se todas as células do ciclo das 14h foram gravadas sem pendências"}, {"id": 13, "horario": "15:05 - 15:09", "status": "Rotina Intermediária", "pac": "PAC 05/001", "atividade": "BPF Fluxo de Barreiras - Rodada 1 (11.001 Fluxo pessoas/caixas 1m, 11.002 Barreira limpa/suja 3m)", "duracao": "4 min", "observacoes": "Inspeção de segregação física entre área limpa e área suja e movimentação de caixas"}, {"id": 14, "horario": "15:09 - 15:20", "status": "Ronda Operacional", "pac": "Inspeção Visual", "atividade": "Ronda preventiva na linha de evisceração e preparação para ciclo horário das 15:20", "duracao": "11 min", "observacoes": "Acompanhamento do ritmo da nória e posicionamento para início do 2º ciclo"}, {"id": 15, "horario": "15:20 - 15:22", "status": "Ciclo Horário 15h", "pac": "PAC 06/003", "atividade": "Revisão Biliar (01.01 Início, 01.02 Carcaças/h, 01.03 Contam. Biliar Nº, 01.04 %, 01.05 Fim)", "duracao": "2 min", "observacoes": "Abertura e registro horário da contaminação biliar na linha de evisceração"}, {"id": 16, "horario": "15:22 - 15:25", "status": "Ciclo Horário 15h", "pac": "PAC 09/002", "atividade": "PCC 1B (01.01 Início, 01.02 Carcaças/h, 01.03-01.16 Contam. Gástrica/Intest./Biliar Nº e %, 01.17 Fim)", "duracao": "3 min", "observacoes": "Avaliação amostral de carcaças/hora e índices combinados de contaminação gástrica/intestinal"}, {"id": 17, "horario": "15:25 - 15:28", "status": "Ciclo Horário 15h", "pac": "PAC 09/004", "atividade": "PCC 3B (01.001 Início, 01.002 Carcaças/h, 01.003-01.016 Contaminações, 01.017 Fim, 02.001-02.003 Colab.)", "duracao": "3 min", "observacoes": "Auditoria da linha de inspeção final e apontamento de operadores de mesa APPCC"}, {"id": 18, "horario": "15:28 - 15:30", "status": "Ciclo Horário 15h", "pac": "PAC 06/006", "atividade": "Chuveiro de Carcaças (06.01 Mensurando pressão da água nas carcaças kgf/cm²)", "duracao": "2 min", "observacoes": "Leitura manométrica do chuveiro pós-evisceração / pré-resfriamento"}, {"id": 19, "horario": "15:30 - 15:35", "status": "Monitoramento Água", "pac": "PAC 02/001", "atividade": "Água P03 - Evisceração Entrada (02.01 Ponto, 02.02 Cloro, 02.04 pH Extra)", "duracao": "5 min", "observacoes": "Janela :30-:40; coleta no ponto de entrada da evisceração, teste de cloro livre e pH extra"}, {"id": 20, "horario": "15:35 - 15:40", "status": "Monitoramento Água", "pac": "PAC 02/001", "atividade": "Água P04 - Evisceração Separador de Miúdos (02.01 Ponto, 02.02 Cloro, 02.04 pH Extra)", "duracao": "5 min", "observacoes": "Aferição no separador de miúdos; verificação imediata de conformidade dos parâmetros"}, {"id": 21, "horario": "15:40 - 15:52", "status": "Rotina Intermediária", "pac": "PAC 05/002", "atividade": "BPF Processo Fabril - Rodada 1 (Conduta, uniformes, higiene pessoal e processos nas linhas)", "duracao": "12 min", "observacoes": "Auditoria detalhada de boas práticas de fabricação nas linhas de corte e evisceração (12 min)"}, {"id": 22, "horario": "15:52 - 15:56", "status": "Rotina Intermediária", "pac": "PAC 05/003", "atividade": "BPF Barreira Sanitária Física - Rodada 1 (Lavatórios, sabonetes, sanitizantes e bloqueios)", "duracao": "4 min", "observacoes": "Checagem física dos bloqueios automáticos, pias com acionamento não manual e insumos"}, {"id": 23, "horario": "15:56 - 16:05", "status": "Lançamento EasyPAC", "pac": "Gestão de Dados", "atividade": "Lançamento no EasyPAC das coletas de água P03/P04 e auditorias de BPF", "duracao": "9 min", "observacoes": "Validação dos lançamentos e checagem de eventuais alertas ou ações corretivas"}, {"id": 24, "horario": "16:05 - 16:15", "status": "Rotina Intermediária", "pac": "PAC 08/002", "atividade": "Esterilizadores - Rodada 1 (Temperatura mín. 82,2°C e transbordamento contínuo)", "duracao": "10 min", "observacoes": "Medição pontual da temperatura da água com termômetro calibrado em todos os esterilizadores"}, {"id": 25, "horario": "16:15 - 16:20", "status": "Ronda Operacional", "pac": "Inspeção Visual", "atividade": "Inspeção de rotina pré-ciclo das 16:20 e alinhamento com liderança de produção", "duracao": "5 min", "observacoes": "Deslocamento para o posto de avaliação de PCCs"}, {"id": 26, "horario": "16:20 - 16:22", "status": "Ciclo Horário 16h", "pac": "PAC 06/003", "atividade": "Revisão Biliar (01.01 Início, 01.02 Carcaças/h, 01.03 Contam. Biliar Nº, 01.04 %, 01.05 Fim)", "duracao": "2 min", "observacoes": "Registro horário da incidência biliar pré-pausa do setor"}, {"id": 27, "horario": "16:22 - 16:25", "status": "Ciclo Horário 16h", "pac": "PAC 09/002", "atividade": "PCC 1B (01.01 Início, 01.02 Carcaças/h, 01.03-01.16 Contam. Gástrica/Intest./Biliar Nº e %, 01.17 Fim)", "duracao": "3 min", "observacoes": "Monitoramento analítico de carcaças antes da primeira pausa de produção"}, {"id": 28, "horario": "16:25 - 16:28", "status": "Ciclo Horário 16h", "pac": "PAC 09/004", "atividade": "PCC 3B (01.001 Início, 01.002 Carcaças/h, 01.003-01.016 Contaminações, 01.017 Fim, 02.001-02.003 Colab.)", "duracao": "3 min", "observacoes": "Checagem de tolerância zero e conferência da equipe de revisão final"}, {"id": 29, "horario": "16:28 - 16:30", "status": "Ciclo Horário 16h", "pac": "PAC 06/006", "atividade": "Chuveiro de Carcaças (06.01 Mensurando pressão da água nas carcaças kgf/cm²)", "duracao": "2 min", "observacoes": "Verificação da pressão antes da parada temporária das nórias para pausa"}, {"id": 30, "horario": "16:30 - 16:38", "status": "Monitoramento Água", "pac": "PAC 02/001", "atividade": "Água P05 - Sangria (02.01 Ponto, 02.02 Cloro, 02.04 pH Extra)", "duracao": "8 min", "observacoes": "Janela :30-:38; coleta e determinação de cloro residual e pH extra na sangria (8 min)"}, {"id": 31, "horario": "16:38 - 16:40", "status": "Lançamento EasyPAC", "pac": "Gestão de Dados", "atividade": "Fechamento e inserção dos dados do ciclo das 16:20 no EasyPAC", "duracao": "2 min", "observacoes": "Conferência antes da entrada em pausa do setor operacional"}, {"id": 32, "horario": "16:40 - 17:00", "status": "Pausa 1 do Setor", "pac": "Parada Operacional", "atividade": "Pausa 1 do Setor (20 min) - Monitor aguarda e prepara material de checagem pós-pausa", "duracao": "20 min", "observacoes": "Linhas paradas (16:40 às 17:00); monitor calibra kit e prepara prancheta para PAC 04/003"}, {"id": 33, "horario": "17:00 - 17:07", "status": "Utensílios Pós-Pausa", "pac": "PAC 04/003", "atividade": "Utensílios (01.001 a 01.007 - 7 itens x 1 min cada)", "duracao": "7 min", "observacoes": "Verificação imediata no retorno da pausa: facas, chairas, mesas e bandejas dos operadores"}, {"id": 34, "horario": "17:07 - 17:15", "status": "Lançamento EasyPAC", "pac": "Gestão de Dados", "atividade": "Lançamento dos 7 itens de utensílios do PAC 04/003 no EasyPAC", "duracao": "8 min", "observacoes": "Inserção dos dados de conformidade e conferência de devolução/troca de facas afiadas"}, {"id": 35, "horario": "17:15 - 17:20", "status": "Ronda Operacional", "pac": "Inspeção Visual", "atividade": "Acompanhamento do fluxo pós-retorno e deslocamento aos postos de PCC", "duracao": "5 min", "observacoes": "Garantir estabilidade de esteiras e fluxo de abate após a 1ª pausa"}, {"id": 36, "horario": "17:20 - 17:22", "status": "Ciclo Horário 17h", "pac": "PAC 06/003", "atividade": "Revisão Biliar (01.01 Início, 01.02 Carcaças/h, 01.03 Contam. Biliar Nº, 01.04 %, 01.05 Fim)", "duracao": "2 min", "observacoes": "Abertura e registro do 4º ciclo de contaminação biliar pós-pausa"}, {"id": 37, "horario": "17:22 - 17:25", "status": "Ciclo Horário 17h", "pac": "PAC 09/002", "atividade": "PCC 1B (01.01 Início, 01.02 Carcaças/h, 01.03-01.16 Contam. Gástrica/Intest./Biliar Nº e %, 01.17 Fim)", "duracao": "3 min", "observacoes": "Inspeção crítica de carcaças na evisceração com cálculo automático de índices"}, {"id": 38, "horario": "17:25 - 17:28", "status": "Ciclo Horário 17h", "pac": "PAC 09/004", "atividade": "PCC 3B (01.001 Início, 01.002 Carcaças/h, 01.003-01.016 Contaminações, 01.017 Fim, 02.001-02.003 Colab.)", "duracao": "3 min", "observacoes": "Conferência da mesa de inspeção final e apontamento de operadores de triagem"}, {"id": 39, "horario": "17:28 - 17:30", "status": "Ciclo Horário 17h", "pac": "PAC 06/006", "atividade": "Chuveiro de Carcaças (06.01 Mensurando pressão da água nas carcaças kgf/cm²)", "duracao": "2 min", "observacoes": "Verificação de pressão de água no manômetro do chuveiro final de evisceração"}, {"id": 40, "horario": "17:30 - 17:38", "status": "Monitoramento Água", "pac": "PAC 02/001", "atividade": "Água P06 - Chiller (02.01 Ponto, 02.02 Cloro, 02.04 pH Extra)", "duracao": "8 min", "observacoes": "Janela :30-:38; coleta e determinação analítica de cloro livre e pH no chiller de resfriamento"}, {"id": 41, "horario": "17:38 - 17:44", "status": "Monitoramento Água", "pac": "PAC 02/001", "atividade": "Água P07 - Máquina de Gelo (02.01 Ponto, 02.02 Cloro)", "duracao": "6 min", "observacoes": "Coleta e titulação/leitura de cloro livre na alimentação da máquina de gelo em escamas"}, {"id": 42, "horario": "17:44 - 17:50", "status": "Lançamento EasyPAC", "pac": "Gestão de Dados", "atividade": "Inserção de dados no EasyPAC dos pontos P06 e P07 de água e ciclo das 17h", "duracao": "6 min", "observacoes": "Garantir sincronismo em tempo real dos laudos analíticos e parâmetros de processo"}, {"id": 43, "horario": "17:50 - 18:15", "status": "Auditoria de Higiene", "pac": "PAC 06/001", "atividade": "PSO Evisceração - Rodada 1 (Procedimento Padrão de Higiene Operacional)", "duracao": "25 min", "observacoes": "Auditoria minuciosa de 25 min: equipamentos, ganchos, calhas e higiene do setor de evisceração"}, {"id": 44, "horario": "18:15 - 18:20", "status": "Ronda Operacional", "pac": "Inspeção Visual", "atividade": "Deslocamento aos postos de controle e preparação para o ciclo das 18:20", "duracao": "5 min", "observacoes": "Alinhamento prévio com revisores de calhas e fiscais de linha"}, {"id": 45, "horario": "18:20 - 18:22", "status": "Ciclo Horário 18h", "pac": "PAC 06/003", "atividade": "Revisão Biliar (01.01 Início, 01.02 Carcaças/h, 01.03 Contam. Biliar Nº, 01.04 %, 01.05 Fim)", "duracao": "2 min", "observacoes": "Registro horário das 18h de conformidade de vesícula biliar intacta/rompida"}, {"id": 46, "horario": "18:22 - 18:25", "status": "Ciclo Horário 18h", "pac": "PAC 09/002", "atividade": "PCC 1B (01.01 Início, 01.02 Carcaças/h, 01.03-01.16 Contam. Gástrica/Intest./Biliar Nº e %, 01.17 Fim)", "duracao": "3 min", "observacoes": "Amostragem de carcaças na linha de evisceração mecânica/manual"}, {"id": 47, "horario": "18:25 - 18:28", "status": "Ciclo Horário 18h", "pac": "PAC 09/004", "atividade": "PCC 3B (01.001 Início, 01.002 Carcaças/h, 01.003-01.016 Contaminações, 01.017 Fim, 02.001-02.003 Colab.)", "duracao": "3 min", "observacoes": "Auditoria da mesa de carcaças aprovadas para resfriamento contínuo"}, {"id": 48, "horario": "18:28 - 18:30", "status": "Ciclo Horário 18h", "pac": "PAC 06/006", "atividade": "Chuveiro de Carcaças (06.01 Mensurando pressão da água nas carcaças kgf/cm²)", "duracao": "2 min", "observacoes": "Mensuração da pressão nos bicos aspersores da saída da evisceração"}, {"id": 49, "horario": "18:30 - 18:35", "status": "Monitoramento Água", "pac": "PAC 02/001", "atividade": "Água P08 - Sala de Cortes (02.01 Ponto, 02.02 Cloro)", "duracao": "5 min", "observacoes": "Janela :30-:35; coleta de amostra de água na torneira de amostragem da sala de cortes"}, {"id": 50, "horario": "18:35 - 18:40", "status": "Lançamento EasyPAC", "pac": "Gestão de Dados", "atividade": "Lançamento no sistema EasyPAC das leituras de água e ciclo das 18h", "duracao": "5 min", "observacoes": "Conclusão de registros antes da entrada na 2ª pausa de produção"}, {"id": 51, "horario": "18:40 - 19:00", "status": "Pausa 2 do Setor", "pac": "Parada Operacional", "atividade": "Pausa 2 do Setor (20 min) - Monitor organiza relatórios e prepara material pós-pausa", "duracao": "20 min", "observacoes": "Parada programada da produção; preparação para conferência de utensílios às 19:00"}, {"id": 52, "horario": "19:00 - 19:07", "status": "Utensílios Pós-Pausa", "pac": "PAC 04/003", "atividade": "Utensílios (01.001 a 01.007 - 7 itens x 1 min cada)", "duracao": "7 min", "observacoes": "Inspeção visual e sanitária de 7 grupos de utensílios no retorno da 2ª pausa"}, {"id": 53, "horario": "19:07 - 19:10", "status": "Alinhamento Cobertura", "pac": "Gestão de Equipe", "atividade": "Passagem de diretrizes de cobertura horária para os Inspetores de Qualidade", "duracao": "3 min", "observacoes": "Alinhar medições das 19:20 às 19:37 (Revisão Biliar, PCC 1B, PCC 3B, Chuveiro e Água P09)"}, {"id": 54, "horario": "19:10 - 20:10", "status": "Intervalo Principal (Janta)", "pac": "Refeição / Cobertura", "atividade": "Intervalo de Refeição (60 min) | [19:20 - 19:37: Cobertura de PCCs e Água P09 por Inspetores]", "duracao": "60 min", "observacoes": "Monitor em janta regulamentar; Inspetores cobrem: Biliar (19:20), PCC 1B (19:22), PCC 3B (19:25), Chuveiro (19:28) e Água P09 Primária (19:30 - 19:37)"}, {"id": 55, "horario": "20:10 - 20:17", "status": "Utensílios Pós-Janta", "pac": "PAC 04/003", "atividade": "Utensílios (01.001 a 01.007 - 7 itens x 1 min cada)", "duracao": "7 min", "observacoes": "Inspeção obrigatória imediata no retorno do intervalo de refeição: facas, chairas, mesas e caixas"}, {"id": 56, "horario": "20:17 - 20:20", "status": "Preparação PPHO", "pac": "Planejamento", "atividade": "Preparação de prancheta, EPIs e checklist para PPHO da Evisceração", "duracao": "3 min", "observacoes": "Conferir prontuário para inspeção da janela crítica das 20:20 às 20:50"}, {"id": 57, "horario": "20:20 - 20:42", "status": "PPHO Operacional", "pac": "PAC 04/002", "atividade": "PPHO Evisceração (05.001 a 05.022 - 22 itens x 1 min cada)", "duracao": "22 min", "observacoes": "Higienização operacional completa da evisceração: calhas, esteiras, evisceradoras mecânicas e pias"}, {"id": 58, "horario": "20:42 - 20:50", "status": "Lançamento EasyPAC", "pac": "Gestão de Dados", "atividade": "Lançamento dos 22 itens do PAC 04/002 Evisceração no EasyPAC", "duracao": "8 min", "observacoes": "Digitação e validação de conformidade dos 22 itens antes da abertura do 7º ciclo horário"}, {"id": 59, "horario": "20:50 - 20:52", "status": "Ciclo Horário 20h50", "pac": "PAC 06/003", "atividade": "Revisão Biliar (01.01 Início, 01.02 Carcaças/h, 01.03 Contam. Biliar Nº, 01.04 %, 01.05 Fim)", "duracao": "2 min", "observacoes": "Registro do índice biliar após retorno pleno da produção e término do PPHO evisceração"}, {"id": 60, "horario": "20:52 - 20:55", "status": "Ciclo Horário 20h50", "pac": "PAC 09/002", "atividade": "PCC 1B (01.01 Início, 01.02 Carcaças/h, 01.03-01.16 Contam. Gástrica/Intest./Biliar Nº e %, 01.17 Fim)", "duracao": "3 min", "observacoes": "Inspeção por amostragem de carcaças na evisceração com registro no EasyPAC"}, {"id": 61, "horario": "20:55 - 20:58", "status": "Ciclo Horário 20h50", "pac": "PAC 09/004", "atividade": "PCC 3B (01.001 Início, 01.002 Carcaças/h, 01.003-01.016 Contaminações, 01.017 Fim, 02.001-02.003 Colab.)", "duracao": "3 min", "observacoes": "Auditoria da linha de inspeção final e verificação dos monitores de carcaça limpa"}, {"id": 62, "horario": "20:58 - 21:00", "status": "Ciclo Horário 20h50", "pac": "PAC 06/006", "atividade": "Chuveiro de Carcaças (06.01 Mensurando pressão da água nas carcaças kgf/cm²)", "duracao": "2 min", "observacoes": "Medição de pressão dos bicos aspersores na entrada do sistema de pré-resfriamento"}, {"id": 63, "horario": "21:00 - 21:08", "status": "Monitoramento Água", "pac": "PAC 02/001", "atividade": "Água P10 - Pré-Chiller (02.01 Ponto, 02.02 Cloro)", "duracao": "8 min", "observacoes": "Janela :30-:40; coleta analítica e leitura de cloro residual no tanque de pré-chiller (8 min)"}, {"id": 64, "horario": "21:08 - 21:10", "status": "Rotina Intermediária", "pac": "PAC 01/004", "atividade": "Ventilação Industrial - Rodada 2 (07.01 Avaliação de fluxo e exaustão)", "duracao": "2 min", "observacoes": "2ª checagem do turno: fluxo de renovação de ar, ausência de névoa e condensação nas salas"}, {"id": 65, "horario": "21:10 - 21:13", "status": "Rotina Intermediária", "pac": "PAC 01/005", "atividade": "Águas Residuais - Rodada 2 (07.01 Ralos 1m, 07.02 Escoamento 2m)", "duracao": "3 min", "observacoes": "2ª checagem: drenagem contínua, canaletas desobstruídas e telas de proteção íntegras"}, {"id": 66, "horario": "21:13 - 21:28", "status": "Teste Analítico", "pac": "PAC 11/001", "atividade": "Teste de Absorção de Água (Drip Test) - Rodada 1", "duracao": "15 min", "observacoes": "Coleta pré-chiller, pesagem inicial, pesagem pós-gotejamento e cálculo do percentual retido (15 min)"}, {"id": 67, "horario": "21:28 - 21:32", "status": "Rotina Intermediária", "pac": "PAC 05/001", "atividade": "BPF Fluxo de Barreiras - Rodada 2 (11.001 Fluxo pessoas/caixas 1m, 11.002 Barreira limpa/suja 3m)", "duracao": "4 min", "observacoes": "2ª verificação de contenção e fluxo de operadores entre setores sujo e limpo"}, {"id": 68, "horario": "21:32 - 21:44", "status": "Rotina Intermediária", "pac": "PAC 05/002", "atividade": "BPF Processo Fabril - Rodada 2 (Conduta, higiene, luvas e processos operacionais)", "duracao": "12 min", "observacoes": "2ª auditoria de BPF: hábitos operacionais, troca de luvas, higienização de botas e linhas (12 min)"}, {"id": 69, "horario": "21:44 - 21:50", "status": "Lançamento EasyPAC", "pac": "Gestão de Dados", "atividade": "Lançamento de testes analíticos e auditorias BPF no EasyPAC", "duracao": "6 min", "observacoes": "Conferência de dados do teste de absorção e formulários de BPF no sistema"}, {"id": 70, "horario": "21:50 - 22:00", "status": "Alinhamento PPHO", "pac": "Coordenação Setorial", "atividade": "Alinhamento com supervisão das salas de Cortes Inferior e CMS para parada escalonada", "duracao": "10 min", "observacoes": "Organização das frentes de trabalho para inspeção de PPHO imediata no início do intervalo"}, {"id": 71, "horario": "22:00 - 22:08", "status": "PPHO Operacional", "pac": "PAC 04/002", "atividade": "PPHO Sala de Cortes Inferior (09.001 a 09.008 - 8 itens x 1 min cada)", "duracao": "8 min", "observacoes": "Higienização operacional durante intervalo do setor: esteiras, mesas de desossa, balanças e cones"}, {"id": 72, "horario": "22:08 - 22:13", "status": "PPHO Operacional", "pac": "PAC 04/002", "atividade": "PPHO CMS (11.001 a 11.005 - 5 itens x 1 min cada)", "duracao": "5 min", "observacoes": "Higienização operacional durante intervalo da CMS: moega, rosca transportadora e extrusora"}, {"id": 73, "horario": "22:13 - 22:20", "status": "Lançamento EasyPAC", "pac": "Gestão de Dados", "atividade": "Lançamento dos itens de PPHO Cortes (8 itens) e CMS (5 itens) no EasyPAC", "duracao": "7 min", "observacoes": "Validação dos 13 itens inspecionados antes da reabertura das salas e do ciclo das 22h"}, {"id": 74, "horario": "22:20 - 22:22", "status": "Ciclo Horário 22h", "pac": "PAC 06/003", "atividade": "Revisão Biliar (01.01 Início, 01.02 Carcaças/h, 01.03 Contam. Biliar Nº, 01.04 %, 01.05 Fim)", "duracao": "2 min", "observacoes": "Registro do 8º ciclo horário de contaminação biliar na evisceração"}, {"id": 75, "horario": "22:22 - 22:25", "status": "Ciclo Horário 22h", "pac": "PAC 09/002", "atividade": "PCC 1B (01.01 Início, 01.02 Carcaças/h, 01.03-01.16 Contam. Gástrica/Intest./Biliar Nº e %, 01.17 Fim)", "duracao": "3 min", "observacoes": "Avaliação crítica de contaminação gástrica e intestinal em carcaças amostradas"}, {"id": 76, "horario": "22:25 - 22:28", "status": "Ciclo Horário 22h", "pac": "PAC 09/004", "atividade": "PCC 3B (01.001 Início, 01.002 Carcaças/h, 01.003-01.016 Contaminações, 01.017 Fim, 02.001-02.003 Colab.)", "duracao": "3 min", "observacoes": "Checagem de tolerância zero pós-inspeção e lista de colaboradores da mesa"}, {"id": 77, "horario": "22:28 - 22:30", "status": "Ciclo Horário 22h", "pac": "PAC 06/006", "atividade": "Chuveiro de Carcaças (06.01 Mensurando pressão da água nas carcaças kgf/cm²)", "duracao": "2 min", "observacoes": "Leitura do manômetro do chuveiro final de evisceração (kgf/cm²)"}, {"id": 78, "horario": "22:30 - 22:38", "status": "Monitoramento Água", "pac": "PAC 02/001", "atividade": "Água P11 - Miúdos (02.01 Ponto, 02.02 Cloro)", "duracao": "8 min", "observacoes": "Janela :30-:38; coleta no setor de miúdos (corações, moelas, fígados), cloro livre (8 min)"}, {"id": 79, "horario": "22:38 - 22:40", "status": "Lançamento EasyPAC", "pac": "Gestão de Dados", "atividade": "Inserção dos dados do ponto P11 e ciclo das 22h no EasyPAC", "duracao": "2 min", "observacoes": "Validação rápida antes do início da última pausa programada do setor"}, {"id": 80, "horario": "22:40 - 23:00", "status": "Pausa 4 do Setor", "pac": "Parada Operacional", "atividade": "Pausa 4 do Setor (20 min) - Monitor organiza relatórios e prepara material pós-pausa", "duracao": "20 min", "observacoes": "Última pausa programada da equipe de produção; monitor prepara formulários de fechamento"}, {"id": 81, "horario": "23:00 - 23:07", "status": "Utensílios Pós-Pausa", "pac": "PAC 04/003", "atividade": "Utensílios (01.001 a 01.007 - 7 itens x 1 min cada)", "duracao": "7 min", "observacoes": "Inspeção mandatória de retorno da 4ª pausa: facas, chairas, mesas e caixas na linha ativa"}, {"id": 82, "horario": "23:07 - 23:12", "status": "Lançamento EasyPAC", "pac": "Gestão de Dados", "atividade": "Lançamento dos 7 itens de utensílios do PAC 04/003 no EasyPAC", "duracao": "5 min", "observacoes": "Registro das condições de higienização de utensílios e ausência de resíduos visíveis"}, {"id": 83, "horario": "23:12 - 23:16", "status": "Rotina Intermediária", "pac": "PAC 05/003", "atividade": "BPF Barreira Sanitária Física - Rodada 2 (Lavatórios, sabonetes, bloqueios)", "duracao": "4 min", "observacoes": "2ª inspeção de barreira: conferência de sabonete líquido, toalhas, álcool e catracas"}, {"id": 84, "horario": "23:16 - 23:20", "status": "Ronda Operacional", "pac": "Inspeção Visual", "atividade": "Ronda de acompanhamento da reta final de abate e deslocamento para os postos PCC", "duracao": "4 min", "observacoes": "Alinhamento com supervisão de abate sobre estimativa de encerramento da nória"}, {"id": 85, "horario": "23:20 - 23:22", "status": "Ciclo Horário 23h", "pac": "PAC 06/003", "atividade": "Revisão Biliar (01.01 Início, 01.02 Carcaças/h, 01.03 Contam. Biliar Nº, 01.04 %, 01.05 Fim)", "duracao": "2 min", "observacoes": "Abertura e registro do 9º e último ciclo de contaminação biliar da produção ativa"}, {"id": 86, "horario": "23:22 - 23:25", "status": "Ciclo Horário 23h", "pac": "PAC 09/002", "atividade": "PCC 1B (01.01 Início, 01.02 Carcaças/h, 01.03-01.16 Contam. Gástrica/Intest./Biliar Nº e %, 01.17 Fim)", "duracao": "3 min", "observacoes": "Última avaliação de contaminação gastrointestinal em carcaças do Turno 2"}, {"id": 87, "horario": "23:25 - 23:28", "status": "Ciclo Horário 23h", "pac": "PAC 09/004", "atividade": "PCC 3B (01.001 Início, 01.002 Carcaças/h, 01.003-01.016 Contaminações, 01.017 Fim, 02.001-02.003 Colab.)", "duracao": "3 min", "observacoes": "Última auditoria da mesa de inspeção final e validação dos colaboradores atuantes"}, {"id": 88, "horario": "23:28 - 23:30", "status": "Ciclo Horário 23h", "pac": "PAC 06/006", "atividade": "Chuveiro de Carcaças (06.01 Mensurando pressão da água nas carcaças kgf/cm²)", "duracao": "2 min", "observacoes": "Última verificação manométrica de pressão da água nas carcaças antes do esgotamento da nória"}, {"id": 89, "horario": "23:30 - 23:38", "status": "Monitoramento Água", "pac": "PAC 02/001", "atividade": "Água - Verificação de Encerramento (Ponto de Saída Geral e Cloro Residual Livre)", "duracao": "8 min", "observacoes": "Amostragem de controle de final de turno para validação do residual clorado no sistema (8 min)"}, {"id": 90, "horario": "23:38 - 23:48", "status": "Rotina Intermediária", "pac": "PAC 08/002", "atividade": "Esterilizadores - Rodada 2 (Temperatura mín. 82,2°C e transbordamento contínuo)", "duracao": "10 min", "observacoes": "2ª checagem térmica dos esterilizadores de facas e chairas de todas as salas ativas (10 min)"}, {"id": 91, "horario": "23:48 - 00:03", "status": "Teste Analítico", "pac": "PAC 11/001", "atividade": "Teste de Absorção de Água (Drip Test) - Rodada 2", "duracao": "15 min", "observacoes": "2ª coleta oficial: pesagem antes/depois do chiller, verificação do limite legal de absorção de água (15 min)"}, {"id": 92, "horario": "00:03 - 00:10", "status": "Auditoria de Higiene", "pac": "PAC 06/001", "atividade": "PSO Evisceração - Rodada 2 / Acompanhamento de Esgotamento da Linha", "duracao": "7 min", "observacoes": "Inspeção do término da evisceração, esgotamento das calhas e ausência de carcaças retidas na nória"}, {"id": 93, "horario": "00:10 - 00:11", "status": "Marco Operacional", "pac": "Encerramento Abate", "atividade": "Término Oficial da Produção Ativa e Abate do Turno 2 (Parada Total das Nórias)", "duracao": "1 min", "observacoes": "Nórias paradas, carcaças direcionadas aos chillers; início do bloco exclusivo de fechamento EasyPAC"}, {"id": 94, "horario": "00:11 - 00:30", "status": "Fechamento EasyPAC", "pac": "Validação PCCs", "atividade": "Fechamento Geral de PCC 1B, PCC 3B, Revisão Biliar e Chuveiro no EasyPAC", "duracao": "19 min", "observacoes": "Conferência de todos os 9 ciclos horários, encerramento de lotes, cálculo de médias e consolidação"}, {"id": 95, "horario": "00:30 - 00:50", "status": "Fechamento EasyPAC", "pac": "Validação PACs", "atividade": "Fechamento do PAC 02/001 (11 Pontos de Água), PAC 04/002 (PPHOs) e PAC 04/003 (Utensílios)", "duracao": "20 min", "observacoes": "Verificação de preenchimento completo de todos os parâmetros e conformidades dos setores"}, {"id": 96, "horario": "00:50 - 01:05", "status": "Fechamento EasyPAC", "pac": "Relatórios & Desvios", "atividade": "Fechamento de BPF (05/001 a 05/003), Ventilação, Residuais, Absorção e Relatório de Ações Corretivas", "duracao": "15 min", "observacoes": "Emissão do relatório diário do turno, apontamento de eventuais não conformidades e planos de ação"}, {"id": 97, "horario": "01:05 - 01:20", "status": "Passagem de Turno", "pac": "Fechamento Turno 2", "atividade": "Passagem Oficial de Turno para Equipe Turno 3 (Higienização/Pré-Op) e Bater Ponto de Saída", "duracao": "15 min", "observacoes": "Alinhamento técnico com liderança do 3º turno, entrega de documentação e batida de ponto às 01:20"}];
+    const DONE_KEY = 'cq_turno2_done_items';
+    const NOTES_KEY = 'cq_turno2_shift_notes';
+
+    let doneSet = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || '[]'));
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function parseMinutes(hhmm) {
+      const [h, m] = hhmm.split(':').map(Number);
+      // Turno 2 cruza meia-noite: horários 00:xx e 01:xx valem 24:xx e 25:xx
+      const adjH = h < 6 ? h + 24 : h;
+      return adjH * 60 + m;
+    }
+
+    function getCurrentRowId() {
+      const now = new Date();
+      const h = now.getHours();
+      const m = now.getMinutes();
+      const curMin = (h < 6 ? h + 24 : h) * 60 + m;
+      for (const item of CRONO_DATA) {
+        const parts = item.horario.split('-').map(s => s.trim());
+        if (parts.length === 2) {
+          const start = parseMinutes(parts[0]);
+          const end = parseMinutes(parts[1]);
+          if (curMin >= start && curMin < end) {
+            return item.id;
+          }
+        }
+      }
+      return null;
+    }
+
+    function statusClass(st) {
+      const s = st.toLowerCase();
+      if (s.includes('ciclo')) return 'ciclo';
+      if (s.includes('água') || s.includes('agua')) return 'agua';
+      if (s.includes('easypac')) return 'easypac';
+      if (s.includes('pausa') || s.includes('intervalo')) return 'pausa';
+      return '';
+    }
+
+    function toggleDone(id) {
+      if (doneSet.has(id)) {
+        doneSet.delete(id);
+      } else {
+        doneSet.add(id);
+      }
+      localStorage.setItem(DONE_KEY, JSON.stringify([...doneSet]));
+      updateProgress();
+      renderTable();
+    }
+
+    function resetChecklist() {
+      if (confirm('Deseja desmarcar todos os itens concluídos deste turno?')) {
+        doneSet.clear();
+        localStorage.setItem(DONE_KEY, '[]');
+        updateProgress();
+        renderTable();
+      }
+    }
+
+    function updateProgress() {
+      const total = CRONO_DATA.length;
+      const count = doneSet.size;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById('progressText').textContent = `${count} / ${total} concluídas (${pct}%)`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const stFilter = document.getElementById('statusFilter').value;
+      const pacFilter = document.getElementById('pacFilter').value;
+      const hideDone = document.getElementById('hideDoneChk').checked;
+      const currentId = getCurrentRowId();
+
+      const tbody = document.getElementById('cronoBody');
+      const rows = [];
+
+      for (const item of CRONO_DATA) {
+        const isDone = doneSet.has(item.id);
+        if (hideDone && isDone) continue;
+        if (stFilter !== 'ALL' && item.status !== stFilter) continue;
+        if (pacFilter !== 'ALL' && item.pac !== pacFilter) continue;
+
+        if (q) {
+          const hay = `${item.horario} ${item.status} ${item.pac} ${item.atividade} ${item.observacoes}`.toLowerCase();
+          if (!hay.includes(q)) continue;
+        }
+
+        const isCur = item.id === currentId;
+        const trClass = [isDone ? 'done-row' : '', isCur ? 'current-row' : ''].filter(Boolean).join(' ');
+
+        rows.push(`
+          <tr id="row-${item.id}" class="${trClass}">
+            <td><input type="checkbox" class="chk-task" ${isDone ? 'checked' : ''} onchange="toggleDone(${item.id})" aria-label="Concluir ${item.atividade}" /></td>
+            <td><span class="tag-time">${item.horario}</span></td>
+            <td><span class="tag-status ${statusClass(item.status)}">${item.status}</span></td>
+            <td><span class="tag-pac">${item.pac}</span></td>
+            <td class="activity-cell"><strong>${item.atividade}</strong></td>
+            <td>${item.duracao}</td>
+            <td style="color:#cbd5e1;">${item.observacoes}</td>
+          </tr>
+        `);
+      }
+
+      tbody.innerHTML = rows.join('') || '<tr><td colspan="7" style="text-align:center; color:#94a3b8; padding:1.5rem;">Nenhuma atividade encontrada para os filtros selecionados.</td></tr>';
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('clockDisplay').textContent = `Agora: ${hh}:${mm}`;
+
+      const curId = getCurrentRowId();
+      const banner = document.getElementById('currentTaskBanner');
+      if (curId) {
+        const task = CRONO_DATA.find(x => x.id === curId);
+        banner.innerHTML = `Em andamento (${task.horario}): <strong>${task.pac}</strong> — ${task.atividade}`;
+      } else {
+        banner.textContent = 'Fora da janela ativa do Turno 2 (14:10 às 01:20)';
+      }
+    }
+
+    function scrollToCurrent() {
+      const curId = getCurrentRowId();
+      if (!curId) {
+        alert('O horário atual está fora da janela do Turno 2 (14:10 às 01:20).');
+        return;
+      }
+      const el = document.getElementById(`row-${curId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // Notes autosave
+    const notesEl = document.getElementById('shiftNotes');
+    const saveEl = document.getElementById('saveStatus');
+    let noteTimer;
+    notesEl.value = localStorage.getItem(NOTES_KEY) || '';
+    notesEl.addEventListener('input', () => {
+      localStorage.setItem(NOTES_KEY, notesEl.value);
+      saveEl.classList.add('visible');
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => saveEl.classList.remove('visible'), 1500);
+    });
+
+    updateProgress();
+    renderTable();
+    updateClock();
+    setInterval(() => {
+      updateClock();
+      renderTable();
+    }, 30000);
+  </script>
+</body>
+</html>

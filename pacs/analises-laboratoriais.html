@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 03 • PAC 08 / PAC 10 — Controle de Temperaturas, Esterilizadores e Análises Laboratoriais — Programas de Autocontrole</title>
+  <link rel="stylesheet" href="pacs-notes.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 03 • PAC 08 / PAC 10 • Programas de Autocontrole</span>
+        <h1>PAC 08 / PAC 10 — Controle de Temperaturas, Esterilizadores e Análises Laboratoriais</h1>
+        <p class="subtitle">Monitoramento térmico (PAC 08/002), controle de Salmonella (14:15) e análises microbiológicas/físico-químicas.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <a class="btn" href="../cronograma-turno2-easypac.html">Cronograma Turno 2</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="meta-grid">
+      
+        <div class="meta-card">
+          <div class="meta-label">Esterilizadores (08/002)</div>
+          <div class="meta-val">16:05 e 23:38 (10 min)</div>
+          <div class="meta-sub">Temperatura mínima 82,2 °C + transbordamento</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Salmonella Inicial</div>
+          <div class="meta-val">14:15 – 14:24 (9 min)</div>
+          <div class="meta-sub">Conferência 01.01 pH escaldagem e 01.02 pH gaiolas</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Padrão Microbiológico</div>
+          <div class="meta-val">IN 161/2022 & Port. 74</div>
+          <div class="meta-sub">Ausência de Salmonella em 25 g / ciclos oficiais</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Bloqueio Laboratorial</div>
+          <div class="meta-val">PAC 10 (Amostragem)</div>
+          <div class="meta-sub">Acionado em desvios de vazão/renovação/processo</div>
+        </div>
+    </div>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> Na grade operacional do Turno 2, o <strong>PAC 08/002</strong> controla a temperatura dos esterilizadores de facas (≥ 82,2 °C) e câmaras/chillers, enquanto o módulo de <strong>Análises Laboratoriais / Salmonella (PAC 10)</strong> valida a eficácia microbiológica de todo o processo.
+    </div>
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Controle Térmico e Esterilizadores (PAC 08)</h2>
+          <ul><li><strong>Esterilizadores de Utensílios (<code>PAC 08/002</code> — 16:05 e 23:38):</strong> Medição com termômetro calibrado em todos os esterilizadores das salas ativas. Limite legal: <strong>mínimo 82,2 °C</strong> e transbordamento contínuo de água limpa.</li><li><strong>Cadeia do Frio (Chillers, Cortes e Câmaras):</strong> Pré-chiller ≤ 16 °C, Chiller ≤ 4 °C, carcaça saída chiller ≤ 7 °C (ou ≤ 4 °C), sala de cortes ≤ 12 °C e câmaras congeladas ≤ -12 °C / -18 °C.</li><li><strong>Ação Corretiva:</strong> Esterilizador &lt; 82,2 °C → regular válvula de vapor, aguardar atingir temperatura e re-esterilizar facas/chairas.</li></ul>
+        </div>
+        <div class="card">
+          <h2>Controle de Patógenos e Análises Laboratoriais (PAC 10)</h2>
+          <ul><li><strong>Rotina Inicial Turno 2 (14:15–14:24):</strong> Conferência da planilha <em>Salmonella</em>: item <code>01.01</code> (pH da água de escaldagem) e <code>01.02</code> (pH da lavagem de gaiolas), além dos itens <code>01.03–01.10</code>.</li><li><strong>Monitoramento Oficial e Autocontrole (Portaria SDA 74/2019 &amp; IN 161/2022):</strong> Coleta de carcaças pós-chiller para pesquisa de <em>Salmonella</em> spp., contagem de <em>E. coli</em> / enterobactérias e análises físico-químicas de absorção de água e CMS (cálcio/proteína).</li><li><strong>Análises de Investigação:</strong> Sempre que há falha grave de vazão/renovação no Elipse E3 (PAC 06/004 ou 005), o lote é bloqueado e enviado para análise laboratorial conforme PAC 10.</li></ul>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Controle / Análise</th><th>Parâmetro / Limite</th><th>Frequência / Horário</th><th>Norma de Referência</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="tag-pac">Esterilizadores (PAC 08/002)</span></td><td><strong>Água ≥ 82,2 °C + transbordamento</strong></td><td><span class="tag-limit">2x/turno (16:05 e 23:38)</span></td><td>RIISPOA / Portaria 210/98</td></tr><tr><td><span class="tag-pac">Salmonella — Barreiras pH</span></td><td><strong>01.01 pH escaldagem | 01.02 pH gaiolas</strong></td><td><span class="tag-limit">Início turno (14:15 – 14:24)</span></td><td>Portaria SDA 74/2019</td></tr><tr><td><span class="tag-pac">Salmonella spp. (Produto)</span></td><td><strong>Ausência em 25 g (ou limite ciclo)</strong></td><td><span class="tag-limit">Ciclos semanais / por lote</span></td><td>IN ANVISA 161/2022 e 313/2024</td></tr><tr><td><span class="tag-pac">Análise de Água (Lab.)</span></td><td><strong>Coliformes totais / E. coli ausentes</strong></td><td><span class="tag-limit">Cronograma mensal/trimestral</span></td><td>Portaria GM/MS 888/2021</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações de Campo — PAC 08 / PAC 10 — Controle de Temperaturas, Esterilizadores e Análises Laboratoriais (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="userNotes"
+        class="field-notes"
+        placeholder="Anote aqui as faixas ideais de pH da escaldagem e do lavador de gaiolas cobradas na conferência das 14:15..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 03 (PACs)">
+      <a href="manutencao-instalacoes.html" class="">PAC 01 • Manutenção</a><a href="agua-abastecimento.html" class="">PAC 02 • Água</a><a href="controle-pragas.html" class="">PAC 03 • Pragas</a><a href="higiene-industrial-operacional.html" class="">PAC 04 • PPHO</a><a href="higiene-habitos-funcionarios.html" class="">PAC 05 • BPF</a><a href="pso.html" class="">PAC 06 • PSO</a><a href="appcc.html" class="">PAC 07/09 • APPCC</a><a href="analises-laboratoriais.html" class="active">PAC 08/10 • Temp/Lab</a><a href="controle-materias-primas.html" class="">PAC 10 • Mat. Primas</a><a href="rastreabilidade-recolhimento.html" class="">PAC 11 • Rastreab./Drip</a><a href="bem-estar-animal.html" class="">PAC 12 • Bem-Estar</a><a href="prevencao-fraudes.html" class="">PAC 13 • Fraudes</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_pac08_laboratorio';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 06 • Evisceração — Guia Completo de Campo (Turno 2)</title>
+  <link rel="stylesheet" href="abate-notes.css" />
+  <style>
+    /* Estilos complementares para o Guia Completo da Evisceração */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1.05rem;
+    }
+    .kpi-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .kpi-val {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 0.2rem;
+    }
+    .kpi-sub {
+      font-size: 0.79rem;
+      color: #cbd5e1;
+      margin-top: 0.15rem;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.75rem 0 0.85rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-heading h2 {
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+    .section-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+      background: var(--surface);
+      padding: 0.5rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      padding: 0.5rem 0.9rem;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .tab-btn.active {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active {
+      display: block;
+    }
+
+    .tag-pac {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      background: var(--purple-bg);
+      color: var(--purple);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      white-space: nowrap;
+    }
+    .tag-ok {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+    .tag-warn {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+
+    /* Calculadora Rápida de 2 min */
+    .calc-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+      margin-top: 0.75rem;
+    }
+    .calc-field label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+    .calc-field input, .calc-field select {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    .calc-result {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.88rem;
+    }
+
+    /* Checklist 22 itens PPHO Evisceração */
+    .ppho-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .ppho-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.7rem;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .ppho-item input {
+      accent-color: var(--success);
+      width: 16px;
+      height: 16px;
+    }
+    .ppho-item.checked {
+      opacity: 0.6;
+      text-decoration: line-through;
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      background: rgba(15, 23, 42, 0.75);
+      padding: 0.12rem 0.38rem;
+      border-radius: 4px;
+      color: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 06 • Setor Evisceração (Coroaves • Turno 2)</span>
+        <h1>Evisceração — Guia Completo de Operação &amp; Qualidade</h1>
+        <p class="subtitle">Todos os procedimentos do setor: máquinas, PCC 1B/3B, Revisão Biliar, Chuveiros, Água (P03/P04/P11), Miúdos, Miopatia, PPHO (22 itens) e Evisceração Retardada.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <a class="btn" href="../cronograma-turno2-easypac.html">Cronograma Turno 2</a>
+        <a class="btn" href="../pacs/pso.html">PAC 06 (PSO)</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Visão Estratégica do Setor:</strong> A Evisceração é o coração higiênico-sanitário da planta (início da <strong>Zona Limpa</strong> logo após o transpasse). Como Monitor de Controle de Qualidade no <strong>Turno 2 (14:10 às 01:20)</strong>, suas responsabilidades aqui se dividem em: <strong>(1) 9 ciclos horários</strong> de Revisão Biliar, PCC 1B, PCC 3B e Chuveiro; <strong>(2) 13 itens técnicos de PSO</strong> (itens 7.3.1 a 7.3.13 do PAC 06, 2x/turno); <strong>(3) 3 pontos de água</strong> (P03, P04 e P11); <strong>(4) PPHO Operacional às 20:20</strong> (22 itens); e <strong>(5) cronometragem imediata</strong> em qualquer parada de linha.
+    </div>
+
+    <!-- KPIs DO SETOR -->
+    <div class="kpi-strip">
+      <div class="kpi-box">
+        <div class="kpi-label">Ciclos Horários (APPCC)</div>
+        <div class="kpi-val">9 Rodadas (:20–:30)</div>
+        <div class="kpi-sub">Biliar (06/003) + PCC 1B (09/002) + PCC 3B (09/004) + Chuveiro (06/006)</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">PSOs da Evisceração</div>
+        <div class="kpi-val">13 Procedimentos</div>
+        <div class="kpi-sub">Itens 7.3.1 a 7.3.13 (PAC 06/001, 002, 003 e 005)</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Pontos de Água no Setor</div>
+        <div class="kpi-val">P03, P04 e P11</div>
+        <div class="kpi-sub">Entrada Evisc., Sep. Miúdos e Setor Miúdos (PAC 02/001)</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">PPHO Operacional</div>
+        <div class="kpi-val">20:20 às 20:42</div>
+        <div class="kpi-sub">22 itens (05.001 a 05.022 — PAC 04/002) + 8 min lançamento</div>
+      </div>
+    </div>
+
+    <!-- DIAGRAMA FLUXO COMPLETO DA SALA DE EVISCERAÇÃO -->
+    <section class="figure-card" aria-label="Esquema 07 • Fluxo Completo da Sala de Evisceração e Pontos de Controle">
+      <div class="figure-header">
+        <span class="figure-title">Esquema 07 • Linha do Tempo Espacial da Evisceração (Transpasse → Pré-Chiller)</span>
+        <span class="figure-tag">Mapa Completo do Setor</span>
+      </div>
+      <div class="svg-wrapper">
+        <svg viewBox="0 0 860 330" width="860" height="330" xmlns="http://www.w3.org/2000/svg">
+          <rect width="860" height="330" rx="8" fill="#0b1220"/>
+          <text x="430" y="24" fill="#38bdf8" font-size="13" font-weight="bold" text-anchor="middle">SEQUÊNCIA OPERACIONAL DA SALA DE EVISCERAÇÃO — MÁQUINAS, PCCs, CHUVEIROS E MIÚDOS</text>
+
+          <!-- LINHA 1: Pré-lavagem -> Cloaca -> Abridora -> Evisceradora -> Lavagem Pré-PM -->
+          <rect x="25" y="42" width="150" height="78" rx="7" fill="#1e293b" stroke="#38bdf8"/>
+          <text x="100" y="60" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">1. Chuveiro Pré-Evisc.</text>
+          <text x="100" y="75" fill="#34d399" font-size="10" font-weight="bold" text-anchor="middle">Item 7.3.1 (2x/turno)</text>
+          <text x="100" y="90" fill="#cbd5e1" font-size="9" text-anchor="middle">Remove sangue/penas</text>
+          <text x="100" y="103" fill="#cbd5e1" font-size="9" text-anchor="middle">após transpasse.</text>
+
+          <line x1="175" y1="81" x2="192" y2="81" stroke="#38bdf8" stroke-width="2"/>
+
+          <rect x="192" y="42" width="150" height="78" rx="7" fill="#1e293b" stroke="#38bdf8"/>
+          <text x="267" y="60" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">2. Extratora Cloaca</text>
+          <text x="267" y="75" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">Eficiência ≥ 90%</text>
+          <text x="267" y="90" fill="#cbd5e1" font-size="9" text-anchor="middle">Item 7.3.2 (2 min)</text>
+          <text x="267" y="103" fill="#cbd5e1" font-size="9" text-anchor="middle">Autolavagem sem respingo</text>
+
+          <line x1="342" y1="81" x2="359" y2="81" stroke="#38bdf8" stroke-width="2"/>
+
+          <rect x="359" y="42" width="150" height="78" rx="7" fill="#1e293b" stroke="#38bdf8"/>
+          <text x="434" y="60" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">3. Abridora Abdominal</text>
+          <text x="434" y="75" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">Eficiência ≥ 95%</text>
+          <text x="434" y="90" fill="#cbd5e1" font-size="9" text-anchor="middle">Item 7.3.3 (2 min)</text>
+          <text x="434" y="103" fill="#cbd5e1" font-size="9" text-anchor="middle">Navalha afiada / s/ corte</text>
+
+          <line x1="509" y1="81" x2="526" y2="81" stroke="#fbbf24" stroke-width="2"/>
+
+          <rect x="526" y="42" width="155" height="78" rx="7" fill="#1e293b" stroke="#fbbf24"/>
+          <text x="603" y="60" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">4. Evisceradora (7.3.4)</text>
+          <text x="603" y="75" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">Extr. ≥ 90% | Sinc. 100%</text>
+          <text x="603" y="90" fill="#f87171" font-size="9" font-weight="bold" text-anchor="middle">Lavador de Pinças ON</text>
+          <text x="603" y="103" fill="#cbd5e1" font-size="9" text-anchor="middle">Separa vísceras p/ linha</text>
+
+          <line x1="681" y1="81" x2="698" y2="81" stroke="#38bdf8" stroke-width="2"/>
+
+          <rect x="698" y="42" width="138" height="78" rx="7" fill="#1e293b" stroke="#38bdf8"/>
+          <text x="767" y="60" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">5. Lav. Pré-PM (7.3.5)</text>
+          <text x="767" y="75" fill="#34d399" font-size="10" font-weight="bold" text-anchor="middle">8±1 bar | ≥2s | ≥0,4L</text>
+          <text x="767" y="90" fill="#fbbf24" font-size="9" text-anchor="middle">Água cavidade ≤ 2,7%</text>
+          <text x="767" y="103" fill="#94a3b8" font-size="8" text-anchor="middle">Ofício 19/2025/SIF</text>
+
+          <!-- Seta descida linha 1 -> linha 2 -->
+          <path d="M 767 120 L 767 134 L 100 134 L 100 146" fill="none" stroke="#c084fc" stroke-width="2" stroke-dasharray="4,2"/>
+          <polygon points="96,146 100,153 104,146" fill="#c084fc"/>
+
+          <!-- LINHA 2: Inspeção SIF/DIF -> Pescoço/Papo -> Revisão Biliar -> Alta Pressão PCC 1B -> PCC 3B & Lavagem Final -->
+          <rect x="25" y="153" width="150" height="82" rx="7" fill="#1e293b" stroke="#c084fc"/>
+          <text x="100" y="171" fill="#c084fc" font-size="10" font-weight="bold" text-anchor="middle">6. Inspeção SIF &amp; DIF</text>
+          <text x="100" y="186" fill="#e2e8f0" font-size="9" text-anchor="middle">Linhas A, B, C + DIF</text>
+          <text x="100" y="200" fill="#34d399" font-size="9" font-weight="bold" text-anchor="middle">Chuveiro DIF ≥ 1,5 L/ave</text>
+          <text x="100" y="214" fill="#cbd5e1" font-size="9" text-anchor="middle">Julgamento oficial</text>
+
+          <line x1="175" y1="194" x2="192" y2="194" stroke="#c084fc" stroke-width="2"/>
+
+          <rect x="192" y="153" width="150" height="82" rx="7" fill="#1e293b" stroke="#c084fc"/>
+          <text x="267" y="171" fill="#c084fc" font-size="10" font-weight="bold" text-anchor="middle">7. Pescoço / Papo</text>
+          <text x="267" y="186" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">Eficiência ≥ 90%</text>
+          <text x="267" y="200" fill="#cbd5e1" font-size="9" text-anchor="middle">Itens 7.3.6 e 7.3.7</text>
+          <text x="267" y="214" fill="#cbd5e1" font-size="9" text-anchor="middle">Extração traqueia/papo</text>
+
+          <line x1="342" y1="194" x2="359" y2="194" stroke="#f87171" stroke-width="2"/>
+
+          <rect x="359" y="153" width="150" height="82" rx="7" fill="#1e293b" stroke="#f87171"/>
+          <text x="434" y="171" fill="#f87171" font-size="10" font-weight="bold" text-anchor="middle">8. Revisão Biliar</text>
+          <text x="434" y="186" fill="#f87171" font-size="11" font-weight="bold" text-anchor="middle">≤ 5% (Ábaco 1h)</text>
+          <text x="434" y="200" fill="#cbd5e1" font-size="9" text-anchor="middle">PAC 06/003 + 7.3.8</text>
+          <text x="434" y="214" fill="#cbd5e1" font-size="9" text-anchor="middle">Toalete + lavagem mãos</text>
+
+          <line x1="509" y1="194" x2="526" y2="194" stroke="#f87171" stroke-width="2"/>
+
+          <rect x="526" y="153" width="155" height="82" rx="7" fill="#1e293b" stroke="#f87171"/>
+          <text x="603" y="171" fill="#f87171" font-size="10" font-weight="bold" text-anchor="middle">9. Alta Pressão PCC 1B</text>
+          <text x="603" y="186" fill="#f87171" font-size="10" font-weight="bold" text-anchor="middle">≥10 kgf/cm² | ≥2s | ≥0,5L</text>
+          <text x="603" y="200" fill="#fbbf24" font-size="9" text-anchor="middle">+ Miopatia Dorsal (7.3.13)</text>
+          <text x="603" y="214" fill="#cbd5e1" font-size="9" text-anchor="middle">PAC 09/002 (1h) + 7.3.9</text>
+
+          <line x1="681" y1="194" x2="698" y2="194" stroke="#34d399" stroke-width="2"/>
+
+          <rect x="698" y="153" width="138" height="82" rx="7" fill="#1e293b" stroke="#34d399"/>
+          <text x="767" y="171" fill="#34d399" font-size="10" font-weight="bold" text-anchor="middle">10. PCC 3B &amp; Final</text>
+          <text x="767" y="186" fill="#f87171" font-size="10" font-weight="bold" text-anchor="middle">Tolerância Zero (3B)</text>
+          <text x="767" y="200" fill="#34d399" font-size="9" text-anchor="middle">Chuveiro &gt; 1,5 L/carc.</text>
+          <text x="767" y="214" fill="#cbd5e1" font-size="9" text-anchor="middle">Segue p/ Pré-Chiller</text>
+
+          <!-- BARRA INFERIOR: LINHA PARALELA DE MIÚDOS & EVISCERAÇÃO RETARDADA -->
+          <rect x="25" y="250" width="535" height="64" rx="7" fill="#1e293b" stroke="#34d399"/>
+          <text x="292" y="268" fill="#34d399" font-size="10" font-weight="bold" text-anchor="middle">Linha Paralela de Miúdos (Item 7.3.10 — Amostra n = 100 unid., 2x/turno)</text>
+          <text x="292" y="285" fill="#e2e8f0" font-size="9.5" text-anchor="middle">• Moela: Saída máq. ≥ 85% sem cutícula | Pós-mesa: 0% cutícula/conteúdo   • Coração: 0% pericárdio e pulmão</text>
+          <text x="292" y="300" fill="#e2e8f0" font-size="9.5" text-anchor="middle">• Fígado: 0% vesícula biliar   • Água P04 (Separador Miúdos 15:35) e Água P11 (Setor Miúdos 22:30)</text>
+
+          <rect x="572" y="250" width="264" height="64" rx="7" fill="#1e293b" stroke="#fbbf24"/>
+          <text x="704" y="268" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">Parada de Linha (PAC 06/002)</text>
+          <text x="704" y="285" fill="#e2e8f0" font-size="9.5" text-anchor="middle">≤ 45 min: Libera carcaça e miúdos</text>
+          <text x="704" y="300" fill="#f87171" font-size="9.5" font-weight="bold" text-anchor="middle">45–60m: Descarta vísc. | &gt;60m: Tudo</text>
+        </svg>
+      </div>
+      <p class="figure-caption">Fluxo completo da zona limpa da evisceração integrando os itens 7.3.1 a 7.3.13 do PAC 06, os PCCs 1B e 3B (PAC 09), o supervisório Elipse E3 e os pontos de coleta de água.</p>
+    </section>
+
+    <!-- NAVEGAÇÃO POR ABAS TEMÁTICAS DO SETOR -->
+    <div class="tabs-bar" role="tablist">
+      <button class="tab-btn active" onclick="openTab('pane-rotina', this)">1. Rotina Turno 2 (Minuto a Minuto)</button>
+      <button class="tab-btn" onclick="openTab('pane-pso', this)">2. Todos os 13 PSOs (7.3.1 a 7.3.13)</button>
+      <button class="tab-btn" onclick="openTab('pane-pcc-agua', this)">3. PCC 1B/3B, Água &amp; Calculadora 2 min</button>
+      <button class="tab-btn" onclick="openTab('pane-ppho', this)">4. PPHO (22 Itens) &amp; Paradas (06/002)</button>
+      <button class="tab-btn" onclick="openTab('pane-complementar', this)">5. Guia Técnico Complementar (Biologia &amp; SIF)</button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ABA 1: ROTINA MINUTO A MINUTO DA EVISCERAÇÃO NO TURNO 2   -->
+    <!-- ========================================================= -->
+    <div id="pane-rotina" class="tab-pane active">
+      <div class="section-heading">
+        <h2>Cronograma Específico da Evisceração — Turno 2 (14:10 às 01:20)</h2>
+        <span class="section-pill">Roteiro de Bolso</span>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Cadência Padrão dos 9 Ciclos Horários (:20 a :30)</h2>
+          <ul>
+            <li><strong>14:25 (1ª Rodada):</strong> Abre após 1º turno encerrar lotes. Biliar (2m) → PCC 1B (3m) → PCC 3B (3m) → Chuveiro (2m).</li>
+            <li><strong>15:20 (2ª Rodada):</strong> Ciclo horário + <strong>Água P03</strong> (Entrada Evisceração, 15:30) e <strong>Água P04</strong> (Separador de Miúdos, 15:35).</li>
+            <li><strong>16:20 (3ª Rodada) &amp; 17:20 (4ª Rodada):</strong> Ciclos pré e pós-Pausa 1 (lembrar utensílios <code>PAC 04/003</code> às 17:00).</li>
+            <li><strong>18:20 (5ª Rodada) &amp; 19:20 (6ª Rodada — Cobertura):</strong> Às 19:07 alinhar cobertura com Inspetores DGQ para cobrirem 19:20–19:37 durante sua janta (19:10–20:10).</li>
+            <li><strong>20:50 (7ª Rodada), 22:20 (8ª Rodada) e 23:20 (9ª Rodada):</strong> Às 20:50 ocorre logo após o PPHO da Evisceração; às 22:30 coleta <strong>Água P11</strong> (Miúdos).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Auditorias Longas &amp; Fechamento no Setor</h2>
+          <ul>
+            <li><strong>17:50 – 18:15 (25 min) — PSO Evisceração Rodada 1:</strong> Auditoria minuciosa (<code>PAC 06/001</code>): equipamentos, ganchos, calhas, máquinas (7.3.1 a 7.3.13) e higiene operacional.</li>
+            <li><strong>20:17 – 20:50 — Bloco Crítico PPHO Evisceração:</strong> 3 min preparação (20:17) + <strong>22 min inspeção</strong> dos 22 itens (<code>05.001</code> a <code>05.022</code> — <code>PAC 04/002</code>) + 8 min lançamento EasyPAC (20:42–20:50).</li>
+            <li><strong>00:03 – 00:10 (7 min) — PSO Evisceração Rodada 2 / Esgotamento:</strong> Acompanhar término da evisceração, esgotamento das calhas e ausência de carcaças retidas na nórea às 00:10.</li>
+            <li><strong>00:11 – 00:50 — Fechamento EasyPAC:</strong> Consolidar os 9 ciclos de PCC 1B, PCC 3B, Revisão Biliar e Chuveiro (00:11–00:30) e fechar PPHOs e pontos de água (00:30–00:50).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Horário Turno 2</th>
+              <th>Atividade na Evisceração</th>
+              <th>Código EasyPAC</th>
+              <th>Duração</th>
+              <th>O que Conferir / Células</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>14:11 – 14:15</strong></td>
+              <td>Passagem de Turno (Alinhamento)</td>
+              <td><span class="tag-pac">Alinhamento</span></td>
+              <td>4 min</td>
+              <td>Confirmar fechamento de Biliar, PCC 1B e PCC 3B do 1º turno antes de abrir</td>
+            </tr>
+            <tr>
+              <td><strong>14:25 | 15:20 | 16:20 | 17:20 | 18:20 | 19:20* | 20:50 | 22:20 | 23:20</strong></td>
+              <td><strong>9 Ciclos Horários Completos</strong></td>
+              <td><span class="tag-pac">06/003 • 09/002 • 09/004 • 06/006</span></td>
+              <td>10 min / ciclo</td>
+              <td>Biliar (2m) → PCC 1B (3m) → PCC 3B (3m) → Chuveiro (2m). (*19:20 cobertura Inspetor)</td>
+            </tr>
+            <tr>
+              <td><strong>15:30 – 15:35</strong></td>
+              <td>Água P03 — Evisceração Entrada</td>
+              <td><span class="tag-pac">PAC 02/001</span></td>
+              <td>5 min</td>
+              <td><code>02.01</code> Ponto, <code>02.02</code> Cloro (0,2–2,0 ppm), <code>02.04</code> pH Extra (6,0–9,5)</td>
+            </tr>
+            <tr>
+              <td><strong>15:35 – 15:40</strong></td>
+              <td>Água P04 — Evisceração Separador Miúdos</td>
+              <td><span class="tag-pac">PAC 02/001</span></td>
+              <td>5 min</td>
+              <td><code>02.01</code> Ponto, <code>02.02</code> Cloro, <code>02.04</code> pH Extra — checagem imediata</td>
+            </tr>
+            <tr>
+              <td><strong>17:50 – 18:15</strong></td>
+              <td>PSO Evisceração — Rodada 1</td>
+              <td><span class="tag-pac">PAC 06/001</span></td>
+              <td>25 min</td>
+              <td>Auditoria dos itens 7.3.1 a 7.3.13 (equipamentos, ganchos, calhas, miúdos, miopatia)</td>
+            </tr>
+            <tr>
+              <td><strong>20:20 – 20:50</strong></td>
+              <td>PPHO Operacional Evisceração + Lançamento</td>
+              <td><span class="tag-pac">PAC 04/002</span></td>
+              <td>22m + 8m</td>
+              <td>22 itens (<code>05.001</code> a <code>05.022</code> — 1 min/item): calhas, esteiras, máquinas e pias</td>
+            </tr>
+            <tr>
+              <td><strong>22:30 – 22:38</strong></td>
+              <td>Água P11 — Setor de Miúdos</td>
+              <td><span class="tag-pac">PAC 02/001</span></td>
+              <td>8 min</td>
+              <td><code>02.01</code> Ponto, <code>02.02</code> Cloro livre no setor de corações, moelas e fígados</td>
+            </tr>
+            <tr>
+              <td><strong>00:03 – 00:10</strong></td>
+              <td>PSO Evisceração Rodada 2 / Esgotamento</td>
+              <td><span class="tag-pac">PAC 06/001</span></td>
+              <td>7 min</td>
+              <td>Inspeção do término da evisceração, calhas vazias e zero carcaças na nórea às 00:10</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ABA 2: TODOS OS 13 PROCEDIMENTOS DE PSO DA EVISCERAÇÃO    -->
+    <!-- ========================================================= -->
+    <div id="pane-pso" class="tab-pane">
+      <div class="section-heading">
+        <h2>Todos os 13 Procedimentos Sanitários Operacionais (PAC 06 — Item 7.3)</h2>
+        <span class="section-pill">Rev. 35 • 01/12/2025</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Etapa / Equipamento</th>
+              <th>Como Monitorar &amp; Frequência</th>
+              <th>Limite Crítico / Padrão</th>
+              <th>Ações Corretivas (Processo &amp; Produto)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>7.3.1</strong></td>
+              <td><strong>Lavagem de Carcaças Pré-Evisceração</strong><br/><span class="tag-pac">PAC 06/001</span></td>
+              <td>Visual: condições, direcionamento dos bicos e pressurização da água (2x/turno).</td>
+              <td><span class="tag-ok">Remoção de sangue e penas</span></td>
+              <td>Ligar lavagem, direcionar/desobstruir bicos, pressurizar água, manutenção, retreinar.</td>
+            </tr>
+            <tr>
+              <td><strong>7.3.2</strong></td>
+              <td><strong>Extração de Cloaca</strong><br/><span class="tag-pac">PAC 06/001</span></td>
+              <td>1) Visual por <strong>2 min</strong> pós-extratora; 2) Visual autolavagem contínua (2x/turno).</td>
+              <td><span class="tag-limit">Eficiência ≥ 90%</span><br/>Lavagem s/ respingo</td>
+              <td>Ajustar máquina, <strong>trocar/afiar navalhas</strong>, ligar autolavagem, desobstruir bicos, reduzir/parar abate.</td>
+            </tr>
+            <tr>
+              <td><strong>7.3.3</strong></td>
+              <td><strong>Abertura Abdominal</strong><br/><span class="tag-pac">PAC 06/001</span></td>
+              <td>1) Visual por <strong>2 min</strong> pós-abridora; 2) Visual autolavagem contínua (2x/turno).</td>
+              <td><span class="tag-limit">Eficiência ≥ 95%</span><br/>Lavagem s/ respingo</td>
+              <td>Ajustar máquina, <strong>trocar/afiar navalhas</strong>, ligar autolavagem, desobstruir bicos, reduzir/parar abate.</td>
+            </tr>
+            <tr>
+              <td><strong>7.3.4</strong></td>
+              <td><strong>Evisceração, Sincronia e Lavador de Pinças</strong><br/><span class="tag-pac">PAC 06/001</span></td>
+              <td>Visual por <strong>2 min</strong> (2x/turno): (1) extração vísceras; (2) sincronia; (3) autolav. evisceradora; (4) autolav. pinças; (5) <strong>registro lavador pinças ligado</strong>.</td>
+              <td><span class="tag-limit">Extração ≥ 90%</span><br/><span class="tag-limit">Sincronia 100%</span><br/>Lavador pinças ON</td>
+              <td>Ajustar máquina, regular sincronia ganchos × nórea, <strong>ligar registro lavador de pinças</strong>, desobstruir bicos, reduzir/parar abate.</td>
+            </tr>
+            <tr>
+              <td><strong>7.3.5</strong></td>
+              <td><strong>Lavagem Anterior à Inspeção Post Mortem</strong><br/><span class="tag-pac">PAC 06/001</span></td>
+              <td>1) Visual bicos; 2) Manômetro; 3) Cronômetro; 4) Visual por <strong>2 min</strong> % água na cavidade (2x/turno: intervalo e final). <em>(Ofício 19/2025/SIF-2137)</em>.</td>
+              <td><span class="tag-limit">Pressão: 8 ± 1 bar</span><br/><span class="tag-limit">Tempo: ≥ 2 s/carc.</span><br/><span class="tag-warn">Água cav.: ≤ 2,7%</span><br/>Vazão ≥ 0,4 L/ave</td>
+              <td>Regular parâmetros do chuveiro, pressurizar água, desobstruir/direcionar bicos, manutenção, reduzir/parar abate.</td>
+            </tr>
+            <tr>
+              <td><strong>7.3.6</strong></td>
+              <td><strong>Extração de Pescoço</strong><br/><span class="tag-pac">PAC 06/001</span></td>
+              <td>1) Visual por <strong>2 min</strong> pós-extratora; 2) Autolavagem contínua s/ respingo (2x/turno).</td>
+              <td><span class="tag-limit">Eficiência ≥ 90%</span><br/>Lavagem contínua</td>
+              <td>Ajustar equipamento, manutenção, ligar autolavagem, desobstruir/direcionar bicos, pressurizar água.</td>
+            </tr>
+            <tr>
+              <td><strong>7.3.7</strong></td>
+              <td><strong>Extração de Papo e Traqueia</strong><br/><span class="tag-pac">PAC 06/001</span></td>
+              <td>1) Visual por <strong>2 min</strong> pós-extratora; 2) Autolavagem contínua s/ respingo (2x/turno).</td>
+              <td><span class="tag-limit">Eficiência ≥ 90%</span><br/>Lavagem contínua</td>
+              <td>Ajustar equipamento, manutenção, ligar autolavagem, desobstruir bicos, reduzir/parar abate.</td>
+            </tr>
+            <tr>
+              <td><strong>7.3.8</strong></td>
+              <td><strong>Revisão Biliar (Ábaco + Visual + Mãos)</strong><br/><span class="tag-pac">PAC 06/003 &amp; 001</span></td>
+              <td>Auxiliar marca 100% no ábaco; Monitor registra ábaco <strong>1h</strong> (<code>06/003</code>) e avalia <strong>2 min</strong> (2x/turno) externa, cavidade e <strong>lavagem de mãos</strong> (<code>06/001</code>).</td>
+              <td><span class="tag-limit">Biliar ≤ 5% (1h)</span><br/>0% ext./cavidade<br/>Mãos lavadas</td>
+              <td><strong>Processo:</strong> Regular máquinas, reduzir/parar abate, lavar mãos imediatamente.<br/><strong>Produto:</strong> Externa → toalete c/ faca e volta à nórea; Interna → retira cortes sãos e descarta resto.</td>
+            </tr>
+            <tr>
+              <td><strong>7.3.9</strong></td>
+              <td><strong>Lavagem de Carcaças (Chuveiro Alta Pressão)</strong><br/><span class="tag-pac">PAC 06/001</span></td>
+              <td>1) Visual bicos; 2) Manômetro pressão; 3) Cronômetro exposição (2x/turno). <em>(Substitui refile tradicional — SEI 28422927)</em>.</td>
+              <td><span class="tag-limit">Pressão ≥ 10 kgf/cm²</span><br/><span class="tag-limit">Tempo ≥ 2 s/carc.</span><br/>Vazão ≥ 0,5 L/ave</td>
+              <td>Regular parâmetros do chuveiro, pressurizar água, desobstruir/direcionar bicos, manutenção, reduzir/parar abate.</td>
+            </tr>
+            <tr>
+              <td><strong>7.3.10</strong></td>
+              <td><strong>Separação e Limpeza de Miúdos</strong><br/><span class="tag-pac">PAC 06/001</span></td>
+              <td>Visual de <strong>100 unidades</strong> de cada (2x/turno): moela saída máq., moela pós-mesa, coração e fígado pré-chiller.</td>
+              <td><span class="tag-warn">Moela máq. ≥ 85%</span><br/><span class="tag-limit">Pós-mesa: 0% cutíc.</span><br/><span class="tag-limit">Coração: 0% peric./pulm.</span><br/><span class="tag-limit">Fígado: 0% vesícula</span></td>
+              <td><strong>Moela:</strong> Ajustar pressão/tempo, trocar roletes/borrachas.<br/><strong>Coração:</strong> Ligar máq., regular vácuo, revisar/trocar facas.<br/><strong>Geral:</strong> Descartar produto, reduzir/parar abate.</td>
+            </tr>
+            <tr>
+              <td><strong>7.3.11</strong></td>
+              <td><strong>Evisceração Retardada</strong><br/><span class="tag-pac">PAC 06/002</span></td>
+              <td>Anotar hora da parada e retomada e cronometrar tempo total de espera (a cada parada).</td>
+              <td><span class="tag-limit">Miúdos ≤ 45 min</span><br/><span class="tag-limit">Carcaças ≤ 60 min</span></td>
+              <td>≤45m: sangrar cuba, avaliar pós-depenadeira, liberar.<br/>45–60m: <strong>descartar vísceras</strong> e liberar carcaças.<br/>&gt;60m: <strong>descartar carcaças e vísceras</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>7.3.12</strong></td>
+              <td><strong>Vazão dos Chuveiros (Elipse E3)</strong><br/><span class="tag-pac">PAC 06/005</span></td>
+              <td>Automático em tempo real via Elipse E3 (relatório diário médias horárias). Verificação mensal c/ medidor portátil.</td>
+              <td><span class="tag-ok">DIF: ≥ 1,5 L/ave</span><br/><span class="tag-ok">Pré-PM: ≥ 0,4 L/ave</span><br/><span class="tag-ok">PCC 1B: ≥ 0,5 L/ave</span><br/><span class="tag-ok">Final: &gt; 1,5 L/carc.</span></td>
+              <td>Acionar manutenção (sensor/comunicação), aumentar vazão, reduzir/interromper abate, bloquear produto p/ PAC 10.</td>
+            </tr>
+            <tr>
+              <td><strong>7.3.13</strong></td>
+              <td><strong>Miopatia Dorsal Cranial</strong><br/><span class="tag-pac">PAC 06/001</span></td>
+              <td>Visual por <strong>2 min</strong> após chuveiro do PCC (2x/turno): edema gelatinoso amarelo citrino e espessamento próximo às asas.</td>
+              <td><span class="tag-limit">Ausência de lesão visível</span><br/>(POP 023)</td>
+              <td>Retirar produto do fluxo de produção, destinar conforme <strong>POP 023</strong>, retreinar colaboradores.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ABA 3: PCC 1B/3B, ÁGUA E CALCULADORA DE 2 MINUTOS         -->
+    <!-- ========================================================= -->
+    <div id="pane-pcc-agua" class="tab-pane">
+      <div class="section-heading">
+        <h2>Monitoramento Horário APPCC (PCC 1B e PCC 3B) &amp; Água do Setor</h2>
+        <span class="section-pill">APPCC &amp; PAC 02</span>
+      </div>
+
+      <!-- CALCULADORA PRÁTICA DE AMOSTRAGEM DE 2 MINUTOS -->
+      <div class="calc-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <strong style="color:var(--accent); font-size:1rem;">Calculadora Rápida de Contagem (Amostra de 2 Minutos na Nórea)</strong>
+          <span style="font-size:0.78rem; color:var(--text-muted);">Use na linha para converter falhas contadas em % instantaneamente</span>
+        </div>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="lineSpeed">Velocidade da Nórea (aves/hora)</label>
+            <input type="number" id="lineSpeed" value="12000" step="500" oninput="calcTwoMin()" />
+          </div>
+          <div class="calc-field">
+            <label for="defectCount">Nº de Carcaças com Falha (em 2 min)</label>
+            <input type="number" id="defectCount" value="4" min="0" oninput="calcTwoMin()" />
+          </div>
+          <div class="calc-field">
+            <label for="targetLimit">Meta de Eficiência do Item</label>
+            <select id="targetLimit" onchange="calcTwoMin()">
+              <option value="90">≥ 90% (Cloaca / Evisceradora / Pescoço / Papo)</option>
+              <option value="95">≥ 95% (Abridora Abdominal / Depenadeira)</option>
+              <option value="98">≥ 98% (Transpasse / Repasse / Cabeça)</option>
+            </select>
+          </div>
+          <div class="calc-result" id="calcOutput">
+            Amostra (2 min): <strong>400 aves</strong><br/>
+            Eficiência: <strong style="color:var(--success);">99,00%</strong> (Desvio: 1,00%) — <strong>CONFORME</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>PCC 1B (PAC 09/002) e PCC 3B (PAC 09/004)</h2>
+          <ul>
+            <li><strong>PCC 1B — Contaminação na Evisceração (<code>PAC 09/002</code>):</strong> Executado a cada hora (3 min). Lançar <code>01.01</code> Início, <code>01.02</code> Carcaças/h, <code>01.03–01.16</code> Contaminação Gástrica, Intestinal e Biliar (Nº e %) e <code>01.17</code> Fim. Atua em conjunto com o chuveiro de alta pressão (≥ 10 kgf/cm²).</li>
+            <li><strong>PCC 3B — Revisão Final APPCC (<code>PAC 09/004</code>):</strong> Executado a cada hora (3 min) antes do pré-resfriamento. Critério de <strong>tolerância zero</strong> para contaminação gastrointestinal visível, além da checagem nominal dos colaboradores da mesa APPCC (<code>02.001–02.003</code>).</li>
+            <li><strong>Pressão Chuveiro Horário (<code>PAC 06/006</code>):</strong> Logo após o PCC 3B (minuto :28 a :30), ler e lançar a pressão manométrica (<code>06.01</code> em kgf/cm²).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Pontos de Água e Autolavagens da Evisceração</h2>
+          <ul>
+            <li><strong>Água P03 — Evisceração Entrada (15:30–15:35):</strong> Células <code>02.01</code> Ponto, <code>02.02</code> Cloro (0,2–2,0 mg/L) e <code>02.04</code> pH Extra (6,0–9,5).</li>
+            <li><strong>Água P04 — Separador de Miúdos (15:35–15:40):</strong> Células <code>02.01</code> Ponto, <code>02.02</code> Cloro e <code>02.04</code> pH Extra.</li>
+            <li><strong>Água P11 — Setor de Miúdos (22:30–22:38):</strong> Células <code>02.01</code> Ponto e <code>02.02</code> Cloro (corações, moelas, fígados).</li>
+            <li><strong>Autolavagens e Esterilizadores (2x/turno):</strong> Conferir autolavagem da nórea da evisceração e esteiras do DIF (<code>PAC 06 — 7.8.3</code>) e temperatura dos esterilizadores de facas <strong>≥ 82,2 °C</strong> com transbordamento contínuo (<code>PAC 08/002</code> às 16:05 e 23:38).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ABA 4: PPHO OPERACIONAL (22 ITENS) & PARADAS (06/002)     -->
+    <!-- ========================================================= -->
+    <div id="pane-ppho" class="tab-pane">
+      <div class="section-heading">
+        <h2>PPHO Operacional Evisceração (20:20 às 20:50) &amp; Evisceração Retardada</h2>
+        <span class="section-pill">PAC 04/002 &amp; PAC 06/002</span>
+      </div>
+
+      <div class="calc-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <div>
+            <strong style="color:var(--warning); font-size:1rem;">Checklist Interativo — PPHO Evisceração (22 Itens: 05.001 a 05.022)</strong>
+            <div style="font-size:0.82rem; color:var(--text-muted);">Janela: 20:20 às 20:42 (1 min/item) + Lançamento EasyPAC: 20:42 às 20:50 (8 min)</div>
+          </div>
+          <button class="btn" onclick="resetPpho()">Limpar Checklist</button>
+        </div>
+        <div id="pphoGrid" class="ppho-grid"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tempo de Parada (PAC 06/002)</th>
+              <th>Status Sanitário</th>
+              <th>Conduta Obrigatória (Ações Corretivas)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag-ok">Até 45 minutos (≤ 45 min)</span></td>
+              <td><strong>Dentro do limite para carcaças e miúdos</strong></td>
+              <td>Cronometrar início/retomada; sangrar/sacrificar manualmente aves da cuba; avaliar saída da depenadeira e descartar aves com alteração organoléptica; agilizar evisceração (manual se necessário); <strong>liberar carcaças e miúdos</strong>.</td>
+            </tr>
+            <tr>
+              <td><span class="tag-warn">Entre 45 e 60 minutos</span></td>
+              <td><strong>Limite de miúdos excedido</strong></td>
+              <td>Mesmo fluxo de avaliação acima, porém <strong>DESCARTAR TODAS AS VÍSCERAS</strong> (caixas vermelhas) e <strong>liberar apenas as carcaças</strong> aprovadas.</td>
+            </tr>
+            <tr>
+              <td><span class="tag-limit">Acima de 60 minutos (&gt; 60 min)</span></td>
+              <td><strong>Limite máximo de carcaças excedido</strong></td>
+              <td><strong>DESCARTAR CARCAÇAS E VÍSCERAS</strong> (destinação para subprodutos não comestíveis).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ABA 5: GUIA TÉCNICO COMPLEMENTAR PARA SUA EVOLUÇÃO        -->
+    <!-- ========================================================= -->
+    <div id="pane-complementar" class="tab-pane">
+      <div class="section-heading">
+        <h2>Conhecimento Técnico Complementar para Dominar a Evisceração</h2>
+        <span class="section-pill">Diferencial do Monitor</span>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>1. Diagnóstico Rápido de Causa Raiz (Olhar de Especialista)</h2>
+          <ul>
+            <li><strong>Subiu contaminação fecal no PCC 1B?</strong> Verifique antes da máquina: (a) <em>jejum do lote</em> (ração no papo/intestino indica jejum &lt; 8h); (b) <em>desuniformidade de peso</em> (aves pequenas/grandes passando na mesma regulagem); (c) <em>navalha cega</em> na extratora de cloaca ou abridora.</li>
+            <li><strong>Subiu contaminação biliar (&gt; 5%)?</strong> Lotes com jejum muito longo (&gt; 14h) apresentam vesícula biliar distendida e friável; verifique também a regulagem da colher da evisceradora e a mesa de separação de fígado.</li>
+            <li><strong>Água na cavidade abdominal &gt; 2,7% (Item 7.3.5)?</strong> Indica pressão acima de 9 bar ou bicos aspersores apontando diretamente para dentro da abertura abdominal em vez de lavar a superfície externa.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>2. Código de Cores, Fluxo e Higiene Pessoal (PAC 05 &amp; 06)</h2>
+          <ul>
+            <li><strong>Caixas Brancas vs. Vermelhas (Item 7.8.2):</strong> <strong>Brancas:</strong> miúdos comestíveis ou carcaças/cortes com miopatia/contusão aproveitáveis como matéria-prima. <strong>Vermelhas:</strong> exclusivo para descarte/condenados (nunca colocar produto comestível em caixa vermelha!).</li>
+            <li><strong>Lavagem de Mãos na Revisão Biliar (Item 7.3.8 — Como 5):</strong> Durante a auditoria de 2 min, observe se os auxiliares da revisão biliar e toalete lavam/sanitizam as mãos imediatamente após manipular carcaças contaminadas.</li>
+            <li><strong>Utensílios Pós-Pausa (PAC 04/003):</strong> Nos retornos às <strong>17:00, 19:00, 20:10 e 23:00</strong>, inspecionar os 7 itens (facas, chairas, mesas, bandejas, caixas) antes que os operadores retomem o corte.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>3. Anatomia &amp; Patologia Aplicadas na Mesa de Inspeção</h2>
+          <ul>
+            <li><strong>Miopatia Dorsal Cranial (Item 7.3.13 / POP 023):</strong> Procure na região dorsal entre as asas por <em>edema gelatinoso amarelo citrino, inodoro e asséptico</em> sob a pele e aumento de consistência do músculo <em>Latissimus dorsi</em>.</li>
+            <li><strong>Sacos Aéreos e Aerossaculite (Linha B / DIF):</strong> Como aves não têm diafragma, infecções respiratórias deixam exsudato amarelado nos sacos aéreos torácicos/abdominais, desviando a carcaça ao DIF.</li>
+            <li><strong>Pericárdio e Pulmão no Coração (Item 7.3.10):</strong> Na amostra de 100 corações pré-chiller, o pericárdio (saco fibroso) e resquícios pulmonares devem ser 0% (checar vácuo e facas da máquina de coração).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>4. Postura em Auditoria SIF e Gestão do Tempo</h2>
+          <ul>
+            <li><strong>Tolerância de ± 20 minutos (PAC 06 — Item 7):</strong> Ciclos horários e bimestrais toleram até 20 min de variação em pausas/intervalos. Se passar disso, registre sempre a justificativa no campo de observações do EasyPAC.</li>
+            <li><strong>Tempo Real de Cronômetro:</strong> Nunca lance uma avaliação de 2 minutos em menos de 2 minutos reais — o auditor do SIF cruza o carimbo de hora do EasyPAC com as câmeras e o fluxo da nórea.</li>
+            <li><strong>Segurança do Trabalho na Evisceração:</strong> Piso úmido com gordura e nóreas/evisceradoras em alta rotação exigem bota antiderrapante bem ajustada, protetor auricular e atenção ao cronometrar chuveiros próximos às ganchos.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCO DE ANOTAÇÕES PESSOAIS DO SETOR -->
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações de Campo — Setor Evisceração (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="userNotes"
+        class="field-notes"
+        placeholder="Anote aqui os macetes que você aprender na prática da evisceração: localização exata dos manômetros, pontos P03/P04/P11, nomes dos líderes/inspetores do turno e detalhes dos 22 itens do PPHO..."></textarea>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SEÇÃO APÓS ANOTAÇÕES: POTABILIDADE (11 PONTOS) & SALMONELLA -->
+    <!-- ========================================================= -->
+    <section class="figure-card" id="potabilidade-salmonella" aria-label="Potabilidade da Água e Controle de Salmonella">
+      <div class="figure-header">
+        <span class="figure-title">Potabilidade da Água (PAC 02/001 — 11 Pontos) e Controle de Salmonella</span>
+        <span class="figure-tag">Mapa de Coleta + Legislação + Rotina</span>
+      </div>
+
+      <div class="intro-box" style="margin-bottom: 1rem;">
+        <strong>Referência de Campo (Seu Croqui e Lista):</strong> Este mapa digitaliza e organiza o croqui da rota dos <strong>11 pontos de coleta de água</strong> que você desenhou à mão (do ponto <strong>01</strong> no alto até <strong>Entrada da Evisceração</strong>, <strong>Entrada Primária</strong>, núcleo de <strong>Miúdos / Chiller / Pré-Chiller / Gelo / Cortes</strong> e <strong>05</strong> na parte inferior), integrando os limites legais e o controle de <strong><em>Salmonella</em></strong> do Turno 2.
+      </div>
+
+      <div class="svg-wrapper">
+        <svg viewBox="0 0 880 390" width="880" height="390" xmlns="http://www.w3.org/2000/svg">
+          <rect width="880" height="390" rx="8" fill="#0b1220"/>
+          <text x="440" y="24" fill="#38bdf8" font-size="13.5" font-weight="bold" text-anchor="middle">PLANTA ESQUEMÁTICA DA ROTA DE COLETA DE ÁGUA (P01 A P11) — PAC 02/001</text>
+
+          <!-- Linha superior: P01 Caixa D'Água descendo até Entrada da Evisceração -->
+          <circle cx="520" cy="54" r="15" fill="#7f1d1d" stroke="#f87171" stroke-width="2.5"/>
+          <text x="520" y="59" fill="#fecaca" font-size="11" font-weight="bold" text-anchor="middle">01</text>
+          <text x="545" y="52" fill="#f87171" font-size="10.5" font-weight="bold">P01 • Caixa D'Água (14:35)</text>
+          <text x="545" y="66" fill="#cbd5e1" font-size="9">Cloro, Plaquinha 1x, pH, Turbidez</text>
+
+          <!-- Tubulação P01 -> Entrada Evisceração -->
+          <path d="M 520 69 L 520 128 Q 520 142 505 142 L 472 142" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+          <text x="532" y="112" fill="#e2e8f0" font-size="10" font-weight="bold">→ Entrada da Evisceração</text>
+
+          <!-- P03 no topo da entrada da evisceração -->
+          <circle cx="435" cy="118" r="14" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="435" y="122" fill="#bae6fd" font-size="11" font-weight="bold" text-anchor="middle">03</text>
+          <text x="330" y="116" fill="#38bdf8" font-size="9.5" font-weight="bold">P03 • Evisc. Entrada (15:30)</text>
+
+          <!-- Bloco central da planta (Evisceração, Miúdos, Chiller, Gelo, Cortes, Primária) -->
+          <path d="M 472 142 Q 445 142 445 168 L 445 215 Q 445 245 415 245 L 235 245 Q 205 245 205 215 L 205 182 Q 205 156 235 156 L 420 156" fill="none" stroke="#cbd5e1" stroke-width="2.5"/>
+          <path d="M 205 182 L 430 182 L 430 218 L 245 218" fill="none" stroke="#64748b" stroke-width="2"/>
+
+          <!-- P02 Entrada Principal -->
+          <circle cx="385" cy="245" r="13" fill="#7f1d1d" stroke="#f87171" stroke-width="2"/>
+          <text x="385" y="249" fill="#fecaca" font-size="10" font-weight="bold" text-anchor="middle">02</text>
+          <text x="405" y="263" fill="#e2e8f0" font-size="10" font-weight="bold">← Entrada Primária (P02 • 14:47)</text>
+
+          <!-- P04 Separador de Miúdos -->
+          <circle cx="332" cy="162" r="12" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/>
+          <text x="332" y="166" fill="#bae6fd" font-size="10" font-weight="bold" text-anchor="middle">04</text>
+          <text x="332" y="148" fill="#cbd5e1" font-size="8.5" text-anchor="middle">P04 Sep. Miúdos (15:35)</text>
+
+          <!-- P08 Sala de Cortes -->
+          <circle cx="252" cy="196" r="13" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/>
+          <text x="252" y="200" fill="#bae6fd" font-size="10" font-weight="bold" text-anchor="middle">08</text>
+          <text x="252" y="232" fill="#38bdf8" font-size="8.5" font-weight="bold" text-anchor="middle">P08 Cortes (18:30)</text>
+
+          <!-- P11 Miúdos (superior esquerda do núcleo) -->
+          <circle cx="222" cy="134" r="13" fill="#7f1d1d" stroke="#f87171" stroke-width="2"/>
+          <text x="222" y="138" fill="#fecaca" font-size="10" font-weight="bold" text-anchor="middle">11</text>
+          <text x="222" y="114" fill="#f87171" font-size="9" font-weight="bold" text-anchor="middle">P11 Miúdos (22:30)</text>
+
+          <!-- Núcleo interno: P10 Pré-Chiller, P06 Chiller, P07 Máq. Gelo, P09 Primária Inteiro -->
+          <circle cx="352" cy="192" r="11" fill="#7f1d1d" stroke="#fbbf24" stroke-width="1.8"/>
+          <text x="352" y="196" fill="#fef08a" font-size="9" font-weight="bold" text-anchor="middle">10</text>
+          <text x="368" y="185" fill="#fbbf24" font-size="8.5" font-weight="bold">P10 Pré-Chiller (21:00)</text>
+
+          <circle cx="362" cy="208" r="11" fill="#7f1d1d" stroke="#fbbf24" stroke-width="1.8"/>
+          <text x="362" y="212" fill="#fef08a" font-size="9" font-weight="bold" text-anchor="middle">06</text>
+          <text x="378" y="212" fill="#34d399" font-size="8.5" font-weight="bold">P06 Chiller (17:30)</text>
+
+          <circle cx="296" cy="204" r="11" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+          <text x="296" y="208" fill="#bae6fd" font-size="9" font-weight="bold" text-anchor="middle">07</text>
+          <text x="296" y="227" fill="#cbd5e1" font-size="8" text-anchor="middle">P07 Gelo (17:38)</text>
+
+          <circle cx="334" cy="222" r="11" fill="#7f1d1d" stroke="#f87171" stroke-width="1.8"/>
+          <text x="334" y="226" fill="#fecaca" font-size="9" font-weight="bold" text-anchor="middle">09</text>
+          <text x="334" y="239" fill="#f87171" font-size="8" font-weight="bold" text-anchor="middle">P09 Primária (19:30)</text>
+
+          <!-- Ramal inferior: P05 Sangria -->
+          <path d="M 235 245 L 235 292 Q 235 315 210 315 L 185 315" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+          <circle cx="170" cy="315" r="14" fill="#7f1d1d" stroke="#f87171" stroke-width="2.5"/>
+          <text x="170" y="319" fill="#fecaca" font-size="11" font-weight="bold" text-anchor="middle">05</text>
+          <text x="170" y="340" fill="#f87171" font-size="9.5" font-weight="bold" text-anchor="middle">P05 Sangria (16:30)</text>
+
+          <!-- Legenda lateral direita -->
+          <rect x="615" y="95" width="240" height="245" rx="8" fill="#1e293b" stroke="#334155"/>
+          <text x="735" y="118" fill="#38bdf8" font-size="11.5" font-weight="bold" text-anchor="middle">Parâmetros Legais &amp; Alerta</text>
+          <text x="628" y="142" fill="#e2e8f0" font-size="10">• <tspan fill="#34d399" font-weight="bold">Cloro Livre:</tspan> 0,2 a 2,0 mg/L (ppm)</text>
+          <text x="628" y="160" fill="#e2e8f0" font-size="10">• <tspan fill="#38bdf8" font-weight="bold">pH Água:</tspan> 6,0 a 9,5 (P01–P06)</text>
+          <text x="628" y="178" fill="#e2e8f0" font-size="10">• <tspan fill="#fbbf24" font-weight="bold">Turbidez:</tspan> Máx. 5,0 uT (P01)</text>
+          <text x="638" y="192" fill="#94a3b8" font-size="9">(0,5 uT na saída do tratamento)</text>
+          <line x1="628" y1="204" x2="842" y2="204" stroke="#334155"/>
+          <text x="628" y="222" fill="#f87171" font-size="10" font-weight="bold">Salmonella (14:15 – 14:24):</text>
+          <text x="628" y="239" fill="#e2e8f0" font-size="9.5">• 01.01: pH escaldagem</text>
+          <text x="628" y="255" fill="#e2e8f0" font-size="9.5">• 01.02: pH gaiolas</text>
+          <text x="628" y="271" fill="#e2e8f0" font-size="9.5">• 01.03–01.10: Parâmetros analíticos</text>
+          <text x="628" y="294" fill="#34d399" font-size="9.5" font-weight="bold">Janela padrão de água: :30 a :45</text>
+          <text x="628" y="310" fill="#cbd5e1" font-size="9">Total Turno 2: 78 min acumulados</text>
+          <text x="628" y="325" fill="#cbd5e1" font-size="9">Tolerância: ± 1 a 2 min por ponto</text>
+        </svg>
+      </div>
+      <p class="figure-caption">Mapa digitalizado a partir do croqui de campo da rota de coleta de água (P01 a P11) e relação com os controles de potabilidade e Salmonella.</p>
+
+      <div class="grid" style="margin-top: 1.15rem;">
+        <div class="card">
+          <h2>Potabilidade da Água — PAC 02/001 (Portaria 888/2021)</h2>
+          <ul>
+            <li><strong>Cloro Residual Livre (0,2 a 2,0 mg/L / ppm):</strong> Garante poder desinfetante residual na rede e nos pontos de uso. Abaixo de 0,2 mg/L exige reteste, verificação da dosadora/reservatório e ação corretiva imediata.</li>
+            <li><strong>pH da Água (6,0 a 9,5):</strong> Controlado no <code>P01</code> (<code>01.03</code>) e <code>P02 a P06</code> (<code>02.04</code> pH Extra). pH muito elevado reduz a proporção de ácido hipocloroso (HOCl), diminuindo a eficácia do cloro.</li>
+            <li><strong>Turbidez (Máx. 5,0 uT na rede / 0,5 uT saída ETA):</strong> Avaliada no <code>P01</code> (<code>01.04</code>). Partículas em suspensão abrigam microrganismos e consomem cloro livre.</li>
+            <li><strong>Plaquinha (Comparador Colorimétrico):</strong> Registrada em <code>01.02</code> (Plaquinha 1x no P01) e <code>02.03</code> (Plaquinha Extra no P02).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Controle de Salmonella — Rotina Inicial &amp; Barreiras</h2>
+          <ul>
+            <li><strong>Janela de Conferência no Turno 2 (14:15 – 14:24):</strong> Após o 1º turno fechar os lotes (14:11–14:15), confira os parâmetros de <em>Salmonella</em> antes das 14:25 para não atrasar a abertura do turno.</li>
+            <li><strong>Célula <code>01.01</code> (pH Escaldagem) e <code>01.02</code> (pH Gaiolas):</strong> Verificação das barreiras físico-químicas na água de escalda e na higienização das caixas/gaiolas de transporte, além dos itens <code>01.03 a 01.10</code>.</li>
+            <li><strong>Barreiras na Evisceração contra Salmonella:</strong> Extratora de cloaca (≥ 90%) e abridora (≥ 95%) sem romper alças, lavador de pinças ligado, chuveiros de alta pressão (8 ± 1 bar e ≥ 10 kgf/cm²), cloro no chiller/pré-chiller (<code>P06</code> e <code>P10</code>) e resfriamento rápido (≤ 7 °C / ≤ 4 °C).</li>
+            <li><strong>Base Legal e Laboratório (PAC 10):</strong> Portaria SDA/MAPA nº 74/2019 e IN ANVISA nº 161/2022 (alterada pela IN 313/2024). Falhas graves de vazão/renovação no Elipse E3 exigem bloqueio e envio para análise laboratorial (PAC 10).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom: 0;">
+        <table>
+          <thead>
+            <tr>
+              <th>Ponto</th>
+              <th>Localização / Setor</th>
+              <th>Horário T2</th>
+              <th>Duração</th>
+              <th>Células EasyPAC (PAC 02/001)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>P01</strong></td><td>Caixa D'Água</td><td>14:35 – 14:47</td><td>12 min</td><td><code>(01.01)</code> Cloro, <code>(01.02)</code> Plaquinha (1x), <code>(01.03)</code> pH, <code>(01.04)</code> Turbidez</td></tr>
+            <tr><td><strong>P02</strong></td><td>Entrada Principal</td><td>14:47 – 14:53</td><td>6 min</td><td><code>(02.01)</code> Ponto, <code>(02.02)</code> Cloro, <code>(02.03)</code> Plaquinha Extra, <code>(02.04)</code> pH Extra</td></tr>
+            <tr><td><strong>P03</strong></td><td>Evisceração - Entrada</td><td>15:30 – 15:35</td><td>5 min</td><td><code>(02.01)</code> Ponto, <code>(02.02)</code> Cloro, <code>(02.04)</code> pH Extra</td></tr>
+            <tr><td><strong>P04</strong></td><td>Evisceração - Separador de Miúdos</td><td>15:35 – 15:40</td><td>5 min</td><td><code>(02.01)</code> Ponto, <code>(02.02)</code> Cloro, <code>(02.04)</code> pH Extra</td></tr>
+            <tr><td><strong>P05</strong></td><td>Sangria</td><td>16:30 – 16:38</td><td>8 min</td><td><code>(02.01)</code> Ponto, <code>(02.02)</code> Cloro, <code>(02.04)</code> pH Extra</td></tr>
+            <tr><td><strong>P06</strong></td><td>Chiller</td><td>17:30 – 17:38</td><td>8 min</td><td><code>(02.01)</code> Ponto, <code>(02.02)</code> Cloro, <code>(02.04)</code> pH Extra</td></tr>
+            <tr><td><strong>P07</strong></td><td>Máquina de Gelo</td><td>17:38 – 17:44</td><td>6 min</td><td><code>(02.01)</code> Ponto, <code>(02.02)</code> Cloro</td></tr>
+            <tr><td><strong>P08</strong></td><td>Sala de Cortes</td><td>18:30 – 18:35</td><td>5 min</td><td><code>(02.01)</code> Ponto, <code>(02.02)</code> Cloro</td></tr>
+            <tr><td><strong>P09</strong></td><td>Primária - Frango Inteiro</td><td>19:30 – 19:37*</td><td>7 min</td><td><code>(02.01)</code> Ponto, <code>(02.02)</code> Cloro <em>(*Cobertura Inspetor na janta)</em></td></tr>
+            <tr><td><strong>P10</strong></td><td>Pré-Chiller</td><td>21:00 – 21:08</td><td>8 min</td><td><code>(02.01)</code> Ponto, <code>(02.02)</code> Cloro</td></tr>
+            <tr><td><strong>P11</strong></td><td>Miúdos</td><td>22:30 – 22:38</td><td>8 min</td><td><code>(02.01)</code> Ponto, <code>(02.02)</code> Cloro <em>(+ 23:30 Verificação Encerramento Saída Geral)</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 06">
+      <a href="recepcao-transporte.html">1. Recepção</a>
+      <a href="pendura.html">2. Pendura</a>
+      <a href="insensibilizacao.html">3. Insensib.</a>
+      <a href="sangria.html">4. Sangria</a>
+      <a href="escaldagem.html">5. Escaldagem</a>
+      <a href="depenagem.html">6. Depenagem</a>
+      <a href="evisceracao.html" class="active">7. Evisceração</a>
+      <a href="inspecao-post-mortem.html">8. Insp. Post Mortem</a>
+      <a href="lavagem.html">9. Lavagem</a>
+      <a href="pre-resfriamento.html">10. Pré-Resfr.</a>
+      <a href="cortes-desossa.html">11. Cortes</a>
+      <a href="embalagem.html">12. Embalagem</a>
+      <a href="congelamento-armazenamento.html">13. Congelamento</a>
+    </nav>
+  </div>
+
+  <script>
+    // 1. Abas
+    function openTab(paneId, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(paneId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // 2. Calculadora de 2 minutos
+    function calcTwoMin() {
+      const speed = parseFloat(document.getElementById('lineSpeed').value) || 0;
+      const defects = parseFloat(document.getElementById('defectCount').value) || 0;
+      const target = parseFloat(document.getElementById('targetLimit').value) || 90;
+      const out = document.getElementById('calcOutput');
+
+      if (speed <= 0) {
+        out.innerHTML = 'Informe a velocidade da nórea (aves/hora).';
+        return;
+      }
+
+      const sample = Math.round((speed / 60) * 2);
+      const valid = Math.max(0, sample - defects);
+      const eff = ((valid / sample) * 100);
+      const dev = ((defects / sample) * 100);
+      const ok = eff >= target;
+
+      out.innerHTML = `
+        Amostra (2 min): <strong>${sample} aves</strong><br/>
+        Eficiência: <strong style="color:${ok ? 'var(--success)' : 'var(--danger)'};">${eff.toFixed(2)}%</strong>
+        (Desvio: ${dev.toFixed(2)}%) —
+        <strong style="color:${ok ? 'var(--success)' : 'var(--danger)'};">${ok ? 'CONFORME' : 'NÃO CONFORME (AÇÃO CORRETIVA)'}</strong>
+      `;
+    }
+
+    // 3. Checklist PPHO 22 itens (05.001 a 05.022)
+    const PPHO_KEY = 'cq_evisc_ppho_22';
+    let pphoDone = new Set(JSON.parse(localStorage.getItem(PPHO_KEY) || '[]'));
+
+    const pphoLabels = [
+      "05.001 • Chuveiro Pré-Evisceração",
+      "05.002 • Extratora de Cloaca",
+      "05.003 • Abridora Abdominal",
+      "05.004 • Evisceradora Automática",
+      "05.005 • Lavador de Pinças",
+      "05.006 • Gancheira de Vísceras",
+      "05.007 • Calhas de Evisceração",
+      "05.008 • Chuveiro Pré-Inspeção PM",
+      "05.009 • Linhas de Inspeção A/B/C",
+      "05.010 • Linha e Esteiras do DIF",
+      "05.011 • Extratora de Pescoço",
+      "05.012 • Extratora de Papo/Traqueia",
+      "05.013 • Mesa / Posto Revisão Biliar",
+      "05.014 • Chuveiro Alta Pressão (PCC 1B)",
+      "05.015 • Mesa Revisão Final (PCC 3B)",
+      "05.016 • Chuveiro Lavagem Final",
+      "05.017 • Separador de Miúdos",
+      "05.018 • Máquina e Mesa de Moela",
+      "05.019 • Máquina e Mesa de Coração",
+      "05.020 • Calha / Mesa de Fígado",
+      "05.021 • Pias, Saboneteiras e Esterilizadores",
+      "05.022 • Pisos, Canaletas e Ralos do Setor"
+    ];
+
+    function renderPpho() {
+      const grid = document.getElementById('pphoGrid');
+      grid.innerHTML = pphoLabels.map((label, idx) => {
+        const checked = pphoDone.has(idx);
+        return `
+          <label class="ppho-item ${checked ? 'checked' : ''}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePpho(${idx})" />
+            <span>${label}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function togglePpho(idx) {
+      if (pphoDone.has(idx)) pphoDone.delete(idx);
+      else pphoDone.add(idx);
+      localStorage.setItem(PPHO_KEY, JSON.stringify([...pphoDone]));
+      renderPpho();
+    }
+
+    function resetPpho() {
+      pphoDone.clear();
+      localStorage.setItem(PPHO_KEY, '[]');
+      renderPpho();
+    }
+
+    // 4. Anotações pessoais autosave
+    const STORAGE_KEY = 'cq_notes_abate_evisceracao';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+
+    calcTwoMin();
+    renderPpho();
+  </script>
+</body>
+</html>

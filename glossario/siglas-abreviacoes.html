@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 12 • Siglas e Abreviações — Glossário Técnico</title>
+  <link rel="stylesheet" href="glossario.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 12 • Glossário Técnico</span>
+        <h1>Siglas e Abreviações</h1>
+        <p class="subtitle">Dicionário completo das siglas oficiais (MAPA/ANVISA/Paraná), sistemas internos (EasyPAC/Elipse E3) e abreviações técnicas.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Como usar:</strong> Digite qualquer sigla no campo de busca (ex.: <code>DIF</code>, <code>PPHO</code>, <code>GTA</code>, <code>CMS</code>, <code>DGQ</code>, <code>PCC</code>) para ver o significado completo e onde ela aparece nas planilhas.
+    </div>
+
+    <div class="search-bar">
+      <input
+        type="text"
+        id="searchInput"
+        class="input-ctrl"
+        placeholder="Pesquisar termo, sigla, definição ou aplicação na planta..."
+        oninput="renderTerms()" />
+      <select id="catFilter" class="input-ctrl" onchange="renderTerms()">
+        <option value="ALL">Todas as Categorias</option><option value="APPCC">APPCC</option><option value="Autocontrole">Autocontrole</option><option value="Automação">Automação</option><option value="Documentação">Documentação</option><option value="Estatística">Estatística</option><option value="Fiscalização">Fiscalização</option><option value="Gestão">Gestão</option><option value="Higiene">Higiene</option><option value="Inspeção">Inspeção</option><option value="Legislação">Legislação</option><option value="Produto">Produto</option><option value="Pré-Abate">Pré-Abate</option><option value="Segurança">Segurança</option><option value="Segurança Alimentos">Segurança Alimentos</option><option value="Setor Interno">Setor Interno</option><option value="Sistema">Sistema</option><option value="Água">Água</option><option value="Órgão Estadual">Órgão Estadual</option><option value="Órgão Federal">Órgão Federal</option>
+      </select>
+      <div id="countDisplay" class="count-pill">24 termos</div>
+    </div>
+
+    <div id="alphaBar" class="alpha-bar" aria-label="Filtro alfabético"></div>
+
+    <div id="termsGrid" class="terms-grid"></div>
+
+    <!-- MEUS TERMOS ADICIONADOS -->
+    <section class="custom-box">
+      <div class="custom-header">
+        <h2>Adicionar Meus Próprios Termos / Siglas da Planta (Salvo no navegador)</h2>
+        <span style="font-size:0.8rem; color:#94a3b8;">Fica integrado à busca desta página</span>
+      </div>
+      <div class="add-form">
+        <input type="text" id="newTerm" class="input-ctrl" placeholder="Termo ou Sigla (ex: PAC 10)" />
+        <input type="text" id="newCat" class="input-ctrl" placeholder="Categoria (ex: Laboratório)" />
+        <input type="text" id="newDef" class="input-ctrl" placeholder="Definição rápida e onde se aplica..." />
+        <button class="btn btn-primary" onclick="addCustomTerm()">+ Adicionar</button>
+      </div>
+      <div id="customList" class="custom-list"></div>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 12">
+      <a href="termos-tecnicos.html" class="">1. Termos Técnicos</a><a href="siglas-abreviacoes.html" class="active">2. Siglas e Abreviações</a><a href="terminologia-cientifica.html" class="">3. Terminologia Científica</a><a href="expressao-producao.html" class="">4. Expressões da Produção</a><a href="definicoes-legais.html" class="">5. Definições Legais</a>
+    </nav>
+  </div>
+
+  <script>
+    const BASE_ENTRIES = [{"term": "ADAPAR", "cat": "Órgão Estadual", "def": "Agência de Defesa Agropecuária do Paraná. Órgão estadual responsável pela sanidade avícola no campo, emissão/fiscalização de GTA e inspeção estadual (SIP/POA).", "app": "Base documental na recepção de aves vivas no Paraná."}, {"term": "AFFA", "cat": "Fiscalização", "def": "Auditor Fiscal Federal Agropecuário (Médico Veterinário do MAPA) responsável pela inspeção oficial e julgamento sanitário no SIF.", "app": "Atua no DIF e na supervisão oficial dos PACs da planta."}, {"term": "APPCC (HACCP)", "cat": "Segurança Alimentos", "def": "Análise de Perigos e Pontos Críticos de Controle (<em>Hazard Analysis and Critical Control Points</em>).", "app": "Sistema preventivo obrigatório (Portaria MAPA 46/1998) que fundamenta os PCCs 1B e 3B."}, {"term": "BPF (GMP)", "cat": "Autocontrole", "def": "Boas Práticas de Fabricação (<em>Good Manufacturing Practices</em>). Regras higiênico-sanitárias de instalações, pessoal e operações.", "app": "Monitoradas no PAC 05 (05/001 Fluxo, 05/002 Processo Fabril, 05/003 Barreiras)."}, {"term": "CEP", "cat": "Estatística", "def": "Controle Estatístico de Processo. Uso de cartas de controle, médias e limites para monitorar a estabilidade das linhas.", "app": "Aplicado nas 9 rodadas horárias de Revisão Biliar, PCCs e Drip Test."}, {"term": "CMS", "cat": "Produto", "def": "Carne Mecanicamente Separada de aves. Massa cárnea obtida por separação mecânica de ossos/dorsos após desossa.", "app": "Exige revisão prévia de dorso (0% pulmão — item 7.5.2), PPHO às 22:08 e detector de metais."}, {"term": "CRL", "cat": "Água", "def": "Cloro Residual Livre. Medido em mg/L (ppm) nos 11 pontos de água da planta.", "app": "Planilha PAC 02/001 (limites: 0,2 a 2,0 mg/L)."}, {"term": "DGQ", "cat": "Setor Interno", "def": "Departamento da Garantia da Qualidade. Setor responsável pela gestão, monitoramento (Monitores) e verificação (Inspetores) dos PACs.", "app": "Equipe que executa os registros no EasyPAC."}, {"term": "DIF", "cat": "Inspeção", "def": "Departamento de Inspeção Final. Desvio na linha de evisceração para onde vão carcaças com suspeitas sanitárias para exame detalhado do SIF.", "app": "Possui chuveiro próprio monitorado no Elipse E3 (vazão ≥ 1,5 L/ave)."}, {"term": "DIPOA", "cat": "Órgão Federal", "def": "Departamento de Inspeção de Produtos de Origem Animal (vinculado à SDA/MAPA).", "app": "Edita normas técnicas, ofícios-circulares e audita plantas SIF."}, {"term": "DOA", "cat": "Pré-Abate", "def": "<em>Dead on Arrival</em> (Aves Mortas na Chegada). Percentual de aves que chegam mortas na plataforma de recepção.", "app": "Indicador de bem-estar animal e qualidade do transporte/ambiência."}, {"term": "EasyPAC", "cat": "Sistema", "def": "Software eletrônico de registro, lançamento e validação dos Programas de Autocontrole e PCCs da planta.", "app": "Utilizado em todo o Turno 2 (14:10 às 01:20) para lançar coletas e fechar lotes."}, {"term": "Elipse E3", "cat": "Automação", "def": "Sistema supervisório industrial que monitora e registra em tempo real vazões de chuveiros, renovação de água dos chillers/escaldagem e contagem de aves.", "app": "Gera relatórios diários com médias horárias para PAC 06/004 e PAC 06/005."}, {"term": "EPI", "cat": "Segurança", "def": "Equipamento de Proteção Individual (bota antiderrapante, protetor auricular, japona térmica, luvas, capacete/touca).", "app": "Uso obrigatório conforme o risco térmico, mecânico ou acústico de cada setor."}, {"term": "GTA", "cat": "Documentação", "def": "Guia de Trânsito Animal. Documento sanitário oficial obrigatório que acompanha cada carga de aves vivas da granja ao abatedouro.", "app": "Conferida na recepção antes de liberar o lote para o abate."}, {"term": "MAPA", "cat": "Órgão Federal", "def": "Ministério da Agricultura e Pecuária. Órgão máximo da defesa agropecuária e inspeção federal (SIF) no Brasil.", "app": "Edita o RIISPOA, Portaria 210/98 e Portaria 365/2021."}, {"term": "PAC", "cat": "Gestão", "def": "Programa de Autocontrole. Conjunto de procedimentos documentados, monitorados e verificados pela empresa para garantir inocuidade e qualidade.", "app": "Ex.: PAC 01 Manutenção, PAC 02 Água, PAC 04 Higiene, PAC 05 BPF, PAC 06 PSO, PAC 08 Temp., PAC 09 APPCC, PAC 11 Absorção."}, {"term": "PCC", "cat": "APPCC", "def": "Ponto Crítico de Controle. Etapa onde se aplica controle essencial para prevenir, eliminar ou reduzir um perigo à saúde pública a níveis aceitáveis.", "app": "Na planta: PCC 1B (PAC 09/002), PCC 3B (PAC 09/004) e Detector de Metais."}, {"term": "POP", "cat": "Documentação", "def": "Procedimento Operacional Padrão. Instrução detalhada de execução de uma tarefa específica.", "app": "Vinculados ao PAC 06: POP 018 (calos pés), POP 022 (contusão/fratura), POP 023 (miopatias), POP 025 (pés)."}, {"term": "PPHO", "cat": "Higiene", "def": "Procedimento Padrão de Higiene Operacional. Divide-se em Pré-Operacional (antes do início do abate) e Operacional (durante pausas/produção).", "app": "No Turno 2 (PAC 04/002): Evisceração (20:20), Cortes Inferior (22:00) e CMS (22:08)."}, {"term": "PSO", "cat": "Autocontrole", "def": "Procedimento Sanitário Operacional. Controles higiênico-sanitários realizados durante as operações para evitar contaminação cruzada.", "app": "Regido pelo PAC 06 (31 procedimentos distribuídos nos setores)."}, {"term": "RIISPOA", "cat": "Legislação", "def": "Regulamento da Inspeção Industrial e Sanitária de Produtos de Origem Animal (Decreto nº 9.013/2017 e alterações).", "app": "Principal norma federal que rege todo o funcionamento do frigorífico."}, {"term": "RTIQ", "cat": "Legislação", "def": "Regulamento Técnico de Identidade e Qualidade. Define padrões físicos, químicos, microbiológicos e sensoriais de cada produto.", "app": "Base para aprovação de cortes, miúdos e CMS."}, {"term": "SIF", "cat": "Inspeção", "def": "Serviço de Inspeção Federal. Representa a fiscalização permanente do MAPA dentro do abatedouro e o carimbo oficial nos rótulos.", "app": "Audita diariamente as planilhas do EasyPAC e realiza verificação oficial."}];
+    const CUSTOM_KEY = 'cq_custom_gloss_siglas';
+    let selectedLetter = 'ALL';
+
+    function getCustomEntries() {
+      try {
+        return JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomEntries(list) {
+      localStorage.setItem(CUSTOM_KEY, JSON.stringify(list));
+    }
+
+    function normalizeStr(s) {
+      return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+    }
+
+    function buildAlphaBar() {
+      const all = [...BASE_ENTRIES, ...getCustomEntries()];
+      const letters = new Set(all.map(item => normalizeStr(item.term).charAt(0)).filter(c => /[A-Z]/.test(c)));
+      const sorted = ['ALL', ...Array.from(letters).sort()];
+      const bar = document.getElementById('alphaBar');
+      bar.innerHTML = sorted.map(l => `
+        <button
+          class="alpha-btn ${selectedLetter === l ? 'active' : ''}"
+          onclick="setLetter('${l}')">${l === 'ALL' ? 'Todos' : l}</button>
+      `).join('');
+    }
+
+    function setLetter(l) {
+      selectedLetter = l;
+      buildAlphaBar();
+      renderTerms();
+    }
+
+    function renderTerms() {
+      const q = normalizeStr(document.getElementById('searchInput').value.trim());
+      const cat = document.getElementById('catFilter').value;
+      const all = [...getCustomEntries(), ...BASE_ENTRIES].sort((a, b) => a.term.localeCompare(b.term, 'pt-BR'));
+
+      const filtered = all.filter(item => {
+        if (cat !== 'ALL' && item.cat !== cat) return false;
+        if (selectedLetter !== 'ALL' && normalizeStr(item.term).charAt(0) !== selectedLetter) return false;
+        if (q) {
+          const hay = normalizeStr(`${item.term} ${item.cat} ${item.def} ${item.app || ''}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('countDisplay').textContent = `${filtered.length} termo(s)`;
+
+      const grid = document.getElementById('termsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div style="color:#94a3b8; padding:1.5rem; background:var(--surface); border-radius:10px; border:1px solid var(--border);">Nenhum termo encontrado para o filtro aplicado.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="term-card">
+          <div class="term-top">
+            <h2 class="term-title">${item.term}</h2>
+            <span class="term-tag">${item.cat}</span>
+          </div>
+          <p class="term-def">${item.def}</p>
+          ${item.app ? `<div class="term-app"><strong>Na prática:</strong> ${item.app}</div>` : ''}
+        </article>
+      `).join('');
+    }
+
+    function renderCustomList() {
+      const list = getCustomEntries();
+      const container = document.getElementById('customList');
+      if (!list.length) {
+        container.innerHTML = '<div style="font-size:0.84rem; color:#64748b;">Nenhum termo personalizado adicionado ainda.</div>';
+        return;
+      }
+      container.innerHTML = list.map((item, idx) => `
+        <div class="custom-item">
+          <div>
+            <strong style="color:var(--accent);">${item.term}</strong>
+            <span style="font-size:0.75rem; color:var(--purple); margin-left:0.4rem;">[${item.cat}]</span>
+            <div style="color:#cbd5e1; margin-top:0.2rem;">${item.def}</div>
+          </div>
+          <button class="btn-del" onclick="removeCustomTerm(${idx})">Excluir</button>
+        </div>
+      `).join('');
+    }
+
+    function addCustomTerm() {
+      const term = document.getElementById('newTerm').value.trim();
+      const cat = document.getElementById('newCat').value.trim() || 'Anotação Própria';
+      const def = document.getElementById('newDef').value.trim();
+      if (!term || !def) {
+        alert('Preencha pelo menos o termo/sigla e a definição.');
+        return;
+      }
+      const list = getCustomEntries();
+      list.unshift({ term, cat, def, app: 'Adicionado nas suas anotações pessoais.' });
+      saveCustomEntries(list);
+      document.getElementById('newTerm').value = '';
+      document.getElementById('newCat').value = '';
+      document.getElementById('newDef').value = '';
+      buildAlphaBar();
+      renderCustomList();
+      renderTerms();
+    }
+
+    function removeCustomTerm(idx) {
+      const list = getCustomEntries();
+      list.splice(idx, 1);
+      saveCustomEntries(list);
+      buildAlphaBar();
+      renderCustomList();
+      renderTerms();
+    }
+
+    buildAlphaBar();
+    renderCustomList();
+    renderTerms();
+  </script>
+</body>
+</html>

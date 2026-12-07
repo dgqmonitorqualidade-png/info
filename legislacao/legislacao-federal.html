@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legislação Federal — Anotações de Consulta Rápida</title>
+  <link rel="stylesheet" href="legislacao-notes.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 02 • Consulta Rápida</span>
+        <h1>Legislação Federal</h1>
+        <p class="subtitle">Base hierárquica das leis, decretos e normas federais aplicadas à indústria de alimentos.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="https://www4.planalto.gov.br/legislacao/" target="_blank" rel="noopener noreferrer">
+          Abrir Portal da Legislação (Planalto) ↗
+        </a>
+        <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> Toda norma interna da fábrica (PAC, POP, PPHO) existe para cumprir uma obrigação federal. Entender a hierarquia ajuda a saber o que é lei obrigatória e o que é diretriz complementar durante auditorias.
+    </div>
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Hierarquia Normativa</h2>
+          <ul><li><strong>Leis Ordinárias (ex: Lei 1.283/1950 e Lei 7.889/1989):</strong> Criam a obrigatoriedade da inspeção industrial e sanitária dos produtos de origem animal e definem penalidades.</li><li><strong>Decretos Presidenciais (ex: Decreto 9.013/2017):</strong> Regulamentam as leis com detalhes técnicos (RIISPOA).</li><li><strong>Portarias e Instruções Normativas (INs):</strong> Editadas pelo MAPA/SDA ou ANVISA para detalhar parâmetros específicos (temperaturas, análises, rotulagem).</li></ul>
+        </div>
+        
+        <div class="card">
+          <h2>O que o Monitor precisa saber</h2>
+          <ul><li><strong>Responsabilidade Legal:</strong> O estabelecimento responde pela inocuidade e qualidade; os registros do monitor são a prova legal de cumprimento.</li><li><strong>Rastreabilidade:</strong> Capacidade de ligar lote de matéria-prima, turno, linha de produção e produto acabado.</li><li><strong>Segurança dos Registros:</strong> Planilhas não podem ter rasuras, uso de corretivo ou preenchimento antecipado (fraude documental).</li></ul>
+        </div>
+        
+    </div>
+
+    <table class="param-table">
+      <thead>
+        <tr><th>Norma Base</th><th>Assunto Principal</th><th>Impacto no CQ</th></tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>Lei nº 1.283/1950</strong></td>
+          <td><span class="tag-limit">Obrigatoriedade da inspeção</span></td>
+          <td>Proíbe trânsito/venda sem inspeção oficial</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Lei nº 7.889/1989</strong></td>
+          <td><span class="tag-limit">Sanções e penalidades</span></td>
+          <td>Apreensão, inutilização, multa e interdição</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Decreto nº 9.013/2017</strong></td>
+          <td><span class="tag-limit">RIISPOA completo</span></td>
+          <td>Regras gerais de abate, higiene e PACs</td>
+        </tr>
+        
+      </tbody>
+    </table>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações de Campo / Planta (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea 
+        id="userNotes" 
+        class="field-notes" 
+        placeholder="Anote aqui dúvidas sobre leis federais, número de portarias cobradas na sua planta ou observações de integração..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação entre normas">
+      <a href="legislacao-federal.html" class="active">Federal</a><a href="legislacao-estadual.html" class="">Estadual PR</a><a href="mapa-inspecao.html" class="">MAPA / SIF</a><a href="riispoa.html" class="">RIISPOA</a><a href="normas-sanitarias.html" class="">Sanitárias & Água</a><a href="bem-estar-animal.html" class="">Bem-Estar Animal</a><a href="regulamentos-tecnicos.html" class="">Portaria 210 / RTIQs</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_leg_federal';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    // Carregar anotações salvas
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    // Salvar automaticamente ao digitar
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 05 • Epidemiologia e Transmissão — Biologia e Ciência das Aves</title>
+  <link rel="stylesheet" href="biologia-notes.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 05 • Biologia e Ciência das Aves</span>
+        <h1>Epidemiologia e Transmissão</h1>
+        <p class="subtitle">Dinâmica de transmissão vertical e horizontal, biosseguridade de granja e prevenção de contaminação cruzada no abate.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> Um único lote positivo para patógenos (como <em>Salmonella</em> spp.) pode contaminar dezenas de lotes subsequentes se os tanques de escaldagem, dedos da depenadeira, pinças da evisceradora ou água do chiller não mantiverem renovação e cloração adequadas.
+    </div>
+
+    <section class="figure-card" aria-label="Diagrama 07 • Rotas de Transmissão (Campo → Transporte → Planta Industrial)">
+      <div class="figure-header">
+        <span class="figure-title">Diagrama 07 • Rotas de Transmissão (Campo → Transporte → Planta Industrial)</span>
+        <span class="figure-tag">Epidemiologia & Biosseguridade</span>
+      </div>
+      <div class="svg-wrapper">
+        <svg viewBox="0 0 820 250" width="820" height="250" xmlns="http://www.w3.org/2000/svg">
+      <rect width="820" height="250" rx="8" fill="#0b1220"/>
+      <text x="410" y="25" fill="#38bdf8" font-size="14" font-weight="bold" text-anchor="middle">CADEIA EPIDEMIOLÓGICA E BARREIRAS DE TRANSMISSÃO NA AVICULTURA</text>
+
+      <!-- Transmissão Vertical vs Horizontal -->
+      <rect x="40" y="48" width="230" height="175" rx="8" fill="#1e293b" stroke="#c084fc"/>
+      <text x="155" y="70" fill="#c084fc" font-size="12" font-weight="bold" text-anchor="middle">Transmissão Vertical (Campo)</text>
+      <text x="52" y="95" fill="#e2e8f0" font-size="11">Matrizes → Ovo embrionado → Pintinho</text>
+      <text x="52" y="118" fill="#cbd5e1" font-size="10">• Ex.: Salmonella Enteritidis,</text>
+      <text x="60" y="133" fill="#cbd5e1" font-size="10">S. Pullorum, S. Gallinarum,</text>
+      <text x="60" y="148" fill="#cbd5e1" font-size="10">Mycoplasma gallisepticum.</text>
+      <text x="52" y="175" fill="#34d399" font-size="10" font-weight="bold">Controle: PNSA (MAPA), vacinação,</text>
+      <text x="52" y="190" fill="#34d399" font-size="10" font-weight="bold">Boletim Sanitário e GTA na recepção.</text>
+
+      <!-- Seta -->
+      <line x1="275" y1="135" x2="305" y2="135" stroke="#38bdf8" stroke-width="3"/>
+      <polygon points="305,130 315,135 305,140" fill="#38bdf8"/>
+
+      <rect x="318" y="48" width="230" height="175" rx="8" fill="#1e293b" stroke="#fbbf24"/>
+      <text x="433" y="70" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">Transmissão Horizontal (Lote)</text>
+      <text x="330" y="95" fill="#e2e8f0" font-size="11">Ave infectada ↔ Cama, água, ração,</text>
+      <text x="330" y="110" fill="#e2e8f0" font-size="11">gaiolas de transporte e vetores.</text>
+      <text x="330" y="133" fill="#cbd5e1" font-size="10">• Estresse de apanha/transporte</text>
+      <text x="338" y="148" fill="#cbd5e1" font-size="10">aumenta excreção fecal de</text>
+      <text x="338" y="163" fill="#cbd5e1" font-size="10">Salmonella e Campylobacter.</text>
+      <text x="330" y="190" fill="#fbbf24" font-size="10" font-weight="bold">Controle: Jejum 8–12h e lavagem</text>
+      <text x="330" y="205" fill="#fbbf24" font-size="10" font-weight="bold">sanitária das gaiolas (pH).</text>
+
+      <!-- Seta -->
+      <line x1="553" y1="135" x2="583" y2="135" stroke="#38bdf8" stroke-width="3"/>
+      <polygon points="583,130 593,135 583,140" fill="#38bdf8"/>
+
+      <rect x="596" y="48" width="190" height="175" rx="8" fill="#1e293b" stroke="#f87171"/>
+      <text x="691" y="70" fill="#f87171" font-size="12" font-weight="bold" text-anchor="middle">Contaminação Cruzada</text>
+      <text x="608" y="95" fill="#e2e8f0" font-size="11">Lote positivo → Linha → Lote sadio</text>
+      <text x="608" y="118" fill="#cbd5e1" font-size="10">• Veículos: escaldagem,</text>
+      <text x="616" y="133" fill="#cbd5e1" font-size="10">dedos depenadeira, pinças</text>
+      <text x="616" y="148" fill="#cbd5e1" font-size="10">evisceradora e água chiller.</text>
+      <text x="608" y="175" fill="#38bdf8" font-size="10" font-weight="bold">Barreiras: Abate separado</text>
+      <text x="608" y="190" fill="#38bdf8" font-size="10" font-weight="bold">(lote positivo no fim),</text>
+      <text x="608" y="205" fill="#38bdf8" font-size="10" font-weight="bold">cloro e autolavagens.</text>
+    </svg>
+      </div>
+      <p class="figure-caption">Fluxo epidemiológico dos agentes infecciosos desde as matrizes e ambiente de aviário até os pontos críticos de disseminação cruzada no frigorífico.</p>
+    </section>
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Mecanismos de Transmissão no Campo e Transporte</h2>
+          <ul><li><strong>Transmissão Vertical:</strong> Passagem do agente da matriz para o ovo embrionado (ex.: <em>Salmonella</em> Enteritidis via ovário/oviduto, micoplasmas). Controlada no Programa Nacional de Sanidade Avícola (PNSA).</li><li><strong>Transmissão Horizontal:</strong> Disseminação dentro do galpão por cama reutilizada, água não clorada, ração, roedores e cascudinhos.</li><li><strong>Efeito Amplificador do Transporte:</strong> O estresse da apanha e confinamento nas caixas reduz a imunidade local intestinal e aumenta a excreção fecal, contaminando penas e pele das aves vizinhas.</li></ul>
+        </div>
+        <div class="card">
+          <h2>Epidemiologia Intra-Planta (Contaminação Cruzada)</h2>
+          <ul><li><strong>Escaldagem e Depenagem:</strong> Primeira grande troca microbiana entre aves. A renovação de água (≥ 8 m³/turno/tanque) e o fluxo em contracorrente reduzem a carga orgânica.</li><li><strong>Evisceração Mecânica:</strong> Pinças e lâminas que tocam uma víscera rompida transferem bactérias para as próximas carcaças se o lavador de pinças e autolavagens estiverem desligados.</li><li><strong>Abate Segregado (Lotes Positivos):</strong> Lotes com histórico sanitário positivo para patógenos específicos são programados para o final do turno, seguidos de higienização completa.</li></ul>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Elo Epidemiológico</th><th>Fator de Risco</th><th>Barreira Preventiva / Monitoramento</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Origem (Granja)</strong></td><td><span class="tag-bio">Lote portador assintomático de Salmonella</span></td><td>Conferência de Boletim Sanitário e GTA na recepção</td></tr><tr><td><strong>Transporte (Gaiolas)</strong></td><td><span class="tag-bio">Resíduos fecais secos nas caixas de transporte</span></td><td>Lavagem/desinfecção e controle de pH das gaiolas</td></tr><tr><td><strong>Linha de Evisceração</strong></td><td><span class="tag-bio">Contato equipamento → carcaça</span></td><td>Lavador de pinças ligado + autolavagens (PAC 06/001)</td></tr><tr><td><strong>Pré-Resfriamento</strong></td><td><span class="tag-bio">Acúmulo de matéria orgânica no chiller</span></td><td>Renovação contínua (Elipse E3) + Cloro livre (PAC 02/001)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações Científicas & de Campo — Epidemiologia e Transmissão (Salvo automaticamente)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="userNotes"
+        class="field-notes"
+        placeholder="Anote aqui o fluxo de aviso quando há lote com status sanitário diferenciado programado no turno..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 05">
+      <a href="zoologia-classificacao.html" class="">1. Zoologia</a><a href="anatomia.html" class="">2. Anatomia</a><a href="fisiologia.html" class="">3. Fisiologia</a><a href="microbiologia.html" class="">4. Microbiologia</a><a href="parasitologia.html" class="">5. Parasitologia</a><a href="patologia.html" class="">6. Patologia</a><a href="epidemiologia.html" class="active">7. Epidemiologia</a><a href="bem-estar-animal.html" class="">8. Bem-Estar</a><a href="genetica-producao.html" class="">9. Genética</a><a href="estatistica-biologica.html" class="">10. Estatística</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_bio_epidemiologia';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bem-Estar Animal (Portaria 365/2021) — Anotações de Consulta Rápida</title>
+  <link rel="stylesheet" href="legislacao-notes.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 02 • Consulta Rápida</span>
+        <h1>Bem-Estar Animal (Portaria 365/2021)</h1>
+        <p class="subtitle">Manejo pré-abate, recepção, pendura, insensibilização e sangria humanitária.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="https://www.gov.br/agricultura/pt-br/assuntos/producao-animal/boas-praticas-de-producao/bem-estar-animal" target="_blank" rel="noopener noreferrer">
+          Abrir Portal Bem-Estar Animal (MAPA) ↗
+        </a>
+        <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> O bem-estar animal é auditado com rigor extremo pelo SIF e por clientes internacionais. Falhas na insensibilização ou sangria geram não conformidades graves e perda de qualidade da carne (hematomas, PSE).
+    </div>
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Recepção e Pendura</h2>
+          <ul><li><strong>Galpão de Espera:</strong> Ventilação e nebulização adequadas para evitar estresse térmico (ofegação excessiva).</li><li><strong>Densidade nas Caixas:</strong> Aves devem ter espaço suficiente; verificar mortalidade na chegada (DOA - Dead on Arrival).</li><li><strong>Pendura:</strong> Luz azulada/baixa luminosidade para acalmar as aves, uso de suporte de peito e tempo máximo pendurada antes da insensibilização.</li></ul>
+        </div>
+        
+        <div class="card">
+          <h2>Insensibilização e Sangria</h2>
+          <ul><li><strong>Eletronarcose (Cuba de Água):</strong> Cabeça da ave totalmente imersa; monitoramento contínuo de amperagem, voltagem e frequência.</li><li><strong>Sinais de Inconsciência:</strong> Ausência de reflexo corneal/palpebral, pescoço relaxado, ausência de batimento rítmico de asas.</li><li><strong>Sangria:</strong> Corte correto dos vasos sanguíneos e tempo máximo entre insensibilização e sangria (até 12 segundos) para evitar retorno da consciência.</li></ul>
+        </div>
+        
+    </div>
+
+    <table class="param-table">
+      <thead>
+        <tr><th>Etapa Crítica</th><th>Parâmetro / Limite (Portaria 365/2021)</th><th>O que observar</th></tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>Tempo Pendura -> Cuba</strong></td>
+          <td><span class="tag-limit">Máximo 60 segundos</span></td>
+          <td>Aves não podem ficar penduradas paradas</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Insensibilização -> Sangria</strong></td>
+          <td><span class="tag-limit">Máximo 12 segundos</span></td>
+          <td>Sangria manual de backup obrigatória</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Tempo Mínimo de Sangria</strong></td>
+          <td><span class="tag-limit">Mínimo 3 minutos</span></td>
+          <td>Ave deve estar morta antes da escaldagem</td>
+        </tr>
+        
+      </tbody>
+    </table>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações de Campo / Planta (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea 
+        id="userNotes" 
+        class="field-notes" 
+        placeholder="Anote aqui os parâmetros elétricos da cuba de insensibilização da planta (Frequência Hz, Corrente mA)..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação entre normas">
+      <a href="legislacao-federal.html" class="">Federal</a><a href="legislacao-estadual.html" class="">Estadual PR</a><a href="mapa-inspecao.html" class="">MAPA / SIF</a><a href="riispoa.html" class="">RIISPOA</a><a href="normas-sanitarias.html" class="">Sanitárias & Água</a><a href="bem-estar-animal.html" class="active">Bem-Estar Animal</a><a href="regulamentos-tecnicos.html" class="">Portaria 210 / RTIQs</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_leg_bea';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    // Carregar anotações salvas
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    // Salvar automaticamente ao digitar
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

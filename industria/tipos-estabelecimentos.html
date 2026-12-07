@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 04 • Tipos de Estabelecimentos — Consulta Rápida CQ</title>
+  <link rel="stylesheet" href="industria-notes.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 04 • Abatedouros e Indústria Frigorífica</span>
+        <h1>Tipos de Estabelecimentos</h1>
+        <p class="subtitle">Classificação legal dos estabelecimentos de carnes e derivados (RIISPOA) e esferas de inspeção (SIF, SIE, SIM).</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> O enquadramento do estabelecimento define quais operações são permitidas (abate, desossa, industrialização, estocagem) e qual órgão fiscalizador emite o carimbo oficial e audita os Programas de Autocontrole.
+    </div>
+
+    
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Classificação pelo RIISPOA (Decreto 9.013/2017)</h2>
+          <ul><li><strong>Abatedouro Frigorífico:</strong> Estabelecimento destinado ao abate dos animais produtores de carne, à recepção, à manipulação, ao acondicionamento, à rotulagem, à armazenagem e à expedição dos produtos oriundos do abate, dotado de instalações de frio industrial (podendo realizar ou não industrialização).</li><li><strong>Unidade de Beneficiamento de Carne e Produtos Cárneos:</strong> Recebe, manipula, beneficia, transforma, fraciona, conserva, acondiciona, rotula e expede carnes e produtos cárneos (não realiza abate).</li><li><strong>Entreposto de Produtos de Origem Animal:</strong> Destinado exclusivamente à recepção, armazenagem e expedição de produtos já embalados e inspecionados (câmaras frias/centros de distribuição).</li></ul>
+        </div>
+        <div class="card">
+          <h2>Esferas de Inspeção e Comércio</h2>
+          <ul><li><strong>SIF (Serviço de Inspeção Federal — MAPA):</strong> Habilita o comércio nacional (interestadual) e internacional (exportação para mercados habilitados).</li><li><strong>SIE (Serviço de Inspeção Estadual — ex: ADAPAR/PR):</strong> Habilita o comércio dentro dos limites do respectivo Estado.</li><li><strong>SIM (Serviço de Inspeção Municipal):</strong> Habilita o comércio apenas dentro do município (salvo adesão ao SISBI-POA).</li></ul>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Categoria / Sigla</th><th>Escopo Operacional</th><th>Abrangência Comercial</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Abatedouro Frigorífico (SIF)</strong></td><td><span class="tag-limit">Abate, evisceração, resfriamento, cortes, CMS, congelamento e expedição</span></td><td>Todo o Brasil + Exportação</td></tr><tr><td><strong>Unidade de Beneficiamento</strong></td><td><span class="tag-limit">Desossa, cortes, embutidos, temperados e CMS (sem linha de abate)</span></td><td>Conforme registro (SIF/SIE/SIM)</td></tr><tr><td><strong>SISBI-POA</strong></td><td><span class="tag-limit">Equivalência de serviços estaduais/municipais ao sistema federal</span></td><td>Comércio interestadual no Brasil</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações de Campo — Tipos de Estabelecimentos (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="userNotes"
+        class="field-notes"
+        placeholder="Anote aqui o número do SIF da planta, países/mercados habilitados para exportação e particularidades de certificação..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 04">
+      <a href="tipos-estabelecimentos.html" class="active">1. Estabelecimentos</a><a href="estrutura-fisica-instalacoes.html" class="">2. Estrutura Física</a><a href="fluxogramas-industriais.html" class="">3. Fluxogramas</a><a href="equipamentos-maquinarios.html" class="">4. Equipamentos</a><a href="setores-produtivos.html" class="">5. Setores</a><a href="funcionamento-linhas.html" class="">6. Linhas</a><a href="fluxo-pessoas-produtos.html" class="">7. Fluxo Pessoas/Prod.</a><a href="pontos-controle.html" class="">8. Pontos de Controle</a><a href="riscos-operacionais.html" class="">9. Riscos Operacionais</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_ind_tipos_estab';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

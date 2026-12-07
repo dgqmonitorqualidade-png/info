@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RIISPOA (Decreto nº 9.013/2017) — Anotações de Consulta Rápida</title>
+  <link rel="stylesheet" href="legislacao-notes.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 02 • Consulta Rápida</span>
+        <h1>RIISPOA (Decreto nº 9.013/2017)</h1>
+        <p class="subtitle">Regulamento da Inspeção Industrial e Sanitária de Produtos de Origem Animal.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/d9013.htm" target="_blank" rel="noopener noreferrer">
+          Abrir Texto Integral Decreto 9.013/2017 ↗
+        </a>
+        <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> É o regulamento central do trabalho no frigorífico. Define o que caracteriza contaminação, fraude econômica, critérios de higiene pessoal/instalações e regras de conservação pelo frio.
+    </div>
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Higiene e Conduta na Produção</h2>
+          <ul><li><strong>Uniformes e EPIs:</strong> Limpos, completos, sem bolsos acima da cintura, touca cobrindo todo o cabelo, proibição de adornos (anéis, relógios, brincos, unhas pintadas).</li><li><strong>Barreiras Sanitárias:</strong> Lavagem e sanitização obrigatória das mãos e higienização de botas antes de entrar nas áreas limpas.</li><li><strong>Fluxo Cruzado:</strong> Proibição de cruzamento entre área suja (recepção/escaldagem) e área limpa (evisceração/cortes/embalagem).</li></ul>
+        </div>
+        
+        <div class="card">
+          <h2>Julgamento e Destinação</h2>
+          <ul><li><strong>Contaminação Gastrointestinal/Biliar:</strong> Carcaças contaminadas devem ser desviadas para refile (remoção da área atingida) ou condenação conforme extensão.</li><li><strong>Queda no Piso:</strong> Produto que cai no chão deve ser imediatamente segregado e submetido a procedimento específico de higienização/refile ou descarte.</li><li><strong>Cadeia do Frio:</strong> Manutenção rigorosa das temperaturas de resfriamento e congelamento.</li></ul>
+        </div>
+        
+    </div>
+
+    <table class="param-table">
+      <thead>
+        <tr><th>Categoria de Produto</th><th>Temperatura Legal (RIISPOA)</th><th>Observação Prática</th></tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>Carne de Aves Resfriada</strong></td>
+          <td><span class="tag-limit">Máximo 4 °C (ou conforme RTIQ)</span></td>
+          <td>Verificar centro térmico do produto</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Carne de Aves Congelada</strong></td>
+          <td><span class="tag-limit">Máximo -12 °C (ou -18 °C exportação)</span></td>
+          <td>Câmaras de estocagem monitoradas</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Esterilizadores de Facas</strong></td>
+          <td><span class="tag-limit">Mínimo 82,2 °C (ou produto aprovado)</span></td>
+          <td>Conferir termômetro do esterilizador</td>
+        </tr>
+        
+      </tbody>
+    </table>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações de Campo / Planta (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea 
+        id="userNotes" 
+        class="field-notes" 
+        placeholder="Anote aqui artigos importantes do RIISPOA ou regras específicas de julgamento na sua linha..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação entre normas">
+      <a href="legislacao-federal.html" class="">Federal</a><a href="legislacao-estadual.html" class="">Estadual PR</a><a href="mapa-inspecao.html" class="">MAPA / SIF</a><a href="riispoa.html" class="active">RIISPOA</a><a href="normas-sanitarias.html" class="">Sanitárias & Água</a><a href="bem-estar-animal.html" class="">Bem-Estar Animal</a><a href="regulamentos-tecnicos.html" class="">Portaria 210 / RTIQs</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_leg_riispoa';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    // Carregar anotações salvas
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    // Salvar automaticamente ao digitar
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

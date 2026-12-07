@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 04 • Fluxogramas Industriais — Consulta Rápida CQ</title>
+  <link rel="stylesheet" href="industria-notes.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 04 • Abatedouros e Indústria Frigorífica</span>
+        <h1>Fluxogramas Industriais</h1>
+        <p class="subtitle">Sequência cronológica do abate de aves — da plataforma de recepção à expedição refrigerada/congelada.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> Cada etapa do fluxograma altera o risco microbiológico e físico da carcaça. Conhecer a sequência exata permite localizar onde surgiu um desvio (ex.: pena residual vem da escaldagem/depenagem; contaminação biliar ou gastrointestinal ocorre na evisceração).
+    </div>
+
+    <div class="flow-strip" aria-label="Fluxograma resumido"><div class="flow-step dirty">1. Recepção & Pendura</div><span class="flow-arrow">→</span><div class="flow-step dirty">2. Insensibilização & Sangria</div><span class="flow-arrow">→</span><div class="flow-step dirty">3. Escaldagem & Depenagem</div><span class="flow-arrow">→</span><div class="flow-step dirty">4. Transpasse (Área Suja → Limpa)</div><span class="flow-arrow">→</span><div class="flow-step clean">5. Evisceração & Inspeção (DIF/PCC)</div><span class="flow-arrow">→</span><div class="flow-step cold">6. Pré-Chiller & Chiller</div><span class="flow-arrow">→</span><div class="flow-step cold">7. Cortes / Inteiro / CMS / Miúdos</div><span class="flow-arrow">→</span><div class="flow-step cold">8. Embalagem, Túnel & Expedição</div></div>
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Zona Suja / Pré-Evisceração (Etapas 1 a 4)</h2>
+          <ul><li><strong>Recepção e Pendura:</strong> Descarregamento das caixas, descanso em galpão climatizado, pendura na nórea sob luz azulada (tempo máx. 60 s até cuba).</li><li><strong>Insensibilização e Sangria:</strong> Eletronarcose em cuba de água, corte dos vasos em até 12 s e sangria mínima de 3 min (autolavagem do disco de corte).</li><li><strong>Escaldagem, Depenagem e Transpasse:</strong> Imersão em água quente (52–60 °C conforme perfil), depenadeiras mecânicas, corte de pés, arrancador de cabeças e transferência para a nórea de evisceração.</li></ul>
+        </div>
+        <div class="card">
+          <h2>Zona Limpa e Frio (Etapas 5 a 8)</h2>
+          <ul><li><strong>Evisceração e Inspeção:</strong> Extração de cloaca, abertura abdominal, evisceradora, inspeção post mortem (SIF/DIF), extração de pescoço/papo/traqueia, revisão biliar, chuveiros de alta pressão (PCC 1B) e lavagem final.</li><li><strong>Pré-resfriamento (Chillers):</strong> Redução térmica da carcaça em contracorrente (Pré-chiller ≤ 16 °C; Chiller ≤ 4 °C; saída carcaça ≤ 7 °C ou 4 °C).</li><li><strong>Industrialização e Frio:</strong> Sala de cortes (≤ 12 °C), CMS, embalagem primária/secundária, túnel de congelamento (-35 °C) e câmaras de estocagem (≤ -12 °C / -18 °C).</li></ul>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Marco do Fluxo</th><th>Ponto de Transição Crítico</th><th>Controle Associado</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Pendura → Sangria</strong></td><td><span class="tag-limit">Bem-estar animal e morte cerebral antes da escaldagem</span></td><td>Portaria 365/2021 (12 s / 3 min)</td></tr><tr><td><strong>Depenagem → Transpasse</strong></td><td><span class="tag-limit">Separação física entre zona suja e zona limpa</span></td><td>PAC 06/001 (Transpasse ≥ 98%)</td></tr><tr><td><strong>Evisceração → Chiller</strong></td><td><span class="tag-limit">Remoção de contaminações (PCC 1B / PCC 3B) antes do resfriamento</span></td><td>PAC 09/002, 09/004 e 06/005</td></tr><tr><td><strong>Saída Chiller → Embalagem</strong></td><td><span class="tag-limit">Controle de temperatura e absorção de água (Drip Test)</span></td><td>Portaria 210/98 e PAC 11/001</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações de Campo — Fluxogramas Industriais (Salvo automaticamente no navegador)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="userNotes"
+        class="field-notes"
+        placeholder="Anote aqui particularidades do fluxograma da Coroaves (ex.: linhas de frango inteiro vs. cortes, destino de miúdos e CMS)..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 04">
+      <a href="tipos-estabelecimentos.html" class="">1. Estabelecimentos</a><a href="estrutura-fisica-instalacoes.html" class="">2. Estrutura Física</a><a href="fluxogramas-industriais.html" class="active">3. Fluxogramas</a><a href="equipamentos-maquinarios.html" class="">4. Equipamentos</a><a href="setores-produtivos.html" class="">5. Setores</a><a href="funcionamento-linhas.html" class="">6. Linhas</a><a href="fluxo-pessoas-produtos.html" class="">7. Fluxo Pessoas/Prod.</a><a href="pontos-controle.html" class="">8. Pontos de Controle</a><a href="riscos-operacionais.html" class="">9. Riscos Operacionais</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_ind_fluxogramas';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

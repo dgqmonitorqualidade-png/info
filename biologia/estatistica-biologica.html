@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 05 • Estatística Biológica e Amostragem — Biologia e Ciência das Aves</title>
+  <link rel="stylesheet" href="biologia-notes.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Módulo 05 • Biologia e Ciência das Aves</span>
+        <h1>Estatística Biológica e Amostragem</h1>
+        <p class="subtitle">Cálculo de percentuais, amostragem por tempo e por lote, tendência central, dispersão e cartas de controle (CEP).</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn" href="../index.html">← Início</a>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <strong>Por que importa na rotina:</strong> Você realiza amostragens o turno inteiro: 2 minutos na evisceração, 100 unidades em miúdos/pés/penas, 50 peças em cortes e 20 caixas na embalagem. Entender representatividade amostral e tendência estatística evita erros de cálculo no EasyPAC e antecipa desvios antes que ultrapassem o limite crítico.
+    </div>
+
+    <section class="figure-card" aria-label="Diagrama 10 • Carta de Controle Estatístico (CEP) e Planos de Amostragem">
+      <div class="figure-header">
+        <span class="figure-title">Diagrama 10 • Carta de Controle Estatístico (CEP) e Planos de Amostragem</span>
+        <span class="figure-tag">Bioestatística & CEP</span>
+      </div>
+      <div class="svg-wrapper">
+        <svg viewBox="0 0 820 260" width="820" height="260" xmlns="http://www.w3.org/2000/svg">
+      <rect width="820" height="260" rx="8" fill="#0b1220"/>
+      <text x="410" y="25" fill="#38bdf8" font-size="14" font-weight="bold" text-anchor="middle">CONTROLE ESTATÍSTICO DE PROCESSO (CEP) E AMOSTRAGEM NA LINHA</text>
+
+      <!-- Carta de Controle -->
+      <rect x="40" y="45" width="440" height="190" rx="8" fill="#1e293b" stroke="#334155"/>
+      <text x="260" y="66" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">Carta de Controle Horário (Ex.: Revisão Biliar / Drip Test)</text>
+
+      <!-- LSC -->
+      <line x1="65" y1="88" x2="455" y2="88" stroke="#f87171" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="70" y="83" fill="#f87171" font-size="10" font-weight="bold">LSC — Limite Superior Crítico (Ex.: 5% Biliar / 8% Drip)</text>
+
+      <!-- Limite Alerta -->
+      <line x1="65" y1="120" x2="455" y2="120" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3,3"/>
+      <text x="70" y="115" fill="#fbbf24" font-size="10">Limite de Alerta Interno (Ação Preventiva)</text>
+
+      <!-- Média -->
+      <line x1="65" y1="162" x2="455" y2="162" stroke="#34d399" stroke-width="2"/>
+      <text x="70" y="157" fill="#34d399" font-size="10">Média do Processo (X̄)</text>
+
+      <!-- Pontos -->
+      <polyline points="85,175 135,155 185,168 235,148 285,112 335,80 385,145 435,165" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+      <circle cx="85" cy="175" r="4" fill="#38bdf8"/>
+      <circle cx="135" cy="155" r="4" fill="#38bdf8"/>
+      <circle cx="185" cy="168" r="4" fill="#38bdf8"/>
+      <circle cx="235" cy="148" r="4" fill="#38bdf8"/>
+      <circle cx="285" cy="112" r="5" fill="#fbbf24"/>
+      <circle cx="335" cy="80" r="6" fill="#f87171"/>
+      <text x="335" y="71" fill="#f87171" font-size="9" font-weight="bold" text-anchor="middle">Desvio! (Ação Corretiva)</text>
+      <circle cx="385" cy="145" r="4" fill="#34d399"/>
+      <circle cx="435" cy="165" r="4" fill="#34d399"/>
+
+      <!-- Planos de Amostragem -->
+      <rect x="500" y="45" width="280" height="190" rx="8" fill="#1e293b" stroke="#334155"/>
+      <text x="640" y="66" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">Amostragens Práticas no PAC 06</text>
+      <text x="515" y="92" fill="#e2e8f0" font-size="11">• <tspan fill="#34d399" font-weight="bold">Por Tempo (2 min):</tspan> Depenagem,</text>
+      <text x="525" y="107" fill="#cbd5e1" font-size="10">transpasse, cloaca, abertura, evisc.</text>
+      <text x="525" y="121" fill="#cbd5e1" font-size="10">(% = [Nª não conf. / Total 2 min] × 100).</text>
+      <text x="515" y="144" fill="#e2e8f0" font-size="11">• <tspan fill="#38bdf8" font-weight="bold">Por Lote Fixo (n = 100):</tspan> Miúdos</text>
+      <text x="525" y="159" fill="#cbd5e1" font-size="10">(moela, coração, fígado), pés, penas</text>
+      <text x="525" y="173" fill="#cbd5e1" font-size="10">(25×4 famílias) e dorsos.</text>
+      <text x="515" y="196" fill="#e2e8f0" font-size="11">• <tspan fill="#c084fc" font-weight="bold">Amostra n = 50 / n = 20:</tspan> Cortes</text>
+      <text x="525" y="211" fill="#cbd5e1" font-size="10">(50/família), filés (50) e caixas (20).</text>
+    </svg>
+      </div>
+      <p class="figure-caption">Monitoramento horário em carta de controle (Média, Limite de Alerta e Limite Superior Crítico) e resumo dos planos de amostragem do PAC 06.</p>
+    </section>
+
+    <div class="grid">
+      
+        <div class="card">
+          <h2>Planos de Amostragem Aplicados na Planta</h2>
+          <ul><li><strong>Amostragem por Intervalo de Tempo (2 minutos):</strong> Usada em depenagem, transpasse, cloaca, abertura, evisceração e biliar. O tamanho da amostra (<em>n</em>) depende da velocidade da nórea (ex.: a 12.000 aves/h = 200 aves/min → em 2 min avalia-se <em>n</em> = 400 aves).</li><li><strong>Amostragem por Tamanho Fixo (n = 100, 50 ou 20):</strong> Coleta sistemática aleatória ao longo do fluxo (ex.: 100 pés, 100 moelas, 100 peças sendo 25 peito + 25 perna + 25 asa + 25 inteiro; 50 filés; 20 caixas).</li><li><strong>Cálculo de Eficiência vs. Não Conformidade:</strong> Se 392 de 400 carcaças estão conformes, Eficiência = (392 / 400) × 100 = <strong>98,0%</strong> e Desvio = <strong>2,0%</strong>.</li></ul>
+        </div>
+        <div class="card">
+          <h2>Controle Estatístico de Processo (CEP) e Tendências</h2>
+          <ul><li><strong>Média (X̄) e Dispersão (Desvio-Padrão / Amplitude):</strong> Avaliam o comportamento central do turno e a estabilidade do equipamento ao longo das 9 rodadas horárias.</li><li><strong>Limite de Alerta vs. Limite Crítico:</strong> O Limite de Alerta (ex.: 3,5% na revisão biliar) dispara ajuste preventivo antes de atingir o Limite Crítico legal/interno (5,0%).</li><li><strong>Regra de Tendência (Run Rule):</strong> Mesmo abaixo do limite crítico, 3 ou mais medições horárias consecutivas em ascensão (ex.: 1,5% → 2,8% → 4,1%) indicam desgaste mecânico progressivo e exigem intervenção imediata.</li></ul>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Tipo de Amostragem (PAC 06)</th><th>Tamanho da Amostra (n)</th><th>Fórmula de Cálculo</th><th>Exemplos na Rotina</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Amostragem Temporal (2 min)</strong></td><td><span class="tag-bio">n = (Aves/hora ÷ 60) × 2</span></td><td>% Eficiência = [(n − falhas) ÷ n] × 100</td><td>Depenagem (≥95%), Transpasse (≥98%), Cloaca (≥90%)</td></tr><tr><td><strong>Amostragem Centesimal</strong></td><td><span class="tag-bio">n = 100 unidades</span></td><td>Nº de desvios = % direta</td><td>Moela, Coração, Fígado, Pés, Penas (25×4), Dorso</td></tr><tr><td><strong>Amostragem Cortes / Filés</strong></td><td><span class="tag-bio">n = 50 peças por família</span></td><td>% Desvio = (Nº desvios ÷ 50) × 100</td><td>Contusões/Fraturas (7.5.3) e Miopatias (7.5.4)</td></tr><tr><td><strong>Teste de Absorção (Drip Test)</strong></td><td><span class="tag-bio">n carcaças pesadas pré/pós</span></td><td>% Absorção = [(P_final − P_inicial) ÷ P_inicial] × 100</td><td>PAC 11/001 (Limite legal ≤ 8,0%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2>Minhas Anotações Científicas & de Campo — Estatística Biológica e Amostragem (Salvo automaticamente)</h2>
+        <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
+      </div>
+      <textarea
+        id="userNotes"
+        class="field-notes"
+        placeholder="Anote aqui fórmulas rápidas, tabelas de conversão de 2 minutos conforme velocidade da nórea ou dicas de cálculo..."></textarea>
+    </section>
+
+    <nav class="nav-footer" aria-label="Navegação do Módulo 05">
+      <a href="zoologia-classificacao.html" class="">1. Zoologia</a><a href="anatomia.html" class="">2. Anatomia</a><a href="fisiologia.html" class="">3. Fisiologia</a><a href="microbiologia.html" class="">4. Microbiologia</a><a href="parasitologia.html" class="">5. Parasitologia</a><a href="patologia.html" class="">6. Patologia</a><a href="epidemiologia.html" class="">7. Epidemiologia</a><a href="bem-estar-animal.html" class="">8. Bem-Estar</a><a href="genetica-producao.html" class="">9. Genética</a><a href="estatistica-biologica.html" class="active">10. Estatística</a>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cq_notes_bio_estatistica';
+    const textarea = document.getElementById('userNotes');
+    const status = document.getElementById('saveStatus');
+    let timeoutId;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      textarea.value = saved;
+    }
+
+    textarea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, textarea.value);
+      status.classList.add('visible');
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        status.classList.remove('visible');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

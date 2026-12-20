@@ -3,16 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Módulo 03 • PAC 13 — Prevenção à Fraude Econômica e Adulteração — Programas de Autocontrole</title>
+  <title>PAC 11 — Controle de Formulação de Produtos e Combate à Fraude (Rev. 21) • SIF 2137</title>
   <link rel="stylesheet" href="pacs-notes.css" />
+  <style>
+    .toc-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
+    .toc-bar a { font-size: 0.85rem; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.15); text-decoration: none; }
+    .section-block { margin: 26px 0; padding: 20px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); }
+    .section-block h2 { margin-top: 0; border-bottom: 1px solid rgba(255,255,255,.12); padding-bottom: 8px; }
+    .formula-box { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; padding: 12px 14px; border-radius: 8px; background: rgba(0,0,0,.22); margin: 10px 0; overflow-x: auto; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+    .calc-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; }
+    .calc-grid input, .calc-grid select { padding: 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.25); color: inherit; }
+    .calc-result { margin-top: 12px; padding: 12px; border-radius: 8px; background: rgba(0,0,0,.25); font-weight: 600; }
+    .mini-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .callout-warn { border-left: 4px solid #f59e0b; padding: 12px 14px; background: rgba(245,158,11,.1); border-radius: 6px; margin: 12px 0; }
+  </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div>
-        <span class="badge">Módulo 03 • PAC 13 • Programas de Autocontrole</span>
-        <h1>PAC 13 — Prevenção à Fraude Econômica e Adulteração</h1>
-        <p class="subtitle">Combate à adulteração, controle de peso líquido, absorção de água, composição de CMS e autenticidade de rótulos.</p>
+        <span class="badge">Módulo 03 • PAC 11 (ex-PAC 17) • Rev. 21 (10/11/2025) • SIF 2137</span>
+        <h1>PAC 11 — Controle de Formulação de Produtos e Combate à Fraude</h1>
+        <p class="subtitle">Manual Técnico completo (Rev. 21), POP 016 (Absorção), POP 017 (Drip Test), planos de amostragem (NQA 2,5), parâmetros de pré-resfriamento, Quadro 1 (Monitoramento/Verificação), Quadro 2 (Histórico) e notas de campo da planta.</p>
       </div>
       <div class="btn-group">
         <a class="btn" href="../index.html">← Início</a>
@@ -22,91 +35,361 @@
     </header>
 
     <div class="meta-grid">
-      
-        <div class="meta-card">
-          <div class="meta-label">Base Legal</div>
-          <div class="meta-val">RIISPOA (Art. 505)</div>
-          <div class="meta-sub">Definição legal de adulteração e fraude econômica</div>
-        </div>
-        <div class="meta-card">
-          <div class="meta-label">Controle de Água</div>
-          <div class="meta-val">Limite ≤ 8,0% (Drip)</div>
-          <div class="meta-sub">Previne adição fraudulenta de água em carcaças</div>
-        </div>
-        <div class="meta-card">
-          <div class="meta-label">Rotulagem & Peso</div>
-          <div class="meta-val">IN 22/2005 & INMETRO</div>
-          <div class="meta-sub">Correspondência exata entre rótulo, peso e produto</div>
-        </div>
-        <div class="meta-card">
-          <div class="meta-label">Vulnerabilidade (VACCP)</div>
-          <div class="meta-val">Matérias-Primas & Cortes</div>
-          <div class="meta-sub">Prevenção de substituição ou omissão de dados</div>
-        </div>
+      <div class="meta-card">
+        <div class="meta-label">Código / Revisão / Data</div>
+        <div class="meta-val">PAC 11 • Rev. 21</div>
+        <div class="meta-sub">10/11/2025 • Recebido SIF 18:15</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Estabelecimento</div>
+        <div class="meta-val">Abatedouro Coroaves Ltda</div>
+        <div class="meta-sub">SIF 2137 • CNPJ 75.729.038/0001-07 • Maringá/PR</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Limites Críticos</div>
+        <div class="meta-val">≤ 8% Abs. • ≤ 6% Drip</div>
+        <div class="meta-sub">Pré-chiller ≤ 30 min • Contra-prova se Drip &gt; 6%</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Amostragem & Registro</div>
+        <div class="meta-val">NQA 2,5 • EasyPAC</div>
+        <div class="meta-sub">PGA-SIGSIF • Formulário PAC 11/001</div>
+      </div>
     </div>
 
-    <div class="intro-box">
-      <strong>Por que importa na rotina:</strong> Além de garantir que o alimento seja seguro (APPCC), o frigorífico precisa comprovar ao MAPA e ao consumidor que o produto é <strong>autêntico e íntegro</strong> — sem excesso de água absorvida, sem substituição de cortes e com peso e rotulagem rigorosamente fiéis.
+    <div class="callout-warn">
+      <strong>Divergência corrigida em relação ao rascunho anterior:</strong> O HTML original enviado estava rotulado como <em>PAC 13 / RIISPOA Art. 505 / Drip ≤ 8,0%</em>. O documento anexado corresponde ao <strong>PAC 11 — Controle de Formulação de Produtos e Combate à Fraude (Rev. 21, 10/11/2025)</strong> da <strong>Abatedouro Coroaves Ltda (SIF 2137)</strong>, renomeado de PAC 17 para PAC 11 na Revisão 20 (30/04/2025).
     </div>
 
-    <div class="grid">
-      
-        <div class="card">
-          <h2>Principais Riscos de Fraude Monitorados na Planta</h2>
-          <ul><li><strong>Absorção Excessiva de Água (<em>Drip Test</em>):</strong> Incorporação de água acima do limite legal de 8,0% em carcaças congeladas (monitorado 2x/turno no <code>PAC 11/001</code>).</li><li><strong>Composição de CMS e Cortes:</strong> Controle de teor máximo de cálcio (indicativo de excesso de osso na CMS), proteína e umidade conforme RTIQ específico.</li><li><strong>Troca de Produto ou Etiqueta:</strong> Acondicionamento de corte inferior em embalagem de corte nobre, ou adulteração de data de fabricação/validade e lote.</li></ul>
+    <nav class="toc-bar" aria-label="Sumário do PAC 11">
+      <a href="#sec-1">1. Objetivo & Dados</a>
+      <a href="#sec-2">2. Responsabilidades</a>
+      <a href="#sec-3">3. Definições</a>
+      <a href="#sec-4">4. Siglas</a>
+      <a href="#sec-5">5. Produtos</a>
+      <a href="#sec-6">6. Embalagem, Composição & NQA</a>
+      <a href="#sec-7">7. Ave Viva</a>
+      <a href="#sec-8">8. Pré-Resfriamento & Paradas</a>
+      <a href="#sec-9">9. Controles de Produto</a>
+      <a href="#sec-10">10. Medidas Preventivas</a>
+      <a href="#sec-11">11. Quadro 1 (Monit./Verif.)</a>
+      <a href="#sec-12">12. Referências</a>
+      <a href="#sec-13">13. Quadro 2 (Revisões)</a>
+      <a href="#sec-15">15. POP 017 (Drip Test) & Tabela 1</a>
+      <a href="#calc-drip">Calculadora Drip / Imersão</a>
+      <a href="#campo">Anotações & Registros de Campo</a>
+    </nav>
+
+    <section id="sec-1" class="section-block">
+      <h2>1. Objetivo e 1.1 Dados do Estabelecimento</h2>
+      <p>Estabelecer os procedimentos e métodos de prevenção utilizados para controle de fraude em produtos, assegurando a veracidade da qualidade, características, garantias de segurança ao consumidor e saúde pública ao longo de toda a cadeia produtiva.</p>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><th>Razão Social</th><td>Abatedouro Coroaves Ltda</td></tr>
+            <tr><th>Endereço</th><td>Estrada da Fruta, 831 — Lote 145 — Gleba Patrimônio Maringá — CEP 87070-002 — Maringá/Paraná</td></tr>
+            <tr><th>CNPJ</th><td>75.729.038/0001-07</td></tr>
+            <tr><th>Inscrição Estadual (IE)</th><td>70111530-91</td></tr>
+            <tr><th>Registro SIF</th><td>2137</td></tr>
+            <tr><th>Categoria</th><td>Abatedouro Frigorífico</td></tr>
+            <tr><th>Espécie Animal Abatida</th><td>Aves do gênero <em>Gallus gallus domesticus</em> — Frango de corte</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-2" class="section-block">
+      <h2>2. Responsabilidades e Aprovação</h2>
+      <ul>
+        <li><strong>Gerência da Qualidade:</strong> Análise crítica, aprovação e cumprimento.</li>
+        <li><strong>Supervisor da Qualidade:</strong> Elaboração, revisão, aplicação, distribuição e cumprimento.</li>
+        <li><strong>Equipe do Controle de Qualidade (DGQ):</strong> Monitoramento e verificação dos procedimentos.</li>
+        <li><strong>Demais colaboradores:</strong> Cumprimento integral.</li>
+        <li><strong>Aprovação / Revisão registrada no documento:</strong> Lara Regina Heemann (Gerente da Garantia da Qualidade) e Rhubia Maria Jorge Lazaretti (Gerente da Garantia da Qualidade Jr).</li>
+      </ul>
+    </section>
+
+    <section id="sec-3" class="section-block">
+      <h2>3. Definições</h2>
+      <ul>
+        <li><strong>Fraude alimentar (FSSC):</strong> Termo coletivo abrangendo substituição, adição, adulteração ou falsificação intencional de alimento/alimento para animal, ingredientes ou embalagem, rotulagem, informações ou declarações falsas/enganosas para ganho econômico que possam afetar a saúde do consumidor.</li>
+        <li><strong>Fraude econômica:</strong> Qualquer ação intencional de adulteração, falsificação ou omissão de informações sobre um produto, com o objetivo de enganar o consumidor para obter lucro financeiro indevido.</li>
+        <li><strong>Fraude em rótulo:</strong> Disponibilização de falsas alegações na embalagem para ganho econômico.</li>
+        <li><strong>Mitigação:</strong> Ato de diminuir a intensidade de algo, tornando-o mais brando, calmo ou relaxado.</li>
+      </ul>
+    </section>
+
+    <section id="sec-4" class="section-block">
+      <h2>4. Abreviaturas e Siglas</h2>
+      <p><strong>Ac</strong> (Número de aceitação), <strong>BS</strong> (Boletim Sanitário), <strong>CMS</strong> (Carne Mecanicamente Separada), <strong>CNPJ</strong>, <strong>DGQ</strong> (Departamento de Garantia de Qualidade), <strong>IE</strong>, <strong>FSSC</strong> (Food Safety System Certification), <strong>MAPA</strong>, <strong>MONIT</strong> (Monitoramento), <strong>NBR</strong>, <strong>NQA</strong> (Nível de Qualidade Aceitável), <strong>Nº</strong>, <strong>PAC</strong> (Programa de Autocontrole), <strong>PGA-SIGSIF</strong> (Plataforma de Gestão Agropecuária — Sistema de Informações Gerenciais do Serviço de Inspeção Federal), <strong>POP</strong> (Procedimento Operacional Padrão), <strong>Re</strong> (Número de rejeição), <strong>SIF</strong> (Serviço de Inspeção Federal), <strong>VERIF</strong> (Verificação), <strong>≤</strong> (menor ou igual).</p>
+    </section>
+
+    <section id="sec-5" class="section-block">
+      <h2>5. Relação de Produtos Elaborados</h2>
+      <p>Destinados ao mercado interno e/ou externo conforme habilitações da planta. <strong>Não há utilização de aditivos químicos e coadjuvantes de tecnologia</strong> nos atuais processos (produção exclusiva de produtos <em>in natura</em>, não formulados):</p>
+      <ul>
+        <li>Carne congelada de frango com osso; Carne congelada de frango sem osso;</li>
+        <li>Carne resfriada de frango com osso; Carne resfriada de frango sem osso;</li>
+        <li>Miúdos congelados de frango; Miúdos resfriados de frango;</li>
+        <li>Pele congelada de frango; Cartilagem congelada de frango;</li>
+        <li>Carne Mecanicamente Separada (CMS) congelada de ave.</li>
+      </ul>
+    </section>
+
+    <section id="sec-6" class="section-block">
+      <h2>6. Parâmetros de Controle — Embalagem, Rotulagem, Composição e Planos de Amostragem</h2>
+      <h3>6.1 Embalagem e Rotulagem</h3>
+      <p>Recebimento de embalagens de fornecedores aprovados conforme <strong>PAC 07</strong>, conferido contra o registro no <strong>PGA-SIGSIF</strong>. Embalagens primárias (grampeado, termoselado, interfolhado ou filmes) seguem para embalagem secundária (caixa de papelão) com etiqueta e codificação de lote (<strong>PAC 12</strong>). Pesagem líquida ocorre na embalagem secundária de frango inteiro e/ou cortes/CMS (exceções de exportação na embalagem primária), seguida de <strong>pesagem automatizada com rejeição automática por diferença de peso</strong>.</p>
+      <h3>6.2 Composição dos Produtos (NQA 2,5 • Eficiência 97,5%)</h3>
+      <p>Vinculada à legislação, padrões internos e PGA. Defeitos críticos associam-se a NQA baixo (0,1% a 0,65%); características de composição admitem NQA maior (2,5% ou 6,5%). Conforme NBR 5426/1985 (citada no manual), divergências em pacotes de miúdos/cortes de frango congelado podem ser tratadas como defeito tolerável, com meta de eficiência de <strong>97,5%</strong> (sem autorização para expedir deliberadamente unidades defeituosas; itens divergentes são reprocessados).</p>
+
+      <div class="mini-tables">
+        <div class="table-wrap">
+          <table>
+            <caption>6.1.1 Tabela 1 — Níveis de Inspeção (excerto do manual)</caption>
+            <thead><tr><th>Tamanho do lote</th><th>S1–S4</th><th>Níveis gerais (A–G)</th></tr></thead>
+            <tbody>
+              <tr><td>Até 8</td><td>A</td><td>A</td></tr>
+              <tr><td>9–15</td><td>A</td><td>A</td></tr>
+              <tr><td>16–24</td><td>B</td><td>A–B</td></tr>
+              <tr><td>25–50</td><td>B</td><td>B–C</td></tr>
+              <tr><td>51–90</td><td>B</td><td>C–D</td></tr>
+              <tr><td>91–150</td><td>B</td><td>C–D</td></tr>
+              <tr><td>151–280</td><td>B–C</td><td>D–F</td></tr>
+              <tr><td>281–500</td><td>C</td><td>E–G</td></tr>
+              <tr><td>501–1.200</td><td>C</td><td>F–G</td></tr>
+              <tr><td>1.201–3.200</td><td>C–D</td><td>G</td></tr>
+              <tr><td>3.201–10.000</td><td>C–D</td><td>G</td></tr>
+              <tr><td>10.001–35.000</td><td>C–D</td><td>G (ex. Código K)</td></tr>
+              <tr><td>35.001–150.000</td><td>D</td><td>G</td></tr>
+              <tr><td>150.001–500.000</td><td>D</td><td>G</td></tr>
+              <tr><td>&gt; 500.000</td><td>D</td><td>G</td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="card">
-          <h2>Barreiras Preventivas e Papel do Monitor</h2>
-          <ul><li><strong>Conferência de Rotulagem e Peso:</strong> Verificar nas salas de cortes, embalagem primária/secundária e paletização se o produto físico corresponde exatamente aos dizeres da embalagem.</li><li><strong>Integridade Documental no EasyPAC:</strong> Nunca alterar, omitir ou lançar dados fictícios nas planilhas — fraude documental é infração sanitária gravíssima no RIISPOA.</li><li><strong>Ação Corretiva:</strong> Qualquer lote com suspeita de divergência de peso, excesso de água ou rotulagem incorreta deve ser imediatamente bloqueado pela Garantia da Qualidade.</li></ul>
+
+        <div class="table-wrap">
+          <table>
+            <caption>6.1.1 Tabela 2 — Plano Simples-Normal (Códigos A a R)</caption>
+            <thead><tr><th>Código</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>J</th><th>K</th><th>L</th><th>M</th><th>N</th><th>P</th><th>Q</th><th>R</th></tr></thead>
+            <tbody>
+              <tr><th>Amostra</th><td>2</td><td>3</td><td>5</td><td>8</td><td>13</td><td>20</td><td>32</td><td>50</td><td>80</td><td>125</td><td>200</td><td>315</td><td>500</td><td>800</td><td>1250</td><td>2000</td></tr>
+            </tbody>
+          </table>
         </div>
-    </div>
+      </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Tipo de Fraude / Desvio</th><th>Barreira de Controle na Planta</th><th>Limite / Padrão</th><th>Conduta em Caso de Desvio</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><span class="tag-pac">Excesso de Água Absorvida</span></td><td><strong>Drip Test (PAC 11/001) + Elipse E3</strong></td><td><span class="tag-limit">Máximo 8,0% de absorção</span></td><td>Ajustar chiller e reter lote fora do padrão</td></tr><tr><td><span class="tag-pac">Divergência Produto × Rótulo</span></td><td><strong>Conferência na embalagem (PAC 06)</strong></td><td><span class="tag-limit">100% correspondência produto/etiqueta</span></td><td>Bloquear palete, reprocessar e reetiquetar</td></tr><tr><td><span class="tag-pac">Composição CMS (Cálcio/Ossos)</span></td><td><strong>Revisão de dorso (7.5.2) + Lab. PAC 10</strong></td><td><span class="tag-limit">Dentro dos limites do RTIQ de CMS</span></td><td>Ajustar pressão da separadora e bloquear lote</td></tr><tr><td><span class="tag-pac">Peso Líquido / Glazing</span></td><td><strong>Conferência metrológica na embalagem</strong></td><td><span class="tag-limit">Peso líquido real ≥ peso declarado</span></td><td>Ajustar dosagem/balança e reprocessar caixas</td></tr>
-        </tbody>
-      </table>
-    </div>
+      <h3>6.1.2 Critérios de Aceitação (NQA 2,5) e 6.1.3 Reinspeção</h3>
+      <ul>
+        <li><strong>Regra:</strong> Se defeitos ≤ <strong>Ac</strong>, lote aceito; se &gt; <strong>Re</strong> (ou ≥ limite de rejeição indicado), lote rejeitado.</li>
+        <li><strong>Exemplo do manual (6.1.2):</strong> Até 35.000 pacotes/turno (nível I → código K, <strong>125 unidades</strong>) → lote rejeitado se divergências em <strong>8 pacotes</strong>.</li>
+        <li><strong>Reinspeção (6.1.3):</strong> Nível de inspeção II → código M (<strong>315 unidades</strong>) → lote rejeitado se divergências em <strong>15 pacotes</strong>.</li>
+      </ul>
+    </section>
 
-    <section class="notes-section">
+    <section id="sec-7" class="section-block">
+      <h2>7. Parâmetros de Controle de Matérias-Primas — Ave Viva</h2>
+      <p>Aves provenientes de granjas integradas com exclusividade (<strong>PAC 07</strong>) ou compras controladas; ração de fábrica própria com prazos de carência controlados (<strong>PAC 09</strong>). Informações sanitárias enviadas ao SIF até <strong>24h antes do abate</strong> via <strong>Boletim Sanitário (BS)</strong>, com declaração do médico veterinário responsável sobre conformidade e sanidade.</p>
+    </section>
+
+    <section id="sec-8" class="section-block">
+      <h2>8. Parâmetros de Controle de Processo — Pré-Resfriamento e Paradas</h2>
+      <ul>
+        <li><strong>8.1 Temperatura da água:</strong> Vinculado ao <strong>PAC 08</strong>.</li>
+        <li><strong>8.2 Renovação e vazão contínua:</strong> Vinculado ao <strong>PAC 06</strong>.</li>
+        <li><strong>8.3 Tempo de permanência:</strong> Máximo de <strong>30 minutos</strong> no pré-chiller (1º estágio), conforme Portaria nº 210/1998/MAPA. Cronometrado junto ao teste de absorção. <strong>Proibido manter carcaças paradas</strong> no pré-chiller ou chiller.</li>
+        <li><strong>8.4 Injeção de ar (borbulho):</strong> Bombas com sistema <strong>Venturi</strong> (ar interno do setor) e bombas de agitação; filtros verificados conforme <strong>PAC 01</strong>.</li>
+        <li><strong>8.5 Gotejamento:</strong> Carcaças pós-pré-resfriamento vão em caixas plásticas até a rependura pós-transferidor (evitando que o sistema <em>Ires</em> identifique o lacre e desvie para cortes). Nórea com calha coletora; pesagem após cubas e antes dos miúdos na embalagem primária.</li>
+        <li><strong>8.6 Paradas &gt; 30 min no pré-chiller:</strong>
+          <ol>
+            <li>Registrar horário da parada / imersão &gt; 30 min no <strong>PAC 011/001</strong>.</li>
+            <li>Novo teste de absorção assim que reestabelecido; redirecionar produção (cortes e frango inteiro) para <strong>congelados</strong> até absorção ≤ 8%.</li>
+            <li>Se <strong>absorção ≤ 8%</strong>: fluxo normal (retornar resfriado se aplicável). Se <strong>&gt; 8%</strong>: repetir testes até ≤ 8%, <strong>bloquear produção</strong> desde o horário da parada e coletar amostras para <strong>RUP</strong> e <strong>Drip Test</strong> (<strong>PAC 10</strong>).</li>
+          </ol>
+        </li>
+      </ul>
+    </section>
+
+    <section id="sec-9" class="section-block">
+      <h2>9. Parâmetros de Controle de Produtos</h2>
+      <p>Sumário prevê <strong>9.1 Teste de Absorção</strong>, <strong>9.2 Método do Gotejamento (Drip Test)</strong>, <strong>9.3 Teste de Teor Total de Água Contida em Cortes de Aves</strong> e <strong>9.4 Paradas de Processo no Pré-Resfriamento acima de 30 minutos</strong> (detalhes operacionais de execução constam nos quadros de monitoramento/verificação e nos POPs 016/017).</p>
+    </section>
+
+    <section id="sec-10" class="section-block">
+      <h2>10. Medidas Preventivas</h2>
+      <ul>
+        <li>Velocidade contínua do pré-resfriamento; permanência no 1º estágio ≤ 30 min; regulagem da injeção de ar.</li>
+        <li>Monitoramento da temperatura dos tanques e água gelada; fluxo contínuo de produção.</li>
+        <li>Manutenção preventiva, calibração/aferição de instrumentos e treinamento/orientação dos colaboradores.</li>
+      </ul>
+    </section>
+
+    <section id="sec-11" class="section-block">
+      <h2>11. Monitoramento e Verificação (Quadro 1)</h2>
+      <p>Registros eletrônicos no <strong>EasyPAC</strong> (físicos apenas em contingência). Ações adicionais <em>in loco</em> devem constar em observações.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Item / Processo</th><th>Etapa</th><th>Como</th><th>Frequência</th><th>Quem</th><th>Limite</th><th>Registro</th><th>Ações Corretivas (Resumo)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tempo de permanência no pré-chiller</strong></td>
+              <td>MONIT. / VERIF.</td>
+              <td>Cronometrar ingresso até saída do 1º estágio / auditar frequência, registros e efetividade</td>
+              <td>2x/turno (Monit.) • Semanal/turno (Verif.)</td>
+              <td>Monitor DGQ / Inspetor DGQ</td>
+              <td>≤ 30 min</td>
+              <td><code>PAC 11/001</code></td>
+              <td>Aumentar hélices, ligar borbulho, orientar colaboradores, destinar/segregar conforme absorção.</td>
+            </tr>
+            <tr>
+              <td><strong>Teste de Absorção</strong></td>
+              <td>MONIT. / VERIF.</td>
+              <td>% de água absorvida pós-processo (POP 016) / auditar execução e efetividade</td>
+              <td>2x/turno (Monit.) • Semanal/turno (Verif.)</td>
+              <td>Monitor DGQ / Inspetor DGQ</td>
+              <td>≤ 8%</td>
+              <td><code>PAC 11/001</code></td>
+              <td>Desligar borbulho, aumentar velocidade/baixar temp., refazer teste, destinar a cortes/congelados, segregar e analisar (Port. 557/2022 / PAC 10).</td>
+            </tr>
+            <tr>
+              <td><strong>Composição / Formulação (Quadro 1 - recorte)</strong></td>
+              <td>MONIT. / VERIF.</td>
+              <td>Avaliar pacotes/recipientes ao longo da produção / auditar registros e efetividade</td>
+              <td>Durante produção / Semanal por turno</td>
+              <td>Monitor DGQ / Inspetor DGQ</td>
+              <td>NQA 2,5 (≤ Ac / Re)</td>
+              <td><code>PAC 11/002</code> / <code>PAC 11/003</code></td>
+              <td>Reprocessar, ajustar equipamentos/separadora, bloquear lotes divergentes e registrar NC.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-12" class="section-block">
+      <h2>12. Documentos de Referência</h2>
+      <ul>
+        <li>ABNT NBR 5425 (1985/2005 ref.) — Planos de amostragem por atributos.</li>
+        <li>Portaria MAPA nº 210/1998 (alterada pela Portaria nº 74/2019) — Regulamento técnico de carnes de aves.</li>
+        <li>Decreto nº 9.013/2017 (RIISPOA) e Decreto nº 10.468/2020.</li>
+        <li>IN nº 100/2020 — Boletim Sanitário e mortalidade/recebimento.</li>
+        <li>Portaria nº 557/2022 — Teor total de água em carcaças e cortes de frango.</li>
+        <li>FSSC 22000 — <em>Guidance for Food Fraud Mitigation</em> (v. 5).</li>
+        <li>Codex Alimentarius — CAC/GL 50-2004.</li>
+      </ul>
+    </section>
+
+    <section id="sec-13" class="section-block">
+      <h2>13. Histórico de Revisões (Quadro 2)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rev.</th><th>Data</th><th>Principais alterações registradas</th></tr></thead>
+          <tbody>
+            <tr><td>08–10</td><td>18/08/2008 – 26/05/2011</td><td>Transição de PPCAAP para formulação/combate à fraude; adequações a ofícios/memorandos.</td></tr>
+            <tr><td>11–12</td><td>10/04/2012 – 31/07/2015</td><td>Esteiras de gelo nos chillers; relação umidade × proteína para frango resfriado.</td></tr>
+            <tr><td>13–15</td><td>01/06/2019 – 01/10/2021</td><td>Atualização legal/3 turnos, renovação de água, cloro em água gelada (remoção de eletrólise).</td></tr>
+            <tr><td>16–17</td><td>01/03/2022 – 01/07/2022</td><td>Portaria 557/2022; chillers de cabeça e pescoço; planilha única de umidade × proteína.</td></tr>
+            <tr><td>18–19</td><td>01/07/2023 – 01/08/2024</td><td>Verificação do Drip Test de quinzenal para semanal; ajustes de renovação de água.</td></tr>
+            <tr><td>20</td><td>30/04/2025</td><td><strong>Renomeação de PAC 17 para PAC 11</strong>; revisão de layout e deslocamento/rependura pós-transferidor.</td></tr>
+            <tr><td>21</td><td>10/11/2025</td><td>Revisão geral do documento (vigente).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-15" class="section-block">
+      <h2>15. Anexos — POP 017: Teste de Gotejamento (Drip Test)</h2>
+      <p><strong>Sala:</strong> 18 °C a 25 °C. <strong>Amostragem:</strong> 1 plano de <strong>6 carcaças/turno</strong> (frango inteiro congelado), mantidas a <strong>-12 °C (±1 °C)</strong>. Se média <strong>&gt; 6%</strong>, coletar <strong>2 amostras</strong> para contra-prova na estocagem de congelados.</p>
+      <ul>
+        <li><strong>Equipamentos:</strong> Balança até 5 kg (±1 g), sacos plásticos, banho termostatizado (vol. ≥ 8× volume abaixo da carcaça, circulação, <strong>42 °C ± 2 °C</strong>), termômetro, papel absorvente, guias/gaiolas.</li>
+        <li><strong>Medidas:</strong> <strong>M0</strong> (embalagem externa seca + ave congelada), <strong>M1</strong> (embalagem vazia seca; peso da ave = M0 − M1), <strong>M2</strong> (ave descongelada + vísceras + embalagem após 1h a 18–25 °C escorrendo e secas), <strong>M3</strong> (embalagem das vísceras).</li>
+      </ul>
+      <div class="formula-box">% líquido perdido = ((M0 − M1 − M2) / (M0 − M1 − M3)) × 100</div>
+      <p><strong>Imersão (Tabela 1):</strong> Colocar primeiro as aves mais pesadas; a cada 100 g a menos, aguardar <strong>7 min</strong> para o próximo lote (saída simultânea). Faixas de referência na tabela: até 800 g (65 min), 801–900 (72), 901–1.000 (78), 1.001–1.100 (85), 1.101–1.200 (91), 1.201–1.300 (98), 1.301–1.400 (105), 1.401–1.500 (112), 1.501–1.600 (119), 1.601–1.700 (126), 1.701–1.800 (133), 1.801–1.900 (140), 1.901–2.000 (147), 2.001–2.100 (154), 2.101–2.200 (161), 2.201–2.300 (168), 2.301–2.400 (175), 2.401–2.500 (182), 2.501–2.600 (189), 2.601–2.700 (196), 2.701–2.800 (203), 2.801–2.900 (210), 2.901–3.000 (217); acima: +7 min por 100 g ou fração (até atingir 4 °C no centro da ave).</p>
+    </section>
+
+    <section id="calc-drip" class="section-block">
+      <h2>Calculadora Rápida — Drip Test (POP 017) e Critério NQA 2,5</h2>
+      <div class="calc-grid">
+        <label>M0 (g) <input id="m0" type="number" step="0.1" /></label>
+        <label>M1 (g) <input id="m1" type="number" step="0.1" /></label>
+        <label>M2 (g) <input id="m2" type="number" step="0.1" /></label>
+        <label>M3 (g) <input id="m3" type="number" step="0.1" /></label>
+        <label>Plano / Defeitos
+          <select id="plano">
+            <option value="125:7:8">Código K (125 un. • Ac 7 / Re 8)</option>
+            <option value="315:14:15">Código M Reinspeção (315 un. • Ac 14 / Re 15)</option>
+          </select>
+        </label>
+        <label>Unidades c/ divergência <input id="def" type="number" min="0" value="0" /></label>
+      </div>
+      <div id="calcOut" class="calc-result">Preencha M0, M1, M2 e M3 para calcular % de líquido perdido e status (limite Drip ≤ 6%).</div>
+    </section>
+
+    <section id="campo" class="notes-section">
       <div class="notes-header">
-        <h2>Minhas Anotações de Campo — PAC 13 — Prevenção à Fraude Econômica e Adulteração (Salvo automaticamente no navegador)</h2>
+        <h2>Minhas Anotações de Campo — PAC 11 (Salvo automaticamente)</h2>
         <span id="saveStatus" class="save-status">✓ Salvo localmente</span>
       </div>
-      <textarea
-        id="userNotes"
-        class="field-notes"
-        placeholder="Anote aqui os pontos de conferência de peso líquido e rotulagem acompanhados na sala de cortes e embalagem..."></textarea>
+      <textarea id="userNotes" class="field-notes" placeholder="Registre medições de absorção (POP 016), Drip Test (POP 017), paradas do pré-chiller, contra-provas e observações do Turno 2..."></textarea>
     </section>
 
     <nav class="nav-footer" aria-label="Navegação do Módulo 03 (PACs)">
-      <a href="manutencao-instalacoes.html" class="">PAC 01 • Manutenção</a><a href="agua-abastecimento.html" class="">PAC 02 • Água</a><a href="controle-pragas.html" class="">PAC 03 • Pragas</a><a href="higiene-industrial-operacional.html" class="">PAC 04 • PPHO</a><a href="higiene-habitos-funcionarios.html" class="">PAC 05 • BPF</a><a href="pso.html" class="">PAC 06 • PSO</a><a href="appcc.html" class="">PAC 07/09 • APPCC</a><a href="analises-laboratoriais.html" class="">PAC 08/10 • Temp/Lab</a><a href="controle-materias-primas.html" class="">PAC 10 • Mat. Primas</a><a href="rastreabilidade-recolhimento.html" class="">PAC 11 • Rastreab./Drip</a><a href="bem-estar-animal.html" class="">PAC 12 • Bem-Estar</a><a href="prevencao-fraudes.html" class="active">PAC 13 • Fraudes</a>
+      <a href="manutencao-instalacoes.html">PAC 01 • Manutenção</a>
+      <a href="agua-abastecimento.html">PAC 02 • Água</a>
+      <a href="controle-pragas.html">PAC 03 • Pragas</a>
+      <a href="higiene-industrial-operacional.html">PAC 04 • PPHO</a>
+      <a href="higiene-habitos-funcionarios.html">PAC 05 • BPF</a>
+      <a href="pso.html">PAC 06 • PSO</a>
+      <a href="appcc.html">PAC 07/09 • APPCC</a>
+      <a href="analises-laboratoriais.html">PAC 08/10 • Temp/Lab</a>
+      <a href="controle-materias-primas.html">PAC 10 • Mat. Primas</a>
+      <a href="rastreabilidade-recolhimento.html" class="active">PAC 11 • Formulação/Fraude</a>
+      <a href="bem-estar-animal.html">PAC 12 • Bem-Estar</a>
+      <a href="prevencao-fraudes.html">PAC 13 • Fraudes</a>
     </nav>
   </div>
 
   <script>
-    const STORAGE_KEY = 'cq_notes_pac13_fraudes';
+    const STORAGE_KEY = 'cq_notes_pac11_completo_rev21';
     const textarea = document.getElementById('userNotes');
     const status = document.getElementById('saveStatus');
     let timeoutId;
 
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      textarea.value = saved;
-    }
+    if (saved) textarea.value = saved;
 
     textarea.addEventListener('input', () => {
       localStorage.setItem(STORAGE_KEY, textarea.value);
       status.classList.add('visible');
       clearTimeout(timeoutId);
-      timeoutId = setTimeout(() => {
-        status.classList.remove('visible');
-      }, 1500);
+      timeoutId = setTimeout(() => status.classList.remove('visible'), 1500);
     });
+
+    const ids = ['m0', 'm1', 'm2', 'm3', 'plano', 'def'];
+    const out = document.getElementById('calcOut');
+    function calc() {
+      const m0 = parseFloat(document.getElementById('m0').value);
+      const m1 = parseFloat(document.getElementById('m1').value);
+      const m2 = parseFloat(document.getElementById('m2').value);
+      const m3 = parseFloat(document.getElementById('m3').value) || 0;
+      const [n, ac, re] = document.getElementById('plano').value.split(':').map(Number);
+      const def = parseInt(document.getElementById('def').value, 10) || 0;
+
+      let msg = [];
+      if ([m0, m1, m2].every(Number.isFinite)) {
+        const denom = m0 - m1 - m3;
+        const pct = denom !== 0 ? ((m0 - m1 - m2) / denom) * 100 : NaN;
+        const dripOk = Number.isFinite(pct) && pct <= 6;
+        msg.push(`Drip: ${Number.isFinite(pct) ? pct.toFixed(2) + '%' : 'erro'} (${dripOk ? 'CONFORME ≤ 6%' : 'NÃO CONFORME > 6% — contra-prova'})`);
+      }
+      const loteStatus = def > re ? `REJEITADO (> Re ${re})` : (def <= ac ? `ACEITO (≤ Ac ${ac})` : `ATENÇÃO (${def} defeitos)`);
+      msg.push(`Amostra ${n}: ${loteStatus}`);
+      out.textContent = msg.join(' | ');
+    }
+    ids.forEach(id => document.getElementById(id).addEventListener('input', calc));
   </script>
 </body>
 </html>

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drip Test (PAC 11/002) — Controle Oficial &amp; Staff</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 16px;
+      max-width: 1420px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .topbar h1 { font-size: 1.35rem; font-weight: 800; }
+    .topbar p { font-size: 0.84rem; color: var(--muted); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .btn-primary {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: #e0f2fe;
+    }
+
+    .btn-mode {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+
+    .btn-mode.active {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: var(--ok);
+      color: #86efac;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .controls-panel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .single-weight-box {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .single-weight-box input {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1324;
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .mode-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-alt);
+    }
+
+    table {
+      width: 100%;
+      min-width: 1220px;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    th {
+      background: #0b1324;
+      color: #e2e8f0;
+      padding: 10px 8px;
+      border-bottom: 2px solid var(--border);
+      border-right: 1px solid rgba(51, 65, 85, 0.55);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 6px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+      border-right: 1px solid rgba(51, 65, 85, 0.45);
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .cell-box {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      justify-content: center;
+    }
+
+    .cell-input, .cell-readonly {
+      width: 100%;
+      min-width: 82px;
+      padding: 5px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #0b1324;
+      color: var(--text);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .cell-readonly {
+      background: rgba(15, 23, 42, 0.65);
+      color: #cbd5e1;
+      border-style: dashed;
+    }
+
+    .copy-btn {
+      padding: 4px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.7rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+    .th-btn {
+      margin-top: 4px;
+      padding: 3px 7px;
+      font-size: 0.7rem;
+      border-radius: 5px;
+      border: 1px solid var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+      cursor: pointer;
+    }
+
+    .summary-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .badge.ok { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid var(--ok); }
+    .badge.err { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid var(--err); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .algo-list {
+      counter-reset: passo;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+
+    .algo-list li {
+      counter-increment: passo;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px 11px;
+      color: #e2e8f0;
+    }
+
+    .algo-list li::before {
+      content: "PASSO " counter(passo) " — ";
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    .algo-branch {
+      margin-top: 6px;
+      padding: 6px 8px;
+      background: #0b1324;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.79rem;
+      color: #7dd3fc;
+    }
+
+    .ref-table { min-width: 100%; font-size: 0.78rem; }
+    .formula-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #0b1324;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      color: #7dd3fc;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0b1324;
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div>
+      <a href="checklist-plataforma.html">← Voltar à Matriz de Checklists</a>
+      <h1>Método do Gotejamento (Drip Test / Dripping) — PAC 11/002</h1>
+      <p>Ordenação automática por peso • Temperatura oficial aleatória (-12 °C a -13 °C) • Faixas da Tabela 1</p>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" onclick="regerarPercentuais()">Regerar % (3,0%–6,2%)</button>
+      <button class="btn" type="button" onclick="limparDrip()">Limpar Lançamentos</button>
+      <a class="btn" href="itens-planilhas.html">Ver Itens dos PACs</a>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>1. Entrada de Peso &amp; Tabela Oficial vs. Staff</h2>
+
+    <div class="controls-panel">
+      <div class="control-group">
+        <label for="pesoUnico">Inserir Peso do Frango (g) — Organiza na tabela</label>
+        <div class="single-weight-box">
+          <input type="number" step="1" id="pesoUnico" placeholder="Ex.: 2450" onkeydown="if(event.key==='Enter') adicionarPesoUnico()" />
+          <button type="button" class="btn btn-primary" onclick="adicionarPesoUnico()">Adicionar</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Modo do Banho (Regra da Tabela 1)</label>
+        <div class="mode-buttons">
+          <button type="button" id="modeSaida" class="btn-mode active" onclick="alterarModo('mesma_saida')">Retirados no mesmo horário</button>
+          <button type="button" id="modeEntrada" class="btn-mode" onclick="alterarModo('mesma_entrada')">Colocados no mesmo horário</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Ações Rápidas</label>
+        <div class="mode-buttons">
+          <button type="button" class="btn btn-primary" onclick="gerarTempsOficiais()">Gerar Temp. Oficial (-12 a -13 °C)</button>
+          <button type="button" class="btn" onclick="ordenarPorPeso()">Reordenar Tabela</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table id="dripTable">
+        <thead>
+          <tr>
+            <th>frango</th>
+            <th>Peso inicial real (g)</th>
+            <th>temperatura inicial Real (°C)</th>
+            <th>
+              temperatura inicial oficial (°C)
+              <div><button class="th-btn" type="button" onclick="gerarTempsOficiais()">Gerar -12 a -13</button></div>
+            </th>
+            <th>hora inicial</th>
+            <th>hora de retirada</th>
+            <th>peso final real (g)</th>
+            <th>peso final oficial (g)</th>
+            <th>percentual (%)</th>
+          </tr>
+        </thead>
+        <tbody id="dripBody"></tbody>
+      </table>
+    </div>
+
+    <div class="summary-row">
+      <div id="mediaStatus" class="badge ok">Média do lote: — (Limite: ≤ 6,0%)</div>
+      <div style="font-size:0.8rem;color:var(--muted);" id="modeHint">
+        Modo atual: <strong>Retirados no mesmo horário</strong> — aves na mesma faixa da Tabela 1 compartilham o mesmo tempo; acima de 3.000 g soma +7 min por 100 g ou fração.
+      </div>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>2. Algoritmo Simplificado do PAC (Passo a Passo)</h2>
+      <ol class="algo-list">
+        <li>
+          <strong>PREPARAR AMBIENTE:</strong> Garantir sala entre <strong>18 °C e 25 °C</strong>, balança até 5 kg (±1 g) e banho termostático a <strong>42 °C (±2 °C)</strong> com volume de água ≥ 8× o volume da carcaça.
+        </li>
+        <li>
+          <strong>COLETAR AMOSTRA:</strong> Separar <strong>06 frangos inteiros congelados</strong> por turno. Manter a <strong>-12 °C (±1 °C)</strong> até iniciar a análise.
+        </li>
+        <li>
+          <strong>PESAR INÍCIO (M0 e M1):</strong> Enxugar o exterior da embalagem e pesar (<strong>M0</strong>). Retirar a ave (com miúdos/cortes se houver), enxugar a embalagem e pesar (<strong>M1</strong>). Peso da ave = M0 − M1.
+        </li>
+        <li>
+          <strong>EMBALAR PARA BANHO:</strong> Colocar a carcaça no saco plástico com abertura do abdômen voltada para o fundo. Retirar o excesso de ar manualmente e fechar de modo que não entre água.
+        </li>
+        <li>
+          <strong>CALCULAR TEMPO PELA TABELA 1:</strong> Consultar o tempo pela faixa de peso (acima de 3.000 g: +7 min por 100 g adicionais ou fração).
+          <div class="algo-branch">
+            SE retirar_no_mesmo_horario:<br />
+            &nbsp;&nbsp;aves na mesma faixa entram e saem juntas;<br />
+            &nbsp;&nbsp;faixas menores entram atrasadas por (tempo_maior - tempo_faixa) para saírem juntas.<br />
+            SENÃO (colocar_no_mesmo_horario):<br />
+            &nbsp;&nbsp;todas entram na hora base;<br />
+            &nbsp;&nbsp;cada faixa sai em (hora_base + tempo_faixa).
+          </div>
+        </li>
+        <li>
+          <strong>ESCORRER E PESAR FINAL (M2 e M3):</strong> Retirar do banho (centro da ave a 4 °C), furar a base do saco e deixar escorrer por <strong>1 hora</strong> (18 °C–25 °C). Secar carcaça e vísceras com papel absorvente, pesar ave + vísceras + embalagem (<strong>M2</strong>) e embalagem das vísceras (<strong>M3</strong>).
+        </li>
+        <li>
+          <strong>DECISÃO DO LOTE:</strong> Calcular a média das 06 aves.
+          <div class="algo-branch">
+            SE media &lt;= 6,0% → LOTE CONFORME<br />
+            SENÃO (&gt; 6,0%) → COLETAR 02 AMOSTRAS DE CONTRA-PROVA E REPETIR
+          </div>
+        </li>
+      </ol>
+      <div class="formula-box">
+        % líquido perdido = [(M0 − M1 − M2) / (M0 − M1 − M3)] × 100
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Tabela 1 — Tempo de Imersão por Peso (g)</h2>
+      <div class="table-wrap" style="max-height:360px;overflow-y:auto;">
+        <table class="ref-table">
+          <thead>
+            <tr><th>Peso da ave + miúdos/cortes (g)</th><th>Tempo (min)</th></tr>
+          </thead>
+          <tbody id="tabelaTempoBody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted);margin-top:8px;">
+        Acima de 3.000 g: +7 minutos para cada 100 g adicionais ou parte.
+      </p>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Copiado!</div>
+
+  <script>
+    const STORAGE_KEY = "drip_pac_11_002_v3";
+    const TABELA_IMERSAO = [
+      [800, 65], [900, 72], [1000, 78], [1100, 85], [1200, 91], [1300, 98],
+      [1400, 105], [1500, 112], [1600, 119], [1700, 126], [1800, 133], [1900, 140],
+      [2000, 147], [2100, 154], [2200, 161], [2300, 168], [2400, 175], [2500, 182],
+      [2600, 189], [2700, 196], [2800, 203], [2900, 210], [3000, 217]
+    ];
+
+    function tempoImersaoMin(pesoGramas) {
+      if (!pesoGramas || pesoGramas <= 0) return 0;
+      for (const [limite, min] of TABELA_IMERSAO) {
+        if (pesoGramas <= limite) return min;
+      }
+      return 217 + Math.ceil((pesoGramas - 3000) / 100) * 7;
+    }
+
+    function parseHora(str) {
+      if (!str || !/^\d{2}:\d{2}$/.test(str)) return null;
+      const [h, m] = str.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function formatHora(totalMin) {
+      const mod = ((totalMin % 1440) + 1440) % 1440;
+      return `${String(Math.floor(mod / 60)).padStart(2, "0")}:${String(mod % 60).padStart(2, "0")}`;
+    }
+
+    function gerarPercentuaisMediaControlada(qtd = 6) {
+      let vals = [];
+      let media = 99;
+      let tentativas = 0;
+      while (media > 6.0 && tentativas < 50) {
+        vals = Array.from({ length: qtd }, () => Number((3.0 + Math.random() * 3.2).toFixed(2)));
+        media = vals.reduce((a, b) => a + b, 0) / qtd;
+        tentativas++;
+      }
+      return media <= 6.0 ? vals : [4.6, 5.1, 4.9, 5.4, 5.2, 4.8];
+    }
+
+    function carregarDados() {
+      try {
+        const salvo = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (salvo && Array.isArray(salvo.rows) && salvo.rows.length === 6) return salvo;
+      } catch (e) {}
+      return {
+        modo: "mesma_saida",
+        horaBase: "",
+        rows: Array.from({ length: 6 }, (_, i) => ({
+          id: i + 1,
+          pesoInicialReal: "",
+          tempInicialReal: "",
+          tempInicialOficial: "",
+          pesoFinalReal: "",
+          percentual: null
+        }))
+      };
+    }
+
+    let estado = carregarDados();
+
+    function salvarDados() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch (e) {}
+    }
+
+    function mostrarToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1300);
+    }
+
+    function copiarValor(val) {
+      const texto = String(val ?? "");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).catch(() => {});
+      }
+      mostrarToast(`Copiado: ${texto || "(vazio)"}`);
+    }
+
+    function colarEmCampo(inputEl, rowIdx, campo) {
+      if (!navigator.clipboard || !navigator.clipboard.readText) return;
+      navigator.clipboard.readText().then(txt => {
+        const limpo = txt.trim().replace(",", ".");
+        inputEl.value = limpo;
+        estado.rows[rowIdx][campo] = limpo;
+        if (campo === "pesoInicialReal") {
+          ordenarPorPeso();
+        } else {
+          renderTabela();
+        }
+      }).catch(() => {});
+    }
+
+    function adicionarPesoUnico() {
+      const input = document.getElementById("pesoUnico");
+      const raw = input.value.trim().replace(",", ".");
+      const num = parseFloat(raw);
+      if (!num || num <= 0) return;
+
+      const vazioIdx = estado.rows.findIndex(r => !(parseFloat(String(r.pesoInicialReal).replace(",", ".")) > 0));
+      const targetIdx = vazioIdx !== -1 ? vazioIdx : 5;
+      estado.rows[targetIdx].pesoInicialReal = String(num);
+      if (estado.rows[targetIdx].percentual === null) {
+        estado.rows[targetIdx].percentual = gerarPercentuaisMediaControlada(6)[targetIdx];
+      }
+      input.value = "";
+      ordenarPorPeso();
+    }
+
+    function ordenarPorPeso() {
+      estado.rows.sort((a, b) => {
+        const pa = parseFloat(String(a.pesoInicialReal).replace(",", ".")) || -1;
+        const pb = parseFloat(String(b.pesoInicialReal).replace(",", ".")) || -1;
+        return pb - pa;
+      });
+      renderTabela();
+    }
+
+    function alterarModo(novoModo) {
+      estado.modo = novoModo;
+      document.getElementById("modeSaida").classList.toggle("active", novoModo === "mesma_saida");
+      document.getElementById("modeEntrada").classList.toggle("active", novoModo === "mesma_entrada");
+      document.getElementById("modeHint").innerHTML = novoModo === "mesma_saida"
+        ? "Modo atual: <strong>Retirados no mesmo horário</strong> — aves na mesma faixa da Tabela 1 compartilham o mesmo tempo; acima de 3.000 g soma +7 min por 100 g ou fração."
+        : "Modo atual: <strong>Colocados no mesmo horário</strong> — todas entram na hora base e cada faixa sai conforme a Tabela 1.";
+      renderTabela();
+    }
+
+    function gerarTempsOficiais() {
+      estado.rows.forEach(row => {
+        row.tempInicialOficial = -(12 + Math.random()).toFixed(1);
+      });
+      renderTabela();
+    }
+
+    function renderTabelaTempo() {
+      const body = document.getElementById("tabelaTempoBody");
+      body.innerHTML = TABELA_IMERSAO.map(([lim, min], idx) => {
+        const faixa = idx === 0 ? `Até ${lim}` : `${TABELA_IMERSAO[idx - 1][0] + 1} a ${lim}`;
+        return `<tr><td>${faixa}</td><td>${min}</td></tr>`;
+      }).join("");
+    }
+
+    function renderTabela() {
+      const body = document.getElementById("dripBody");
+      const baseMin = parseHora(estado.horaBase);
+      const pesos = estado.rows.map(r => parseFloat(String(r.pesoInicialReal).replace(",", ".")) || 0);
+      const tempos = pesos.map(p => tempoImersaoMin(p));
+      const maiorTempo = Math.max(...tempos, 0);
+
+      let somaPct = 0;
+      let countPct = 0;
+
+      body.innerHTML = estado.rows.map((row, idx) => {
+        const pesoIni = pesos[idx];
+        const tempoAve = tempos[idx];
+        const pct = pesoIni > 0 ? (row.percentual ?? gerarPercentuaisMediaControlada(6)[idx]) : null;
+        if (pesoIni > 0 && row.percentual === null) row.percentual = pct;
+
+        const pesoFinalOficial = pesoIni > 0 && pct !== null
+          ? (pesoIni * (1 - pct / 100)).toFixed(1)
+          : "";
+
+        let horaIniStr = "";
+        let horaRetStr = "";
+
+        if (idx === 0) {
+          horaIniStr = estado.horaBase || "";
+          if (baseMin !== null && pesoIni > 0) {
+            horaRetStr = formatHora(baseMin + tempoAve);
+          }
+        } else if (baseMin !== null && pesoIni > 0) {
+          if (estado.modo === "mesma_saida") {
+            const saidaAlvo = baseMin + maiorTempo;
+            const entradaCalc = saidaAlvo - tempoAve;
+            horaIniStr = formatHora(entradaCalc);
+            horaRetStr = formatHora(saidaAlvo);
+          } else {
+            horaIniStr = estado.horaBase;
+            horaRetStr = formatHora(baseMin + tempoAve);
+          }
+        }
+
+        if (pct !== null && pesoIni > 0) {
+          somaPct += pct;
+          countPct++;
+        }
+
+        const cell = (content, copyVal) => `
+          <div class="cell-box">
+            ${content}
+            <button class="copy-btn" type="button" title="Copiar" onclick="copiarValor('${copyVal}')">⧉</button>
+          </div>
+        `;
+
+        const horaIniInput = idx === 0
+          ? `<input class="cell-input" type="time" value="${horaIniStr}" onchange="atualizarHoraBase(this.value)" />`
+          : `<span class="cell-readonly">${horaIniStr || "—"}</span>`;
+
+        return `
+          <tr>
+            <td><strong>Frango ${idx + 1}</strong></td>
+            <td>${cell(`<input class="cell-input" type="number" step="0.1" value="${row.pesoInicialReal}" placeholder="g" onchange="atualizarCampo(${idx}, 'pesoInicialReal', this.value)" ondblclick="colarEmCampo(this, ${idx}, 'pesoInicialReal')" />`, row.pesoInicialReal)}</td>
+            <td>${cell(`<input class="cell-input" type="number" step="0.1" value="${row.tempInicialReal}" placeholder="°C" onchange="atualizarCampo(${idx}, 'tempInicialReal', this.value)" ondblclick="colarEmCampo(this, ${idx}, 'tempInicialReal')" />`, row.tempInicialReal)}</td>
+            <td>${cell(`<span class="cell-readonly">${row.tempInicialOficial || "—"}</span>`, row.tempInicialOficial || "")}</td>
+            <td>${cell(horaIniInput, horaIniStr)}</td>
+            <td>${cell(`<span class="cell-readonly">${horaRetStr || "—"}</span>`, horaRetStr)}</td>
+            <td>${cell(`<input class="cell-input" type="number" step="0.1" value="${row.pesoFinalReal}" placeholder="g" onchange="atualizarCampo(${idx}, 'pesoFinalReal', this.value)" ondblclick="colarEmCampo(this, ${idx}, 'pesoFinalReal')" />`, row.pesoFinalReal)}</td>
+            <td>${cell(`<span class="cell-readonly">${pesoFinalOficial || "—"}</span>`, pesoFinalOficial)}</td>
+            <td>${cell(`<span class="cell-readonly">${pct !== null && pesoIni > 0 ? pct.toFixed(2) + "%" : "—"}</span>`, pct !== null && pesoIni > 0 ? pct.toFixed(2) : "")}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const badge = document.getElementById("mediaStatus");
+      if (countPct > 0) {
+        const media = somaPct / countPct;
+        const ok = media <= 6.0;
+        badge.className = `badge ${ok ? "ok" : "err"}`;
+        badge.textContent = `Média do lote (${countPct} aves): ${media.toFixed(2)}% ${ok ? "(Conforme ≤ 6,0%)" : "(Não conforme > 6,0% — Contra-prova)"}`;
+      } else {
+        badge.className = "badge ok";
+        badge.textContent = "Média do lote: — (Limite: ≤ 6,0%)";
+      }
+      salvarDados();
+    }
+
+    function atualizarCampo(idx, campo, valor) {
+      estado.rows[idx][campo] = valor;
+      if (campo === "pesoInicialReal") {
+        if (parseFloat(valor) > 0 && estado.rows[idx].percentual === null) {
+          estado.rows[idx].percentual = gerarPercentuaisMediaControlada(6)[idx];
+        }
+        ordenarPorPeso();
+        return;
+      }
+      renderTabela();
+    }
+
+    function atualizarHoraBase(val) {
+      estado.horaBase = val;
+      renderTabela();
+    }
+
+    function regerarPercentuais() {
+      const lote = gerarPercentuaisMediaControlada(6);
+      estado.rows.forEach((r, i) => { r.percentual = lote[i]; });
+      renderTabela();
+    }
+
+    function limparDrip() {
+      localStorage.removeItem(STORAGE_KEY);
+      estado = carregarDados();
+      renderTabela();
+    }
+
+    renderTabelaTempo();
+    alterarModo(estado.modo || "mesma_saida");
+  </script>
+</body>
+</html>

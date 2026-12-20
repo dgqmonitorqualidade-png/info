@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checklists de Inspeção | FFO &amp; Abatedouro (Turno 2) — Controle da Qualidade</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --pend: #f59e0b;
+      --group-bg: rgba(56, 189, 248, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 16px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+
+    .topbar-left a.back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .topbar-left a.back-link:hover {
+      text-decoration: underline;
+    }
+
+    .topbar-left h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .topbar-left p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.14);
+      color: #bae6fd;
+    }
+
+    .btn-danger {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: #ef4444;
+      color: #fecaca;
+    }
+
+    .sector-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .stat-card span {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-card strong {
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    .stat-card.ok strong { color: var(--ok); }
+    .stat-card.pend strong { color: var(--pend); }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filter-row input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .filter-row input:focus {
+      border-color: var(--accent);
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    table {
+      width: 100%;
+      min-width: 1120px;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    thead th {
+      background: #0b1324;
+      color: #e2e8f0;
+      font-weight: 700;
+      text-align: center;
+      padding: 11px 8px;
+      border-bottom: 2px solid var(--border);
+      border-right: 1px solid rgba(51, 65, 85, 0.6);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    thead th:nth-child(1),
+    thead th:nth-child(2),
+    thead th:nth-child(3),
+    thead th:nth-child(4) {
+      text-align: left;
+      padding-left: 12px;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+      transition: background 0.15s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    tbody tr.row-concluido {
+      background: rgba(34, 197, 94, 0.13);
+    }
+
+    tbody tr.row-concluido:hover {
+      background: rgba(34, 197, 94, 0.18);
+    }
+
+    tbody tr.group-header {
+      background: var(--group-bg);
+    }
+
+    tbody tr.group-header td {
+      font-weight: 700;
+      color: var(--accent);
+      padding: 8px 12px;
+      letter-spacing: 0.02em;
+    }
+
+    td {
+      padding: 7px 6px;
+      text-align: center;
+      border-right: 1px solid rgba(51, 65, 85, 0.45);
+      vertical-align: middle;
+    }
+
+    td.col-codigo,
+    td.col-planilha,
+    td.col-setor,
+    td.col-obs {
+      text-align: left;
+      padding-left: 12px;
+      white-space: nowrap;
+    }
+
+    td.col-codigo {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.79rem;
+    }
+
+    td.col-planilha {
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    td.col-setor {
+      color: #cbd5e1;
+    }
+
+    td.col-obs {
+      color: var(--muted);
+      font-size: 0.77rem;
+      max-width: 220px;
+      white-space: normal;
+    }
+
+    td.na-cell {
+      color: var(--muted);
+      font-weight: 600;
+      user-select: none;
+    }
+
+    select.cell-select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 4px 20px 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      outline: none;
+      text-align: center;
+      background-repeat: no-repeat;
+      background-position: right 6px center;
+      background-size: 9px;
+      background-image: url("data:image/svg+xml;utf8,<svg fill='%23ffffff' height='12' viewBox='0 0 24 24' width='12' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    }
+
+    select.cell-select.val-ok {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #60a5fa;
+    }
+
+    tr.row-concluido select.cell-select.val-ok {
+      background-color: rgba(34, 197, 94, 0.22);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+
+    select.cell-select.val-pendente {
+      background-color: #e2e8f0;
+      color: #1e293b;
+      border-color: #94a3b8;
+      background-image: url("data:image/svg+xml;utf8,<svg fill='%231e293b' height='12' viewBox='0 0 24 24' width='12' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      min-width: 96px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .status-badge.st-pendente {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #94a3b8;
+    }
+
+    .status-badge.st-concluido {
+      background: #16a34a;
+      color: #ffffff;
+      border: 1px solid #4ade80;
+    }
+
+    .legend {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    /* Link oculto discreto para o modal de Dripping */
+    .hidden-drip-trigger {
+      opacity: 0.06;
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-decoration: none;
+      margin-left: auto;
+      transition: opacity 0.2s ease;
+    }
+
+    .hidden-drip-trigger:hover,
+    .hidden-drip-trigger:focus {
+      opacity: 0.9;
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Modal de Dripping */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .drip-result {
+      background: #0b1324;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drip-result strong {
+      font-size: 1.2rem;
+      color: var(--ok);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-link" href="../index.html">← Voltar ao Início (Controle da Qualidade)</a>
+      <h1>Checklists de Inspeção — Turno 2 (18/12/2026)</h1>
+      <p>Matriz ajustada conforme Planilha de Frequência (BPF 1x/turno; Abatedouro exclusivo em Salmonella; pH e Cloro 3x).</p>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn btn-primary" href="itens-planilhas.html">Ver Itens de Todas as Planilhas →</a>
+      <button class="btn" type="button" onclick="marcarTodasPendentes()">Novo Turno (Tudo Pendente)</button>
+      <button class="btn btn-danger" type="button" onclick="restaurarPadrao()">Restaurar Modelo</button>
+    </div>
+  </header>
+
+  <nav class="sector-tabs" id="sectorTabs" aria-label="Filtro por setor"></nav>
+
+  <section class="summary-bar">
+    <div class="stat-card">
+      <span>Total de Planilhas</span>
+      <strong id="statTotal">0</strong>
+    </div>
+    <div class="stat-card ok">
+      <span>Concluídas</span>
+      <strong id="statConcluidas">0</strong>
+    </div>
+    <div class="stat-card pend">
+      <span>Pendentes</span>
+      <strong id="statPendentes">0</strong>
+    </div>
+    <div class="stat-card">
+      <span>Progresso Geral</span>
+      <strong id="statProgresso">0%</strong>
+    </div>
+  </section>
+
+  <div class="filter-row">
+    <input type="search" id="searchTable" placeholder="Filtrar por código PAC, planilha, setor ou observação..." oninput="filtrarTabela()" />
+  </div>
+
+  <div class="table-wrapper">
+    <table id="checklistTable">
+      <thead>
+        <tr>
+          <th>CÓDIGO</th>
+          <th>PLANILHA</th>
+          <th>SETOR / LOCAL</th>
+          <th>OBSERVAÇÕES</th>
+          <th>1</th>
+          <th>2</th>
+          <th>3</th>
+          <th>4</th>
+          <th>5</th>
+          <th>6</th>
+          <th>7</th>
+          <th>8</th>
+          <th>9</th>
+          <th>10</th>
+          <th>STATUS</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="legend">
+    <span>• <strong>ok</strong> = Coleta / lançamento realizado</span>
+    <span>• <strong>pendente</strong> = Aguardando execução na janela</span>
+    <span>• <strong>—</strong> = Não aplicável à frequência do turno</span>
+    <span>• Clique em <strong>STATUS</strong> para alternar entre <em>PENDENTE</em> e <em>CONCLUÍDO</em>.</span>
+    <a class="hidden-drip-trigger" href="#drip-modal" onclick="abrirModalDrip(event)" aria-label="Abrir calculadora de Dripping">drip</a>
+  </div>
+
+  <!-- Modal oculto para cálculo e redirecionamento do Drip Test -->
+  <div class="modal-backdrop" id="dripModal" role="dialog" aria-modal="true" aria-labelledby="dripModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="dripModalTitle">Drip Test / Dripping — Cálculo Rápido</h2>
+        <button class="modal-close" type="button" onclick="fecharModalDrip()">✕</button>
+      </div>
+      <div class="modal-grid">
+        <div class="field">
+          <label for="m0Kg">Peso Inicial — M0 (kg)</label>
+          <input type="number" step="0.001" id="m0Kg" oninput="calcularDrip()" />
+        </div>
+        <div class="field">
+          <label for="m2Kg">Peso Final — M2 (kg)</label>
+          <input type="number" step="0.001" id="m2Kg" oninput="calcularDrip()" />
+        </div>
+        <div class="field">
+          <label for="m1Kg">Embalagem Frango — M1 (kg)</label>
+          <input type="number" step="0.001" id="m1Kg" value="0" oninput="calcularDrip()" />
+        </div>
+        <div class="field">
+          <label for="m3Kg">Embalagem Miúdos — M3 (kg)</label>
+          <input type="number" step="0.001" id="m3Kg" value="0" oninput="calcularDrip()" />
+        </div>
+      </div>
+      <div class="drip-result">
+        <span>Ganho / Retenção (%)</span>
+        <strong id="dripPct">—</strong>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" type="button" onclick="fecharModalDrip()">Fechar</button>
+        <a class="btn btn-primary" id="dripPageLink" href="drip.html">Abrir página completa do Drip →</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Ajustado conforme Planilha sem título - Página1.pdf (frequências por turno e locais)
+    // Abatedouro exclusivo em Controle de Salmonella; BPFs 1x/turno
+    const rowsData = [
+      { isGroup: true, title: "Fábrica de Farinhas (FFO)", sector: "Fábrica de Farinhas" },
+      { id: "ffo_01_001", codigo: "PAC FFO-01/001 (v2)", planilha: "Presença de Material Estranho", setor: "FFO (Seca / Úmida)", obs: "2x/turno", cols: ["pendente", "pendente", null, null, null, null, null, null, null, null] },
+      { id: "ffo_01_003", codigo: "PAC FFO-01/003 (v2)", planilha: "Dosagem de Aditivos", setor: "FFO", obs: "1x/turno", cols: ["pendente", null, null, null, null, null, null, null, null, null] },
+      { id: "ffo_02_003", codigo: "PAC FFO 02/003 (v8)", planilha: "Higienização Operacional", setor: "FFO (1 Seca / 1 Úmida)", obs: "1 área seca + 1 área úmida", cols: ["pendente", "pendente", null, null, null, null, null, null, null, null] },
+      { id: "ffo_03_001", codigo: "PAC FFO-03/001 (v1)", planilha: "BPF — Fluxo da Barreira Sanitária", setor: "FFO (Seca / Úmida)", obs: "1x/turno (seca e úmida)", cols: ["pendente", null, null, null, null, null, null, null, null, null] },
+      { id: "ffo_03_002", codigo: "PAC FFO-03/002 (v1)", planilha: "BPF — Processo Fabril", setor: "FFO (Seca / Úmida)", obs: "1x/turno (seca e úmida)", cols: ["pendente", null, null, null, null, null, null, null, null, null] },
+      { id: "ffo_03_003", codigo: "PAC FFO-03/003 (v1)", planilha: "BPF — Barreira Sanitária Física", setor: "FFO (Seca / Úmida)", obs: "1x/turno (seca e úmida)", cols: ["pendente", null, null, null, null, null, null, null, null, null] },
+      { id: "ffo_05_001", codigo: "PAC FFO-05/001 (v8)", planilha: "PSO (Seg–Dom)", setor: "FFO", obs: "2x/turno", cols: ["pendente", "pendente", null, null, null, null, null, null, null, null] },
+
+      { isGroup: true, title: "Controle de Salmonella (Abatedouro)", sector: "Abatedouro" },
+      { id: "pac_salmonella", codigo: "Controle Salmonella (v2)", planilha: "Planilha de Controle de Salmonella", setor: "Abatedouro", obs: "A cada hora — tanque de imersão, reuso, tanque 1", cols: ["pendente", "pendente", "pendente", "pendente", "pendente", "pendente", "pendente", "pendente", "pendente", null] },
+
+      { isGroup: true, title: "Plataforma, Higienização e Área Externa", sector: "Plataforma / Gaiolas" },
+      { id: "pac_01_004", codigo: "PAC 01/004 (v13)", planilha: "Sistema de Ventilação", setor: "Sangria / Depenagem / Gaiolas / Plat.", obs: "2x/turno", cols: ["pendente", "pendente", null, null, null, null, null, null, null, null] },
+      { id: "pac_01_005", codigo: "PAC 01/005 (v13)", planilha: "Avaliação de Água Residual", setor: "Sangria / Depenagem / Gaiolas / Plat.", obs: "2x/turno", cols: ["pendente", "pendente", null, null, null, null, null, null, null, null] },
+      { id: "pac_04_002", codigo: "PAC 04/002 (v26)", planilha: "Higienização Operacional / Furadeira", setor: "Sangria / Depenagem / Gaiolas / Plat.", obs: "1x/turno — intervalo produção (20h–21h)", cols: ["pendente", null, null, null, null, null, null, null, null, null] },
+      { id: "pac_04_006", codigo: "PAC 04/006 (v26)", planilha: "Higienização de Gaiolas", setor: "Plataforma / Gaiolas", obs: "Conforme escala do turno", cols: ["pendente", null, null, null, null, null, null, null, null, null] },
+      { id: "pac_04_007", codigo: "PAC 04/007 (v26)", planilha: "Higienização de Caminhões", setor: "Área Externa", obs: "Conforme escala do turno", cols: ["pendente", null, null, null, null, null, null, null, null, null] },
+
+      { isGroup: true, title: "BPF, Barreiras e Sanitários", sector: "Sanitários e Vestiários" },
+      { id: "pac_05_001", codigo: "PAC 05/001 (v16)", planilha: "BPF — Fluxo de Barreiras Sanitárias", setor: "Sangria / Depenagem / Gaiolas / Plat.", obs: "1x/turno", cols: ["pendente", null, null, null, null, null, null, null, null, null] },
+      { id: "pac_05_002", codigo: "PAC 05/002 (v16)", planilha: "BPF — Processo Fabril", setor: "Sangria / Depenagem / Gaiolas / Plat.", obs: "1x/turno", cols: ["pendente", null, null, null, null, null, null, null, null, null] },
+      { id: "pac_05_003", codigo: "PAC 05/003 (v15)", planilha: "BPF — Barreira Sanitária Física", setor: "Sangria / Depenagem / Gaiolas / Plat.", obs: "1x/turno", cols: ["pendente", null, null, null, null, null, null, null, null, null] },
+      { id: "pac_05_004", codigo: "PAC 05/004 (v16)", planilha: "BPF — Área Externa", setor: "Área Externa", obs: "1x/turno", cols: ["pendente", null, null, null, null, null, null, null, null, null] },
+      { id: "pac_05_005", codigo: "PAC 05/005 (v15)", planilha: "BPF — Vestiários e Sanitários (M/F)", setor: "Sanitários e Vestiários", obs: "1x/turno", cols: ["pendente", null, null, null, null, null, null, null, null, null] },
+      { id: "pac_06_001", codigo: "PAC 06/001 (v35)", planilha: "PSO — Procedimentos Sanitários", setor: "Sangria / Depenagem", obs: "2x/turno", cols: ["pendente", "pendente", null, null, null, null, null, null, null, null] },
+
+      { isGroup: true, title: "Temperaturas, Resfriamento e Dosagem", sector: "Temperaturas e Dosagem" },
+      { id: "pac_08_001", codigo: "PAC 08/001 (v22)", planilha: "Temperaturas — Tanques de Escaldagem", setor: "Temperaturas e Dosagem", obs: "2x/turno", cols: ["pendente", "pendente", null, null, null, null, null, null, null, null] },
+      { id: "pac_08_002", codigo: "PAC 08/002 (v23)", planilha: "Temperaturas — Esterilizadores", setor: "Temperaturas e Dosagem", obs: "2x/turno — sangria, depenagem", cols: ["pendente", "pendente", null, null, null, null, null, null, null, null] },
+      { id: "pac_08_004", codigo: "PAC 08/004 (v22)", planilha: "Temperaturas — Tanque de Imersão", setor: "Temperaturas e Dosagem", obs: "1x/turno", cols: ["pendente", null, null, null, null, null, null, null, null, null] },
+      { id: "pac_11_002", codigo: "PAC 11/002 (v21)", planilha: "Método do Gotejamento (Dripping)", setor: "Temperaturas e Dosagem", obs: "1x/turno", cols: ["pendente", null, null, null, null, null, null, null, null, null] },
+      { id: "dosagem_ph_cloro", codigo: "Dosagem pH / Cloro", planilha: "Dosagem de pH e Cloro", setor: "Temperaturas e Dosagem", obs: "3x/turno — reuso, tanque 1, 2 e 3", cols: ["pendente", "pendente", "pendente", null, null, null, null, null, null, null] }
+    ];
+
+    const STORAGE_KEY = "turno2_pdf_checklist_v4";
+    let setorAtivo = "TODOS";
+
+    function carregarEstado() {
+      try {
+        const salvo = localStorage.getItem(STORAGE_KEY);
+        return salvo ? JSON.parse(salvo) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function salvarEstado(estado) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+      } catch (e) {}
+    }
+
+    let estadoAtual = carregarEstado();
+
+    function renderizarAbas() {
+      const nav = document.getElementById("sectorTabs");
+      const setores = [
+        "TODOS",
+        ...new Set(rowsData.filter(r => !r.isGroup).map(r => r.setor))
+      ];
+
+      nav.innerHTML = "";
+      setores.forEach(setor => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `tab-btn ${setorAtivo === setor ? "active" : ""}`;
+        btn.textContent = setor === "TODOS" ? "Todos os Setores" : setor;
+        btn.onclick = () => {
+          setorAtivo = setor;
+          renderizarAbas();
+          filtrarTabela();
+        };
+        nav.appendChild(btn);
+      });
+    }
+
+    function renderizarTabela() {
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+
+      rowsData.forEach(row => {
+        if (row.isGroup) {
+          const tr = document.createElement("tr");
+          tr.className = "group-header";
+          tr.dataset.search = `${row.title} ${row.sector}`.toLowerCase();
+          tr.dataset.sector = row.sector;
+          tr.innerHTML = `<td colspan="15">${row.title}</td>`;
+          tbody.appendChild(tr);
+          return;
+        }
+
+        const tr = document.createElement("tr");
+        tr.dataset.search = `${row.codigo} ${row.planilha} ${row.setor} ${row.obs}`.toLowerCase();
+        tr.dataset.sector = row.setor;
+        tr.dataset.rowId = row.id;
+
+        let html = `<td class="col-codigo">${row.codigo}</td>`;
+        html += `<td class="col-planilha">${row.planilha}</td>`;
+        html += `<td class="col-setor">${row.setor}</td>`;
+        html += `<td class="col-obs">${row.obs}</td>`;
+
+        row.cols.forEach((defaultVal, idx) => {
+          if (defaultVal === null) {
+            html += `<td class="na-cell">—</td>`;
+          } else {
+            const cellKey = `${row.id}_${idx}`;
+            const val = estadoAtual[cellKey] || defaultVal;
+            const cls = val === "ok" ? "val-ok" : "val-pendente";
+            html += `
+              <td>
+                <select class="cell-select ${cls}" data-key="${cellKey}" data-row="${row.id}" onchange="alterarCelula(this)">
+                  <option value="ok" ${val === "ok" ? "selected" : ""}>ok</option>
+                  <option value="pendente" ${val === "pendente" ? "selected" : ""}>pendente</option>
+                </select>
+              </td>
+            `;
+          }
+        });
+
+        html += `<td><span class="status-badge st-pendente" id="status_${row.id}">PENDENTE</span></td>`;
+        tr.innerHTML = html;
+        tbody.appendChild(tr);
+      });
+
+      atualizarStatusEResumo();
+      filtrarTabela();
+    }
+
+    function alterarCelula(selectEl) {
+      const key = selectEl.dataset.key;
+      const val = selectEl.value;
+      estadoAtual[key] = val;
+      salvarEstado(estadoAtual);
+
+      selectEl.classList.remove("val-ok", "val-pendente");
+      selectEl.classList.add(val === "ok" ? "val-ok" : "val-pendente");
+
+      atualizarStatusEResumo();
+    }
+
+    function atualizarStatusEResumo() {
+      let totalLinhas = 0;
+      let concluidas = 0;
+
+      rowsData.forEach(row => {
+        if (row.isGroup) return;
+        totalLinhas++;
+
+        const tr = document.querySelector(`tr[data-row-id="${row.id}"]`);
+        const selects = tr.querySelectorAll("select.cell-select");
+        const todosOk = Array.from(selects).every(s => s.value === "ok");
+        const badge = document.getElementById(`status_${row.id}`);
+
+        const statusManual = estadoAtual[`status_${row.id}`];
+        const isConcluido = statusManual ? statusManual === "CONCLUIDO" : todosOk;
+
+        if (isConcluido) {
+          concluidas++;
+          tr.classList.add("row-concluido");
+          badge.textContent = "CONCLUÍDO";
+          badge.className = "status-badge st-concluido";
+        } else {
+          tr.classList.remove("row-concluido");
+          badge.textContent = "PENDENTE";
+          badge.className = "status-badge st-pendente";
+        }
+
+        badge.onclick = () => {
+          estadoAtual[`status_${row.id}`] = isConcluido ? "PENDENTE" : "CONCLUIDO";
+          salvarEstado(estadoAtual);
+          atualizarStatusEResumo();
+        };
+      });
+
+      const pendentes = totalLinhas - concluidas;
+      const pct = totalLinhas ? Math.round((concluidas / totalLinhas) * 100) : 0;
+
+      document.getElementById("statTotal").textContent = totalLinhas;
+      document.getElementById("statConcluidas").textContent = concluidas;
+      document.getElementById("statPendentes").textContent = pendentes;
+      document.getElementById("statProgresso").textContent = `${pct}%`;
+    }
+
+    function marcarTodasPendentes() {
+      estadoAtual = {};
+      rowsData.forEach(row => {
+        if (row.isGroup) return;
+        estadoAtual[`status_${row.id}`] = "PENDENTE";
+        row.cols.forEach((val, idx) => {
+          if (val !== null) {
+            estadoAtual[`${row.id}_${idx}`] = "pendente";
+          }
+        });
+      });
+      salvarEstado(estadoAtual);
+      renderizarTabela();
+    }
+
+    function restaurarPadrao() {
+      localStorage.removeItem(STORAGE_KEY);
+      estadoAtual = {};
+      renderizarTabela();
+    }
+
+    function filtrarTabela() {
+      const termo = document.getElementById("searchTable").value.toLowerCase().trim();
+      const linhas = document.querySelectorAll("#tableBody tr");
+
+      linhas.forEach(tr => {
+        const txt = tr.dataset.search || "";
+        const sector = tr.dataset.sector || "";
+        const matchSetor = setorAtivo === "TODOS" || sector === setorAtivo;
+        const matchTexto = !termo || txt.includes(termo);
+        tr.style.display = (matchSetor && matchTexto) ? "" : "none";
+      });
+    }
+
+    function abrirModalDrip(event) {
+      if (event) event.preventDefault();
+      document.getElementById("dripModal").classList.add("open");
+      calcularDrip();
+    }
+
+    function fecharModalDrip() {
+      document.getElementById("dripModal").classList.remove("open");
+    }
+
+    function calcularDrip() {
+      const m0 = parseFloat(document.getElementById("m0Kg").value);
+      const m2 = parseFloat(document.getElementById("m2Kg").value);
+      const m1 = parseFloat(document.getElementById("m1Kg").value) || 0;
+      const m3 = parseFloat(document.getElementById("m3Kg").value) || 0;
+
+      if (!m0 || m0 <= 0 || Number.isNaN(m2)) {
+        document.getElementById("dripPct").textContent = "—";
+        return;
+      }
+
+      const pct = (((m2 - m1 - m3) - m0) / m0) * 100;
+      document.getElementById("dripPct").textContent = `${pct.toFixed(2)}%`;
+
+      const params = new URLSearchParams({ m0, m2, m1, m3 });
+      document.getElementById("dripPageLink").href = `drip.html?${params.toString()}`;
+    }
+
+    renderizarAbas();
+    renderizarTabela();
+  </script>
+</body>
+</html>

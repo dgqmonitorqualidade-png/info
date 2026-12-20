@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Itens Completos das Planilhas | Turno 2 (18/12/2026) — Controle da Qualidade</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --pend: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 16px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+
+    .topbar-left a.back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .topbar-left a.back-link:hover {
+      text-decoration: underline;
+    }
+
+    .topbar-left h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .topbar-left p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .controls input {
+      flex: 1;
+      min-width: 240px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .controls input:focus {
+      border-color: var(--accent);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 12px;
+    }
+
+    .pac-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pac-header {
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+      padding-bottom: 8px;
+    }
+
+    .pac-code {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .pac-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pac-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .sub-group {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 8px 0 4px;
+    }
+
+    .item-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .item-list li {
+      font-size: 0.81rem;
+      color: #e2e8f0;
+      background: var(--surface-alt);
+      border: 1px solid rgba(51, 65, 85, 0.55);
+      border-radius: 7px;
+      padding: 6px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .item-code {
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .item-tag {
+      color: var(--muted);
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+
+    .dosagem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .dosagem-box {
+      background: var(--surface-alt);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .dosagem-box h4 {
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .dosagem-box label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin: 4px 0 2px;
+    }
+
+    .dosagem-box select,
+    .dosagem-box input {
+      width: 100%;
+      padding: 5px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #0b1324;
+      color: var(--text);
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-link" href="index.html">← Voltar para a Matriz de Checklists</a>
+      <h1>Itens Completos das Planilhas — Turno 2 (18/12/2026)</h1>
+      <p>Listagem integral extraída de <strong>ffoplat_2.pdf</strong> + registro detalhado de <strong>Dosagem de pH e Cloro</strong> (Reuso, Tanque 1, Tanque 2 e Tanque 3).</p>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn" href="drip.html">Calculadora Drip →</a>
+    </div>
+  </header>
+
+  <div class="controls">
+    <input type="search" id="buscaItem" placeholder="Buscar por PAC, setor, código do item, equipamento (ex.: M37, M16, esterilizador, M0, reuso, bomba)..." oninput="renderCards()" />
+  </div>
+
+  <section class="cards-grid" id="cardsGrid"></section>
+
+  <script>
+    const STORAGE_KEY_DOSAGEM = "dosagem_ph_cloro_v1";
+
+    const planilhasItens = [
+      {
+        codigo: "PAC FFO-01/001 (v2)",
+        nome: "Presença de Material Estranho",
+        setor: "Fábrica de Farinhas",
+        freq: "2x/turno",
+        grupos: [
+          {
+            titulo: "(01.00) Monitoramento",
+            itens: [
+              { cod: "01.01", desc: "Avaliar de forma visual a presença de materiais estranhos na peneira estática pena e depósito de vísceras", tag: "00/02" }
+            ]
+          }
+        ]
+      },
+      {
+        codigo: "PAC FFO-01/003 (v2)",
+        nome: "Dosagem de Aditivos",
+        setor: "Fábrica de Farinhas",
+        freq: "1x/turno",
+        grupos: [
+          {
+            titulo: "(01.00) Monitoramento",
+            itens: [
+              { cod: "01.01", desc: "Avaliar se os equipamentos de dosagem do antioxidante e antissalmonela estão ligados e se estão dosando o produto conforme rotulagem", tag: "00/01" }
+            ]
+          }
+        ]
+      },
+      {
+        codigo: "PAC FFO 02/003 (v8)",
+        nome: "Higienização Operacional",
+        setor: "Fábrica de Farinhas",
+        freq: "1 área seca + 1 área úmida",
+        grupos: [
+          {
+            titulo: "(01.00) Estruturas comuns — Área úmida",
+            itens: [
+              { cod: "01.01", desc: "Paredes, Portas e Colunas", tag: "00/01" },
+              { cod: "01.02", desc: "Pisos, Ralos e canaletas", tag: "00/01" },
+              { cod: "01.03", desc: "Lava Botas e Lavatórios (Pias)", tag: "00/01" },
+              { cod: "01.04", desc: "Saboneteiras para Detergente e Saboneteiras para Sanitizante", tag: "00/01" },
+              { cod: "01.05", desc: "Lixeiras", tag: "00/01" },
+              { cod: "01.06", desc: "Papeleiras", tag: "00/01" }
+            ]
+          },
+          {
+            titulo: "(02.00) Estruturas comuns — Área seca",
+            itens: [
+              { cod: "02.01", desc: "Paredes, Portas e Colunas", tag: "00/01" },
+              { cod: "02.02", desc: "Pisos", tag: "00/01" },
+              { cod: "02.03", desc: "Lava Botas e Lavatórios (Pias)", tag: "00/01" },
+              { cod: "02.04", desc: "Saboneteiras para Detergente e Saboneteiras para Sanitizante", tag: "00/01" },
+              { cod: "02.05", desc: "Lixeiras", tag: "00/01" },
+              { cod: "02.06", desc: "Papeleiras", tag: "00/01" }
+            ]
+          },
+          {
+            titulo: "(03.00) Área úmida (Equipamentos)",
+            itens: [
+              { cod: "03.01", desc: "M37 Peneira Estática de Vísceras", tag: "00/01" },
+              { cod: "03.02", desc: "M49 Blow Tank Vísceras", tag: "00/01" },
+              { cod: "03.03", desc: "M1 Tanque de Recepção de Vísceras", tag: "00/01" },
+              { cod: "03.05", desc: "M48 Tanque de Óleo", tag: "00/01" },
+              { cod: "03.06", desc: "M2 Rosca Alimentadora de Vísceras", tag: "00/01" },
+              { cod: "03.07", desc: "M3 Boca de Alimentação Digestor de Vísceras, Carne e Osso 01", tag: "00/01" },
+              { cod: "03.08", desc: "M4 Boca de Alimentação Digestor de Vísceras, Carne e Osso 02", tag: "00/01" },
+              { cod: "03.09", desc: "M5 Boca de Alimentação Digestor de Vísceras, Carne e Osso 03", tag: "00/01" },
+              { cod: "03.10", desc: "M50 Tanque de Recepção de Penas", tag: "00/01" },
+              { cod: "03.11", desc: "M51 Bomba Transportadora de Penas 1/2", tag: "00/01" },
+              { cod: "03.12", desc: "M6 Peneira Estática de Penas", tag: "00/01" },
+              { cod: "03.13", desc: "M7 Prensa de Penas", tag: "00/01" },
+              { cod: "03.14", desc: "M8 Esteira Transportadora / Silo de penas", tag: "00/01" },
+              { cod: "03.15", desc: "M9 Rosca Transportadora (Penas)", tag: "00/01" },
+              { cod: "03.16", desc: "M10 Rosca de Abastecimento de Penas", tag: "00/01" },
+              { cod: "03.17", desc: "M11 Boca de alimentação digestor de penas e sangue 01", tag: "00/01" },
+              { cod: "03.18", desc: "M12 Boca de alimentação digestor de penas e sangue 02", tag: "00/01" },
+              { cod: "03.19", desc: "M13 Boca de alimentação digestor de penas e sangue 03", tag: "00/01" },
+              { cod: "03.20", desc: "M14 Ciclone de Penas", tag: "00/01" },
+              { cod: "03.21", desc: "M15 Tanque de Sangue", tag: "00/01" }
+            ]
+          },
+          {
+            titulo: "(04.00) Área seca (Equipamentos)",
+            itens: [
+              { cod: "04.01", desc: "M16 Digestor de Vísceras 3", tag: "00/01" },
+              { cod: "04.02", desc: "M17 Digestor de Vísceras 2", tag: "00/01" },
+              { cod: "04.03", desc: "M18 Digestor de Vísceras 1", tag: "00/01" },
+              { cod: "04.05", desc: "M19 Percolador de Vísceras Fritas", tag: "00/01" },
+              { cod: "04.06", desc: "M20 Rosca Alimentadora da Prensa de Vísceras", tag: "00/01" },
+              { cod: "04.07", desc: "M21 Prensa de Vísceras", tag: "00/01" },
+              { cod: "04.08", desc: "M22 Rosca da Saída da Prensa", tag: "00/01" },
+              { cod: "04.09", desc: "M23 Silo Resfriador de Vísceras", tag: "00/01" },
+              { cod: "04.10", desc: "M24 Moinho Farinha de Vísceras", tag: "00/01" },
+              { cod: "04.11", desc: "M25 Rosca da Saída Moinho de Vísceras", tag: "00/01" },
+              { cod: "04.12", desc: "M36 Elevador de Caneca", tag: "00/01" },
+              { cod: "04.13", desc: "M26 Silo Armazenamento de Farinha de Vísceras", tag: "00/01" },
+              { cod: "04.14", desc: "M43 Bomba Transportadora de Óleo de Aves (Prensa)", tag: "00/01" },
+              { cod: "04.15", desc: "M53 Tanque Decantador de óleo de Aves", tag: "00/01" },
+              { cod: "04.16", desc: "M40 Filtro Prensa", tag: "00/01" },
+              { cod: "04.17", desc: "M39 Tanque de Armazenagem de Óleo de Vísceras", tag: "00/01" },
+              { cod: "04.18", desc: "M27 Digestor Batelada de Penas 1", tag: "00/01" },
+              { cod: "04.19", desc: "M28 Digestor Batelada de Penas 2", tag: "00/01" },
+              { cod: "04.20", desc: "M29 Digestor Batelada de Penas 3", tag: "00/01" },
+              { cod: "04.21", desc: "M30 Percoladora de Penas", tag: "00/01" },
+              { cod: "04.22", desc: "M31 Rosca Transportadora de Farinha de Penas", tag: "00/01" },
+              { cod: "04.23", desc: "M32 Secador Contínuo de Farinha de Penas", tag: "00/01" },
+              { cod: "04.24", desc: "M34 Exaustor do Secador", tag: "00/01" },
+              { cod: "04.25", desc: "M33 Moinho Farinha de Penas", tag: "00/01" },
+              { cod: "04.26", desc: "M60 Soprador de Farinha de Pena Hidrolisada e Sangue", tag: "00/01" },
+              { cod: "04.27", desc: "M35 Silo Armazenagem de Farinha de Penas", tag: "00/01" }
+            ]
+          }
+        ]
+      },
+      {
+        codigo: "PAC FFO-03/001 (v1)",
+        nome: "BPF — Fluxo da Barreira Sanitária",
+        setor: "Fábrica de Farinhas",
+        freq: "1x/turno (seca e úmida)",
+        grupos: [
+          {
+            titulo: "(01.00) Área úmida",
+            itens: [
+              { cod: "01.01", desc: "Nome do Colaborador", tag: "00/01" },
+              { cod: "01.02", desc: "Conforme ou Não Conforme", tag: "00/01" }
+            ]
+          },
+          {
+            titulo: "(02.00) Área seca",
+            itens: [
+              { cod: "02.01", desc: "Nome do Colaborador", tag: "00/01" },
+              { cod: "02.02", desc: "Conforme ou Não Conforme", tag: "00/01" }
+            ]
+          }
+        ]
+      },
+      {
+        codigo: "PAC FFO-03/002 (v1)",
+        nome: "BPF — Processo Fabril",
+        setor: "Fábrica de Farinhas",
+        freq: "1x/turno (seca e úmida)",
+        grupos: [
+          {
+            titulo: "(01.00) Área úmida",
+            itens: [
+              { cod: "01.01", desc: "Nome do Colaborador", tag: "00/01" },
+              { cod: "01.02", desc: "Conforme ou Não Conforme", tag: "00/01" }
+            ]
+          },
+          {
+            titulo: "(02.00) Área seca",
+            itens: [
+              { cod: "02.01", desc: "Nome do Colaborador", tag: "00/01" },
+              { cod: "02.02", desc: "Conforme ou Não Conforme", tag: "00/01" }
+            ]
+          }
+        ]
+      },
+      {
+        codigo: "PAC FFO-03/003 (v1)",
+        nome: "BPF — Barreira Sanitária Física",
+        setor: "Fábrica de Farinhas",
+        freq: "1x/turno (seca e úmida)",
+        grupos: [
+          {
+            titulo: "(01.00) Área úmida",
+            itens: [{ cod: "01.01", desc: "Conforme ou Não Conforme", tag: "00/01" }]
+          },
+          {
+            titulo: "(02.00) Área seca",
+            itens: [{ cod: "02.01", desc: "Conforme ou Não Conforme", tag: "00/01" }]
+          }
+        ]
+      },
+      {
+        codigo: "PAC FFO-05/001 (v8)",
+        nome: "PSO — Procedimentos Sanitários Operacionais",
+        setor: "Fábrica de Farinhas",
+        freq: "2x/turno (Seg–Dom)",
+        grupos: [
+          {
+            titulo: "(01.00) Vísceras Não Comestíveis (Peneira Estática)",
+            itens: [
+              { cod: "01.01", desc: "Avaliar de forma visual quanto à presença de vísceras paradas na peneira estática e/ou digestores", tag: "00/02" }
+            ]
+          },
+          {
+            titulo: "(02.00) Penas Não Comestíveis (Peneira Estática)",
+            itens: [
+              { cod: "02.01", desc: "Avaliar de forma visual quanto à presença de penas paradas na peneira estática e/ou digestores", tag: "00/02" }
+            ]
+          },
+          {
+            titulo: "(03.00) Acondicionamento e higiene dos utensílios",
+            itens: [
+              { cod: "03.01", desc: "Avaliar de forma visual a disposição dos utensílios", tag: "00/02" },
+              { cod: "03.02", desc: "Avaliar de forma visual a higiene dos utensílios utilizados durante os processos", tag: "00/02" },
+              { cod: "03.03", desc: "Avaliar de forma visual a presença de utensílios/objetos estranhos no setor", tag: "00/02" }
+            ]
+          },
+          {
+            titulo: "(04.00) Pedilúvio",
+            itens: [
+              { cod: "04.01", desc: "Avaliar de forma visual se há disponível pedilúvio com cal na barreira sanitária da área seca e nas escadarias de acesso", tag: "00/02" }
+            ]
+          }
+        ]
+      },
+      {
+        codigo: "Controle Salmonella (v2)",
+        nome: "Planilha de Controle de Salmonella",
+        setor: "Abatedouro",
+        freq: "A cada hora",
+        grupos: [
+          {
+            titulo: "(01.000) Controle — Salmonella",
+            itens: [
+              { cod: "01.001", desc: "pH da água do tanque de escaldagem", tag: "00/200" },
+              { cod: "01.002", desc: "pH da água do tanque de higienização de gaiolas", tag: "00/200" },
+              { cod: "01.003", desc: "Ponto avaliado", tag: "00/200" },
+              { cod: "01.004", desc: "Cloro da rede geral (pontos)", tag: "00/200" },
+              { cod: "01.005", desc: "Cloro da água do chuveiro final", tag: "00/200" },
+              { cod: "01.006", desc: "Cloro da água de reuso (mínimo 1,5)", tag: "00/200" },
+              { cod: "01.007", desc: "Procedimento de higienização (C ou NC)", tag: "00/200" },
+              { cod: "01.008", desc: "Diluição e % de sabão", tag: "00/200" },
+              { cod: "01.009", desc: "Procedimento de sanitização (C ou NC)", tag: "00/200" },
+              { cod: "01.010", desc: "Diluição e % de sanitizante", tag: "00/200" }
+            ]
+          }
+        ]
+      },
+      {
+        codigo: "PAC 01/004 (v13)",
+        nome: "Sistema de Ventilação",
+        setor: "Sangria / Depenagem / Gaiolas / Plat.",
+        freq: "2x/turno",
+        grupos: [
+          {
+            titulo: "(01.00) Plataforma e Pendura",
+            itens: [{ cod: "01.01", desc: "Avaliar a presença de condensação", tag: "00/02" }]
+          },
+          {
+            titulo: "(02.00) Higienização de Gaiolas",
+            itens: [
+              { cod: "02.01", desc: "Avaliar a presença de condensação", tag: "00/02" },
+              { cod: "02.03", desc: "Avaliar a presença de vapores", tag: "00/02" }
+            ]
+          },
+          {
+            titulo: "(03.00) Sangria",
+            itens: [{ cod: "03.01", desc: "Avaliar a presença de condensação", tag: "00/02" }]
+          },
+          {
+            titulo: "(04.00) Escaldagem e Depenagem",
+            itens: [
+              { cod: "04.01", desc: "Avaliar a presença de condensação", tag: "00/02" },
+              { cod: "04.03", desc: "Avaliar a presença de vapores", tag: "00/02" }
+            ]
+          },
+          {
+            titulo: "(05.00) Pré-Resfriamento de Carcaças",
+            itens: [{ cod: "05.00", desc: "Grupo exibido na captura como NA", tag: "NA" }]
+          }
+        ]
+      },
+      {
+        codigo: "PAC 01/005 (v13)",
+        nome: "Avaliação de Águas Residuais",
+        setor: "Sangria / Depenagem / Gaiolas / Plat.",
+        freq: "2x/turno",
+        grupos: [
+          {
+            titulo: "(01.00) Plataforma e Pendura",
+            itens: [
+              { cod: "01.01", desc: "Avaliar a presença de águas residuais no piso e/ou calhas e/ou canaletas", tag: "00/02" },
+              { cod: "01.02", desc: "Avaliar a ocorrência de vazamento e/ou danos estruturais", tag: "00/02" }
+            ]
+          },
+          {
+            titulo: "(02.00) Higienização de Gaiolas",
+            itens: [
+              { cod: "02.01", desc: "Avaliar a presença de águas residuais no piso e/ou calhas e/ou canaletas", tag: "00/02" },
+              { cod: "02.02", desc: "Avaliar a ocorrência de vazamento e/ou danos estruturais", tag: "00/02" }
+            ]
+          },
+          {
+            titulo: "(03.00) Sangria",
+            itens: [
+              { cod: "03.01", desc: "Avaliar a presença de águas residuais no piso e/ou calhas e/ou canaletas", tag: "00/02" },
+              { cod: "03.02", desc: "Avaliar a ocorrência de vazamento e/ou danos estruturais", tag: "00/02" }
+            ]
+          },
+          {
+            titulo: "(04.00) Escaldagem e Depenagem",
+            itens: [
+              { cod: "04.01", desc: "Avaliar a presença de águas residuais no piso e/ou calhas e/ou canaletas", tag: "00/02" },
+              { cod: "04.02", desc: "Avaliar a ocorrência de vazamento e/ou danos estruturais", tag: "00/02" }
+            ]
+          }
+        ]
+      },
+      {
+        codigo: "PAC 04/002 (v26)",
+        nome: "Higienização Operacional / Higienização da Furadeira e Peças",
+        setor: "Sangria / Depenagem / Gaiolas / Plat.",
+        freq: "1x/turno (intervalo 20h–21h)",
+        grupos: [
+          {
+            titulo: "(01.000) Plataforma de Recepção e Pendura",
+            itens: [
+              { cod: "01.001", desc: "Nórias e Ganchos", tag: "00/01" },
+              { cod: "01.002", desc: "Estruturas Metálicas", tag: "00/01" },
+              { cod: "01.003", desc: "Esteiras Transportadoras", tag: "00/01" },
+              { cod: "01.004", desc: "Plataforma móvel de Descarga (Rampa)", tag: "00/01" },
+              { cod: "01.005", desc: "Suportes", tag: "00/01" },
+              { cod: "01.006", desc: "Parapeito de Aves", tag: "00/01" },
+              { cod: "01.007", desc: "Insensibilizador (Cuba e Proteção do Insensibilizador)", tag: "00/01" }
+            ]
+          },
+          {
+            titulo: "(02.000) Higienização de Gaiolas",
+            itens: [
+              { cod: "02.001", desc: "Máquina de Lavar Gaiolas", tag: "00/01" },
+              { cod: "02.002", desc: "Esteira de empilhamento de Gaiolas", tag: "00/01" },
+              { cod: "02.003", desc: "Estruturas Metálicas", tag: "00/01" },
+              { cod: "02.004", desc: "Tanque de Imersão", tag: "00/01" },
+              { cod: "02.005", desc: "Capela de Desinfecção", tag: "00/01" }
+            ]
+          },
+          {
+            titulo: "(03.000) Sangria",
+            itens: [
+              { cod: "03.001", desc: "Sangrador Automático (Disco e Proteção)", tag: "00/01" },
+              { cod: "03.002", desc: "Estruturas Metálicas", tag: "00/01" },
+              { cod: "03.003", desc: "Nórias e Ganchos", tag: "00/01" }
+            ]
+          },
+          {
+            titulo: "(04.000) Escaldagem e Depenagem",
+            itens: [
+              { cod: "04.001", desc: "Escaldador de Cabeças", tag: "00/01" },
+              { cod: "04.002", desc: "Depilador de Patas", tag: "00/01" },
+              { cod: "04.003", desc: "Desenganchador / Derrubador de Patas", tag: "00/01" },
+              { cod: "04.004", desc: "Cortador de Patas", tag: "00/01" },
+              { cod: "04.005", desc: "Depenadeiras (Desbaste e Acabamento)", tag: "00/01" },
+              { cod: "04.006", desc: "Depilador de Sambiquira", tag: "00/01" },
+              { cod: "04.007", desc: "Depilador de Canelas", tag: "00/01" },
+              { cod: "04.008", desc: "Arrancador de Cabeças", tag: "00/01" },
+              { cod: "04.009", desc: "Transferidor Automático de Aves", tag: "00/01" },
+              { cod: "04.010", desc: "Esteira de Rependura", tag: "00/01" },
+              { cod: "04.011", desc: "Esteira Transportadora de Patas", tag: "00/01" },
+              { cod: "04.012", desc: "Nórias e Ganchos", tag: "00/01" },
+              { cod: "04.013", desc: "Mesa de Recepção de Patas", tag: "00/01" },
+              { cod: "04.014", desc: "Chuveiro e Lavador de Ganchos", tag: "00/01" }
+            ]
+          }
+        ]
+      },
+      {
+        codigo: "PAC 04/006 (v26)",
+        nome: "Higienização de Gaiolas",
+        setor: "Plataforma / Gaiolas",
+        freq: "Conforme escala",
+        grupos: [
+          {
+            titulo: "(01.000) Higienização de Gaiolas",
+            itens: [{ cod: "01.001", desc: "N° de Gaiolas Não Conforme", tag: "00/01" }]
+          },
+          {
+            titulo: "(02.000) pH Gaiolas",
+            itens: [{ cod: "02.001", desc: "pH", tag: "00/01" }]
+          }
+        ]
+      },
+      {
+        codigo: "PAC 04/007 (v26)",
+        nome: "Higienização de Caminhões de Frango Vivo",
+        setor: "Área Externa",
+        freq: "Conforme escala",
+        grupos: [
+          {
+            titulo: "(01.000) Higienização de Caminhões de Frango Vivo",
+            itens: [{ cod: "01.001", desc: "N° de Caminhões Não Conforme", tag: "00/01" }]
+          }
+        ]
+      },
+      {
+        codigo: "PAC 05/001 (v16)",
+        nome: "BPF — Fluxo de Barreiras Sanitárias",
+        setor: "Sangria / Depenagem / Gaiolas / Plat.",
+        freq: "1x/turno",
+        grupos: [
+          {
+            titulo: "Entradas monitoradas",
+            itens: [
+              { cod: "01.001–01.002", desc: "Entrada da Plataforma de Pendura (Colaborador / C ou NC)", tag: "00/01" },
+              { cod: "02.001–02.002", desc: "Entrada da Higienização de Gaiolas (Colaborador / C ou NC)", tag: "00/01" },
+              { cod: "03.001–03.002", desc: "Entrada da Sangria (Colaborador / C ou NC)", tag: "00/01" },
+              { cod: "04.001–04.002", desc: "Entrada da Escaldagem e Depenagem (Colaborador / C ou NC)", tag: "00/01" },
+              { cod: "05.000", desc: "Entrada de Pré-Resfriamento e Embalagem Primária de Frango Inteiro e Miúdos", tag: "00/01" }
+            ]
+          }
+        ]
+      },
+      {
+        codigo: "PAC 05/002 (v16)",
+        nome: "BPF — Processo Fabril",
+        setor: "Sangria / Depenagem / Gaiolas / Plat.",
+        freq: "1x/turno",
+        grupos: [
+          {
+            titulo: "Áreas",
+            itens: [
+              { cod: "01.001–01.002", desc: "Plataforma (Nome do Colaborador / C ou NC)", tag: "00/01" },
+              { cod: "02.001–02.002", desc: "Higienização de Gaiolas (Nome do Colaborador / C ou NC)", tag: "00/01" },
+              { cod: "03.001–03.002", desc: "Sangria (Nome do Colaborador / C ou NC)", tag: "00/01" },
+              { cod: "04.001–04.002", desc: "Escaldagem e Depenagem (Nome do Colaborador / C ou NC)", tag: "00/01" }
+            ]
+          }
+        ]
+      },
+      {
+        codigo: "PAC 05/003 (v15)",
+        nome: "BPF — Barreira Sanitária Física",
+        setor: "Sangria / Depenagem / Gaiolas / Plat.",
+        freq: "1x/turno",
+        grupos: [
+          {
+            titulo: "Entradas monitoradas",
+            itens: [
+              { cod: "01.001", desc: "Entrada da Plataforma de Pendura (C ou NC)", tag: "00/01" },
+              { cod: "02.001", desc: "Entrada da Higienização de Gaiolas (C ou NC)", tag: "00/01" },
+              { cod: "03.001", desc: "Entrada da Sangria (C ou NC)", tag: "00/01" },
+              { cod: "04.001", desc: "Entrada da Escaldagem/Depenagem (C ou NC)", tag: "00/01" }
+            ]
+          }
+        ]
+      },
+      {
+        codigo: "PAC 05/004 (v16)",
+        nome: "BPF — Área Externa",
+        setor: "Área Externa",
+        freq: "1x/turno",
+        grupos: [
+          {
+            titulo: "(01.000) Monitoramento de BPF — Área Externa",
+            itens: [
+              { cod: "01.001", desc: "Área do Monitoramento", tag: "00/01" },
+              { cod: "01.002", desc: "Monitoramento de BPF — Área Externa", tag: "00/01" },
+              { cod: "01.003", desc: "Nome do Colaborador", tag: "00/01" }
+            ]
+          }
+        ]
+      },
+      {
+        codigo: "PAC 05/005 (v15)",
+        nome: "BPF — Avaliação de Vestiários e Sanitários (M/F)",
+        setor: "Sanitários e Vestiários",
+        freq: "1x/turno",
+        grupos: [
+          {
+            titulo: "(01.000) Feminino",
+            itens: [
+              { cod: "01.001", desc: "Local (Sanitário/Vestiário — Branco/Colorido)", tag: "00/02" },
+              { cod: "01.002", desc: "Monitoramento de BPF — Infraestrutura (C/NC + obs.)", tag: "00/02" }
+            ]
+          },
+          {
+            titulo: "(02.000) Masculino",
+            itens: [
+              { cod: "02.001", desc: "Local (Sanitário/Vestiário — Branco/Colorido)", tag: "00/02" },
+              { cod: "02.002", desc: "Monitoramento de BPF — Infraestrutura (C/NC + obs.)", tag: "00/02" }
+            ]
+          }
+        ]
+      },
+      {
+        codigo: "PAC 06/001 (v35)",
+        nome: "PSO — Procedimentos Sanitários Operacionais",
+        setor: "Sangria / Depenagem",
+        freq: "2x/turno",
+        grupos: [
+          {
+            titulo: "Sangria",
+            itens: [
+              { cod: "01.01", desc: "Eficiência do sistema de autolavagem do disco de corte (bicos aspersores)", tag: "00/02" },
+              { cod: "02.01", desc: "Utensílios e instrumentos dispostos em local correto", tag: "00/02" },
+              { cod: "02.02", desc: "Utilização de bacias, caixas e monoblocos sobre estrados/bases/carrinhos", tag: "00/02" },
+              { cod: "02.03", desc: "Cor das bacias e caixas conforme destinação", tag: "00/02" }
+            ]
+          },
+          {
+            titulo: "Escaldagem e Depenagem",
+            itens: [
+              { cod: "03.01–03.03", desc: "Depenagem — Máquina: velocidade (ganchos/min), carcaças com pena e %", tag: "00/02" },
+              { cod: "04.01–04.03", desc: "Depenagem — Repasse: velocidade (ganchos/min), carcaças com pena e %", tag: "00/02" },
+              { cod: "05.01–05.03", desc: "Transpasse: velocidade, desempenho do equipamento e %", tag: "00/02" },
+              { cod: "06.01", desc: "Autolavagem do disco de corte de pés", tag: "00/02" },
+              { cod: "07.01–07.03", desc: "Arrancador de cabeças: velocidade, eficiência e %", tag: "00/02" },
+              { cod: "08.01", desc: "Eficiência do chuveiro de lavagem de carcaças na depenagem", tag: "00/02" },
+              { cod: "09.01–09.03", desc: "Fluxo contínuo: recolhimento de carcaças (depenadeira, transpasse e artrite)", tag: "00/02" },
+              { cod: "10.01–10.03", desc: "Manipulação adequada: utensílios, estrados e cores de bacias/caixas", tag: "00/02" },
+              { cod: "11.01", desc: "Autolavagem da nórea de gancho e esteira de rependura", tag: "00/02" }
+            ]
+          }
+        ]
+      },
+      {
+        codigo: "PAC 08/001 (v22)",
+        nome: "Controle de Temperaturas — Água dos Tanques de Escaldagem",
+        setor: "Temperaturas e Dosagem",
+        freq: "2x/turno",
+        grupos: [
+          {
+            titulo: "Escaldagem",
+            itens: [
+              { cod: "01.01", desc: "Tanque de Escaldagem n° 1 — Temperatura", tag: "00/02" },
+              { cod: "02.01", desc: "Tanque de Escaldagem n° 2 — Temperatura", tag: "00/02" },
+              { cod: "03.01", desc: "Tanque de Escaldagem n° 3 — Temperatura", tag: "00/02" }
+            ]
+          }
+        ]
+      },
+      {
+        codigo: "PAC 08/002 (v23)",
+        nome: "Controle de Temperaturas — Água dos Esterilizadores",
+        setor: "Temperaturas e Dosagem",
+        freq: "2x/turno",
+        grupos: [
+          {
+            titulo: "(01.00) Sangria",
+            itens: [
+              { cod: "01.01", desc: "Esterilizador n° 01", tag: "00/02" },
+              { cod: "01.02", desc: "Tempo de permanência dos utensílios nos esterilizadores", tag: "00/02" }
+            ]
+          },
+          {
+            titulo: "(02.00) Escaldagem/Depenagem",
+            itens: [
+              { cod: "02.01", desc: "Esterilizador n° 01", tag: "00/02" },
+              { cod: "02.02", desc: "Tempo de permanência dos utensílios nos esterilizadores", tag: "00/02" },
+              { cod: "02.03", desc: "Esterilizador n° 02", tag: "00/02" },
+              { cod: "02.04", desc: "Tempo de permanência dos utensílios nos esterilizadores", tag: "00/02" }
+            ]
+          }
+        ]
+      },
+      {
+        codigo: "PAC 08/004 (v22)",
+        nome: "Controle de Temperaturas — Água do Tanque de Imersão",
+        setor: "Temperaturas e Dosagem",
+        freq: "1x/turno",
+        grupos: [
+          {
+            titulo: "(01.00) Tanque de Imersão",
+            itens: [{ cod: "01.01", desc: "Temperatura", tag: "00/01" }]
+          }
+        ]
+      },
+      {
+        codigo: "PAC 11/002 (v21)",
+        nome: "Método do Gotejamento (Drip Test / Dripping)",
+        setor: "Temperaturas e Dosagem",
+        freq: "1x/turno",
+        grupos: [
+          {
+            titulo: "(01.000) Data",
+            itens: [{ cod: "01.001", desc: "Data de Produção", tag: "00/01" }]
+          },
+          {
+            titulo: "(02.000–07.000) Amostras 1 a 6 (cada amostra)",
+            itens: [
+              { cod: "X.001", desc: "Peso Inicial — M0 (kg)", tag: "00/01" },
+              { cod: "X.002", desc: "Temperatura da Carcaça (°C)", tag: "00/01" },
+              { cod: "X.003", desc: "Hora Entrada (banho)", tag: "00/01" },
+              { cod: "X.004", desc: "Hora Retirada (banho)", tag: "00/01" },
+              { cod: "X.005", desc: "Peso Final — M2 (kg)", tag: "00/01" },
+              { cod: "X.006", desc: "Peso Embalagem de Frango — M1 (kg)", tag: "00/01" },
+              { cod: "X.007", desc: "Peso Embalagem de Miúdos — M3 (kg)", tag: "00/01" },
+              { cod: "X.008", desc: "Resultado (%)", tag: "00/01" }
+            ]
+          },
+          {
+            titulo: "Fechamento",
+            itens: [
+              { cod: "08.00", desc: "Média (%)", tag: "00/01" },
+              { cod: "09.00", desc: "Temperatura Ambiente do Setor", tag: "00/01" },
+              { cod: "10.00", desc: "Verificação", tag: "00/01" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const pontosDosagem = [
+      { id: "reuso", label: "Reuso" },
+      { id: "tanque1", label: "Tanque 1" },
+      { id: "tanque2", label: "Tanque 2" },
+      { id: "tanque3", label: "Tanque 3" }
+    ];
+
+    function carregarDosagem() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_DOSAGEM)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function salvarDosagem(key, val) {
+      const dados = carregarDosagem();
+      dados[key] = val;
+      try {
+        localStorage.setItem(STORAGE_KEY_DOSAGEM, JSON.stringify(dados));
+      } catch (e) {}
+    }
+
+    function criarCardDosagem() {
+      const dados = carregarDosagem();
+      const card = document.createElement("article");
+      card.className = "pac-card";
+      card.style.gridColumn = "1 / -1";
+
+      const boxes = pontosDosagem.map(p => {
+        const bomba = dados[`${p.id}_bomba`] || "Sim";
+        const pct = dados[`${p.id}_pct`] || "";
+        const cloro = dados[`${p.id}_cloro`] || "";
+        return `
+          <div class="dosagem-box">
+            <h4>${p.label}</h4>
+            <label for="${p.id}_bomba">Bomba ligada?</label>
+            <select id="${p.id}_bomba" onchange="salvarDosagem('${p.id}_bomba', this.value)">
+              <option value="Sim" ${bomba === "Sim" ? "selected" : ""}>Sim</option>
+              <option value="Não" ${bomba === "Não" ? "selected" : ""}>Não</option>
+            </select>
+            <label for="${p.id}_pct">Percentual (%)</label>
+            <input type="number" step="0.1" id="${p.id}_pct" value="${pct}" placeholder="Ex.: 50" oninput="salvarDosagem('${p.id}_pct', this.value)" />
+            <label for="${p.id}_cloro">Valor do Cloro (ppm)</label>
+            <input type="number" step="0.01" id="${p.id}_cloro" value="${cloro}" placeholder="Ex.: 2.0" oninput="salvarDosagem('${p.id}_cloro', this.value)" />
+          </div>
+        `;
+      }).join("");
+
+      card.innerHTML = `
+        <div class="pac-header">
+          <div class="pac-code">Dosagem de pH e Cloro</div>
+          <div class="pac-title">Controle de Dosagem — Reuso, Tanque 1, Tanque 2 e Tanque 3</div>
+        </div>
+        <div class="pac-meta">Setor: <strong>Temperaturas e Dosagem</strong> • Frequência: <strong>3x/turno</strong> • Salvo automaticamente no navegador</div>
+        <div class="dosagem-grid">${boxes}</div>
+      `;
+      return card;
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cardsGrid");
+      const termo = document.getElementById("buscaItem").value.toLowerCase().trim();
+      grid.innerHTML = "";
+
+      const filtradas = planilhasItens.filter(pac => {
+        if (!termo) return true;
+        const txt = pac.grupos.map(g => g.titulo + " " + g.itens.map(i => `${i.cod} ${i.desc} ${i.tag}`).join(" ")).join(" ");
+        return `${pac.codigo} ${pac.nome} ${pac.setor} ${pac.freq} ${txt}`.toLowerCase().includes(termo);
+      });
+
+      filtradas.forEach(pac => {
+        const card = document.createElement("article");
+        card.className = "pac-card";
+        const gruposHtml = pac.grupos.map(g => `
+          <div class="sub-group">${g.titulo}</div>
+          <ul class="item-list">
+            ${g.itens.map(item => `
+              <li>
+                <span><strong class="item-code">${item.cod}</strong> — ${item.desc}</span>
+                <span class="item-tag">${item.tag}</span>
+              </li>
+            `).join("")}
+          </ul>
+        `).join("");
+
+        card.innerHTML = `
+          <div class="pac-header">
+            <div class="pac-code">${pac.codigo}</div>
+            <div class="pac-title">${pac.nome}</div>
+          </div>
+          <div class="pac-meta">Setor: <strong>${pac.setor}</strong> • Frequência: <strong>${pac.freq}</strong></div>
+          ${gruposHtml}
+        `;
+        grid.appendChild(card);
+      });
+
+      if (!termo || "dosagem ph cloro reuso tanque 1 2 3 bomba percentual".includes(termo)) {
+        grid.appendChild(criarCardDosagem());
+      }
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>
+

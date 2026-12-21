@@ -76,6 +76,12 @@
       color: #e0f2fe;
     }
 
+    .btn-warn {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--warn);
+      color: #fde68a;
+    }
+
     .btn-mode {
       padding: 8px 14px;
       border-radius: 8px;
@@ -150,6 +156,43 @@
       gap: 6px;
     }
 
+    .alarm-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      background: #0b1324;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.82rem;
+    }
+
+    .alarm-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--muted);
+      display: inline-block;
+    }
+
+    .dot.armed { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    .dot.ringing { background: var(--warn); box-shadow: 0 0 12px var(--warn); animation: pulse 0.7s infinite alternate; }
+
+    @keyframes pulse {
+      from { transform: scale(1); opacity: 1; }
+      to { transform: scale(1.35); opacity: 0.65; }
+    }
+
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -160,7 +203,7 @@
 
     table {
       width: 100%;
-      min-width: 1220px;
+      min-width: 1320px;
       border-collapse: collapse;
       font-size: 0.82rem;
     }
@@ -181,6 +224,10 @@
       border-right: 1px solid rgba(51, 65, 85, 0.45);
       text-align: center;
       vertical-align: middle;
+    }
+
+    tr.alarm-due td {
+      background: rgba(245, 158, 11, 0.14);
     }
 
     .cell-box {
@@ -206,6 +253,24 @@
       background: rgba(15, 23, 42, 0.65);
       color: #cbd5e1;
       border-style: dashed;
+    }
+
+    .alarm-tag {
+      display: inline-block;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.14);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      white-space: nowrap;
+    }
+
+    .alarm-tag.fired {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      border-color: var(--warn);
     }
 
     .copy-btn {
@@ -305,6 +370,32 @@
       color: #7dd3fc;
     }
 
+    .alarm-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .alarm-modal.show { display: flex; }
+
+    .alarm-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 2px solid var(--warn);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .alarm-box h3 { color: #fde68a; font-size: 1.15rem; margin-bottom: 8px; }
+    .alarm-box p { color: var(--text); font-size: 0.9rem; margin-bottom: 14px; }
+
     .toast {
       position: fixed;
       bottom: 18px;
@@ -318,6 +409,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
+      z-index: 1000;
     }
 
     .toast.show { opacity: 1; }
@@ -329,9 +421,11 @@
     <div>
       <a href="checklist-plataforma.html">← Voltar à Matriz de Checklists</a>
       <h1>Método do Gotejamento (Drip Test / Dripping) — PAC 11/002</h1>
-      <p>Ordenação automática por peso • Temperatura oficial aleatória (-12 °C a -13 °C) • Faixas da Tabela 1</p>
+      <p>Ordenação automática por peso • Temperatura oficial aleatória (-12 °C a -13 °C) • Alarme 5 min antes de cada horário</p>
     </div>
     <div class="actions">
+      <button class="btn btn-warn" id="btnAudio" type="button" onclick="ativarAlarmes()">Ativar Som &amp; Notificação</button>
+      <button class="btn" type="button" onclick="testarAlarme()">Testar Alarme</button>
       <button class="btn" type="button" onclick="regerarPercentuais()">Regerar % (3,0%–6,2%)</button>
       <button class="btn" type="button" onclick="limparDrip()">Limpar Lançamentos</button>
       <a class="btn" href="itens-planilhas.html">Ver Itens dos PACs</a>
@@ -367,6 +461,18 @@
       </div>
     </div>
 
+    <div class="alarm-bar">
+      <div class="alarm-status">
+        <span class="dot" id="alarmDot"></span>
+        <strong id="alarmStateText">Alarmes: aguardando ativação de áudio</strong>
+        <span style="color:var(--muted);" id="nextAlarmText">• Próximo aviso (-5 min): —</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span id="clockNow" style="font-family:ui-monospace,monospace;color:#7dd3fc;">Hora: --:--:--</span>
+        <button class="btn" type="button" onclick="resetarDisparosAlarme()">Rearmar Avisos</button>
+      </div>
+    </div>
+
     <div class="table-wrap">
       <table id="dripTable">
         <thead>
@@ -379,7 +485,9 @@
               <div><button class="th-btn" type="button" onclick="gerarTempsOficiais()">Gerar -12 a -13</button></div>
             </th>
             <th>hora inicial</th>
+            <th>alarme entrada (-5m)</th>
             <th>hora de retirada</th>
+            <th>alarme retirada (-5m)</th>
             <th>peso final real (g)</th>
             <th>peso final oficial (g)</th>
             <th>percentual (%)</th>
@@ -392,7 +500,7 @@
     <div class="summary-row">
       <div id="mediaStatus" class="badge ok">Média do lote: — (Limite: ≤ 6,0%)</div>
       <div style="font-size:0.8rem;color:var(--muted);" id="modeHint">
-        Modo atual: <strong>Retirados no mesmo horário</strong> — aves na mesma faixa da Tabela 1 compartilham o mesmo tempo; acima de 3.000 g soma +7 min por 100 g ou fração.
+        Modo atual: <strong>Retirados no mesmo horário</strong> — saída ancorada na retirada do Frango 1; demais entram em (retirada_1 - tempo_ave).
       </div>
     </div>
   </section>
@@ -417,11 +525,11 @@
           <strong>CALCULAR TEMPO PELA TABELA 1:</strong> Consultar o tempo pela faixa de peso (acima de 3.000 g: +7 min por 100 g adicionais ou fração).
           <div class="algo-branch">
             SE retirar_no_mesmo_horario:<br />
-            &nbsp;&nbsp;aves na mesma faixa entram e saem juntas;<br />
-            &nbsp;&nbsp;faixas menores entram atrasadas por (tempo_maior - tempo_faixa) para saírem juntas.<br />
+            &nbsp;&nbsp;saida_ref = hora_base + tempo_frango_1;<br />
+            &nbsp;&nbsp;cada ave sai em saida_ref e entra em (saida_ref - tempo_ave).<br />
             SENÃO (colocar_no_mesmo_horario):<br />
-            &nbsp;&nbsp;todas entram na hora base;<br />
-            &nbsp;&nbsp;cada faixa sai em (hora_base + tempo_faixa).
+            &nbsp;&nbsp;todas entram em hora_base;<br />
+            &nbsp;&nbsp;cada ave sai em (hora_base + tempo_ave).
           </div>
         </li>
         <li>
@@ -456,10 +564,22 @@
     </section>
   </div>
 
+  <div class="alarm-modal" id="alarmModal" role="dialog" aria-modal="true" aria-labelledby="alarmTitle">
+    <div class="alarm-box">
+      <h3 id="alarmTitle">⏰ Alarme Drip Test (-5 min)</h3>
+      <p id="alarmDesc">Prepare-se para a próxima etapa.</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button class="btn" type="button" onclick="sonecaAlarme()">Soneca 2 min</button>
+        <button class="btn btn-primary" type="button" onclick="dispensarAlarme()">Dispensar</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast">Copiado!</div>
 
   <script>
-    const STORAGE_KEY = "drip_pac_11_002_v3";
+    const STORAGE_KEY = "drip_pac_11_002_v5_base1";
+    const ALARM_LEAD_MIN = 5;
     const TABELA_IMERSAO = [
       [800, 65], [900, 72], [1000, 78], [1100, 85], [1200, 91], [1300, 98],
       [1400, 105], [1500, 112], [1600, 119], [1700, 126], [1800, 133], [1900, 140],
@@ -501,11 +621,15 @@
     function carregarDados() {
       try {
         const salvo = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (salvo && Array.isArray(salvo.rows) && salvo.rows.length === 6) return salvo;
+        if (salvo && Array.isArray(salvo.rows) && salvo.rows.length === 6) {
+          salvo.firedKeys = Array.isArray(salvo.firedKeys) ? salvo.firedKeys : [];
+          return salvo;
+        }
       } catch (e) {}
       return {
         modo: "mesma_saida",
         horaBase: "",
+        firedKeys: [],
         rows: Array.from({ length: 6 }, (_, i) => ({
           id: i + 1,
           pesoInicialReal: "",
@@ -518,6 +642,11 @@
     }
 
     let estado = carregarDados();
+    let alarmesAtivos = false;
+    let audioCtx = null;
+    let beepTimer = null;
+    let snoozeTimer = null;
+    let agendaAtual = [];
 
     function salvarDados() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch (e) {}
@@ -527,7 +656,7 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 1300);
+      setTimeout(() => t.classList.remove("show"), 1500);
     }
 
     function copiarValor(val) {
@@ -582,8 +711,8 @@
       document.getElementById("modeSaida").classList.toggle("active", novoModo === "mesma_saida");
       document.getElementById("modeEntrada").classList.toggle("active", novoModo === "mesma_entrada");
       document.getElementById("modeHint").innerHTML = novoModo === "mesma_saida"
-        ? "Modo atual: <strong>Retirados no mesmo horário</strong> — aves na mesma faixa da Tabela 1 compartilham o mesmo tempo; acima de 3.000 g soma +7 min por 100 g ou fração."
-        : "Modo atual: <strong>Colocados no mesmo horário</strong> — todas entram na hora base e cada faixa sai conforme a Tabela 1.";
+        ? "Modo atual: <strong>Retirados no mesmo horário</strong> — saída ancorada na retirada do Frango 1; demais entram em (retirada_1 - tempo_ave)."
+        : "Modo atual: <strong>Colocados no mesmo horário</strong> — todas entram na hora do Frango 1 e cada uma sai em (hora_1 + tempo_ave).";
       renderTabela();
     }
 
@@ -602,12 +731,179 @@
       }).join("");
     }
 
+    function tocarBipe() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const agora = audioCtx.currentTime;
+        [0, 0.28, 0.56].forEach(offset => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(880, agora + offset);
+          gain.gain.setValueAtTime(0.001, agora + offset);
+          gain.gain.exponentialRampToValueAtTime(0.22, agora + offset + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, agora + offset + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(agora + offset);
+          osc.stop(agora + offset + 0.23);
+        });
+      } catch (e) {}
+    }
+
+    function iniciarRepeticaoBipe() {
+      pararRepeticaoBipe();
+      tocarBipe();
+      beepTimer = setInterval(tocarBipe, 3500);
+    }
+
+    function pararRepeticaoBipe() {
+      if (beepTimer) {
+        clearInterval(beepTimer);
+        beepTimer = null;
+      }
+    }
+
+    async function ativarAlarmes() {
+      alarmesAtivos = true;
+      tocarBipe();
+      if ("Notification" in window && Notification.permission === "default") {
+        try { await Notification.requestPermission(); } catch (e) {}
+      }
+      const btn = document.getElementById("btnAudio");
+      btn.textContent = "Som Ativo ✓";
+      btn.classList.remove("btn-warn");
+      btn.classList.add("btn-primary");
+      atualizarStatusAlarmeUI();
+      mostrarToast("Alarmes de -5 min ativados.");
+    }
+
+    function dispararAlarmeVisual(titulo, mensagem, chave) {
+      if (chave && !estado.firedKeys.includes(chave)) {
+        estado.firedKeys.push(chave);
+        salvarDados();
+      }
+      document.getElementById("alarmTitle").textContent = titulo;
+      document.getElementById("alarmDesc").textContent = mensagem;
+      document.getElementById("alarmModal").classList.add("show");
+      document.getElementById("alarmDot").className = "dot ringing";
+
+      if (alarmesAtivos) iniciarRepeticaoBipe();
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification(titulo, { body: mensagem, tag: chave || "drip-alarm" });
+        } catch (e) {}
+      }
+      renderTabela();
+    }
+
+    function testarAlarme() {
+      dispararAlarmeVisual(
+        "⏰ Teste de Alarme (-5 min)",
+        "Exemplo: faltam 5 minutos para a entrada ou retirada de uma amostra do banho.",
+        null
+      );
+    }
+
+    function dispensarAlarme() {
+      pararRepeticaoBipe();
+      document.getElementById("alarmModal").classList.remove("show");
+      atualizarStatusAlarmeUI();
+    }
+
+    function sonecaAlarme() {
+      pararRepeticaoBipe();
+      document.getElementById("alarmModal").classList.remove("show");
+      if (snoozeTimer) clearTimeout(snoozeTimer);
+      snoozeTimer = setTimeout(() => {
+        dispararAlarmeVisual("⏰ Soneca — Drip Test", "Lembrete de soneca (2 min) encerrado.", null);
+      }, 2 * 60 * 1000);
+      mostrarToast("Soneca ativada por 2 minutos.");
+    }
+
+    function resetarDisparosAlarme() {
+      estado.firedKeys = [];
+      salvarDados();
+      renderTabela();
+      mostrarToast("Avisos de -5 min rearmados.");
+    }
+
+    function atualizarStatusAlarmeUI() {
+      const dot = document.getElementById("alarmDot");
+      const txt = document.getElementById("alarmStateText");
+      const nextEl = document.getElementById("nextAlarmText");
+
+      if (document.getElementById("alarmModal").classList.contains("show")) {
+        dot.className = "dot ringing";
+        txt.textContent = "ALARME TOCANDO (-5 min)";
+      } else if (alarmesAtivos) {
+        dot.className = "dot armed";
+        txt.textContent = "Alarmes ativos (5 min antes de cada horário)";
+      } else {
+        dot.className = "dot";
+        txt.textContent = "Alarmes: clique em 'Ativar Som & Notificação'";
+      }
+
+      const agora = new Date();
+      const agoraMin = agora.getHours() * 60 + agora.getMinutes();
+
+      const pendentes = agendaAtual
+        .map(item => ({
+          ...item,
+          diff: (item.alarmeMin - agoraMin + 1440) % 1440
+        }))
+        .sort((a, b) => a.diff - b.diff);
+
+      if (pendentes.length > 0) {
+        const prox = pendentes[0];
+        nextEl.textContent = `• Próximo aviso (-5 min): ${prox.alarmeStr} — ${prox.label} (às ${prox.alvoStr})`;
+      } else {
+        nextEl.textContent = "• Próximo aviso (-5 min): —";
+      }
+    }
+
+    function verificarAlarmesAgora() {
+      const agora = new Date();
+      const hh = String(agora.getHours()).padStart(2, "0");
+      const mm = String(agora.getMinutes()).padStart(2, "0");
+      const ss = String(agora.getSeconds()).padStart(2, "0");
+      document.getElementById("clockNow").textContent = `Hora: ${hh}:${mm}:${ss}`;
+
+      const minAtual = agora.getHours() * 60 + agora.getMinutes();
+      const chaveDia = `${agora.getFullYear()}-${agora.getMonth() + 1}-${agora.getDate()}`;
+
+      for (const item of agendaAtual) {
+        const chave = `${chaveDia}|${item.id}`;
+        if (item.alarmeMin === minAtual && !estado.firedKeys.includes(chave)) {
+          dispararAlarmeVisual(
+            `⏰ Alarme em 5 min — ${item.label}`,
+            `Faltam 5 minutos para ${item.tipoTexto} (${item.alvoStr}). Alarme programado: ${item.alarmeStr}.`,
+            chave
+          );
+          break;
+        }
+      }
+      atualizarStatusAlarmeUI();
+    }
+
     function renderTabela() {
       const body = document.getElementById("dripBody");
       const baseMin = parseHora(estado.horaBase);
       const pesos = estado.rows.map(r => parseFloat(String(r.pesoInicialReal).replace(",", ".")) || 0);
       const tempos = pesos.map(p => tempoImersaoMin(p));
-      const maiorTempo = Math.max(...tempos, 0);
+
+      // Âncora obrigatória na 1ª linha (Frango 1)
+      const tempoRef1 = tempos[0] || 0;
+      const saidaRef1 = baseMin !== null ? baseMin + tempoRef1 : null;
+
+      const agora = new Date();
+      const chaveDia = `${agora.getFullYear()}-${agora.getMonth() + 1}-${agora.getDate()}`;
+      const novaAgenda = [];
 
       let somaPct = 0;
       let countPct = 0;
@@ -624,22 +920,66 @@
 
         let horaIniStr = "";
         let horaRetStr = "";
+        let horaIniMin = null;
+        let horaRetMin = null;
 
         if (idx === 0) {
           horaIniStr = estado.horaBase || "";
           if (baseMin !== null && pesoIni > 0) {
-            horaRetStr = formatHora(baseMin + tempoAve);
+            horaIniMin = baseMin;
+            horaRetMin = saidaRef1;
+            horaRetStr = formatHora(horaRetMin);
           }
         } else if (baseMin !== null && pesoIni > 0) {
           if (estado.modo === "mesma_saida") {
-            const saidaAlvo = baseMin + maiorTempo;
-            const entradaCalc = saidaAlvo - tempoAve;
-            horaIniStr = formatHora(entradaCalc);
-            horaRetStr = formatHora(saidaAlvo);
+            horaRetMin = saidaRef1;
+            horaIniMin = saidaRef1 - tempoAve;
+            horaIniStr = formatHora(horaIniMin);
+            horaRetStr = formatHora(horaRetMin);
           } else {
+            horaIniMin = baseMin;
+            horaRetMin = baseMin + tempoAve;
             horaIniStr = estado.horaBase;
-            horaRetStr = formatHora(baseMin + tempoAve);
+            horaRetStr = formatHora(horaRetMin);
           }
+        }
+
+        let alarmeIniHtml = `<span class="cell-readonly">—</span>`;
+        let alarmeRetHtml = `<span class="cell-readonly">—</span>`;
+        let rowDue = false;
+
+        if (horaIniMin !== null) {
+          const alarmeIniMin = (horaIniMin - ALARM_LEAD_MIN + 1440) % 1440;
+          const alarmeIniStr = formatHora(alarmeIniMin);
+          const idIni = `ini_${idx}_${horaIniStr}`;
+          const disparadoIni = estado.firedKeys.includes(`${chaveDia}|${idIni}`);
+          if (disparadoIni) rowDue = true;
+          alarmeIniHtml = `<span class="alarm-tag ${disparadoIni ? "fired" : ""}">${alarmeIniStr}</span>`;
+          novaAgenda.push({
+            id: idIni,
+            label: `Frango ${idx + 1} — Entrada`,
+            tipoTexto: `colocar Frango ${idx + 1} no banho`,
+            alvoStr: horaIniStr,
+            alarmeMin: alarmeIniMin,
+            alarmeStr: alarmeIniStr
+          });
+        }
+
+        if (horaRetMin !== null) {
+          const alarmeRetMin = (horaRetMin - ALARM_LEAD_MIN + 1440) % 1440;
+          const alarmeRetStr = formatHora(alarmeRetMin);
+          const idRet = `ret_${idx}_${horaRetStr}`;
+          const disparadoRet = estado.firedKeys.includes(`${chaveDia}|${idRet}`);
+          if (disparadoRet) rowDue = true;
+          alarmeRetHtml = `<span class="alarm-tag ${disparadoRet ? "fired" : ""}">${alarmeRetStr}</span>`;
+          novaAgenda.push({
+            id: idRet,
+            label: `Frango ${idx + 1} — Retirada`,
+            tipoTexto: `retirar Frango ${idx + 1} do banho`,
+            alvoStr: horaRetStr,
+            alarmeMin: alarmeRetMin,
+            alarmeStr: alarmeRetStr
+          });
         }
 
         if (pct !== null && pesoIni > 0) {
@@ -659,19 +999,23 @@
           : `<span class="cell-readonly">${horaIniStr || "—"}</span>`;
 
         return `
-          <tr>
+          <tr class="${rowDue ? "alarm-due" : ""}">
             <td><strong>Frango ${idx + 1}</strong></td>
             <td>${cell(`<input class="cell-input" type="number" step="0.1" value="${row.pesoInicialReal}" placeholder="g" onchange="atualizarCampo(${idx}, 'pesoInicialReal', this.value)" ondblclick="colarEmCampo(this, ${idx}, 'pesoInicialReal')" />`, row.pesoInicialReal)}</td>
             <td>${cell(`<input class="cell-input" type="number" step="0.1" value="${row.tempInicialReal}" placeholder="°C" onchange="atualizarCampo(${idx}, 'tempInicialReal', this.value)" ondblclick="colarEmCampo(this, ${idx}, 'tempInicialReal')" />`, row.tempInicialReal)}</td>
             <td>${cell(`<span class="cell-readonly">${row.tempInicialOficial || "—"}</span>`, row.tempInicialOficial || "")}</td>
             <td>${cell(horaIniInput, horaIniStr)}</td>
+            <td>${alarmeIniHtml}</td>
             <td>${cell(`<span class="cell-readonly">${horaRetStr || "—"}</span>`, horaRetStr)}</td>
+            <td>${alarmeRetHtml}</td>
             <td>${cell(`<input class="cell-input" type="number" step="0.1" value="${row.pesoFinalReal}" placeholder="g" onchange="atualizarCampo(${idx}, 'pesoFinalReal', this.value)" ondblclick="colarEmCampo(this, ${idx}, 'pesoFinalReal')" />`, row.pesoFinalReal)}</td>
             <td>${cell(`<span class="cell-readonly">${pesoFinalOficial || "—"}</span>`, pesoFinalOficial)}</td>
             <td>${cell(`<span class="cell-readonly">${pct !== null && pesoIni > 0 ? pct.toFixed(2) + "%" : "—"}</span>`, pct !== null && pesoIni > 0 ? pct.toFixed(2) : "")}</td>
           </tr>
         `;
       }).join("");
+
+      agendaAtual = novaAgenda;
 
       const badge = document.getElementById("mediaStatus");
       if (countPct > 0) {
@@ -684,6 +1028,7 @@
         badge.textContent = "Média do lote: — (Limite: ≤ 6,0%)";
       }
       salvarDados();
+      atualizarStatusAlarmeUI();
     }
 
     function atualizarCampo(idx, campo, valor) {
@@ -717,6 +1062,8 @@
 
     renderTabelaTempo();
     alterarModo(estado.modo || "mesma_saida");
+    verificarAlarmesAgora();
+    setInterval(verificarAlarmesAgora, 1000);
   </script>
 </body>
 </html>
